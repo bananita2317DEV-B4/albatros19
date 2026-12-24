@@ -1,0 +1,227 @@
+<section class="view" data-view="progetto" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Documentazione di progetto</p>
+      <h2 style="max-width:20ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Un catamarano a idrogeno da 205 km/h, con una casa dentro</h2>
+      <p class="lead" style="margin-top:18px">Quindici capitoli, dai requisiti ai rischi. Ogni numero ha la sua ipotesi dichiarata, e le tavole sono quotate sul modello 3D.</p>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap doc">
+      <nav class="toc" id="toc" aria-label="Capitoli"><div class="toc-t">Capitoli</div></nav>
+      <div id="doc-body">
+
+        <section class="doc-sec" id="s-sintesi" data-toc="Sintesi e requisiti">
+          <header><span class="secno">1</span><h2>Sintesi e requisiti</h2></header>
+          <div class="prose">
+            <p>Albatros 19 è un catamarano a scafi stretti di 19 m che raggiunge 205 km/h in sprint e naviga per giorni a 8 km/h, senza emettere CO₂ in esercizio. L’energia viene da idrogeno verde in celle a combustibile (400 kW), da 514 kWh di batterie ad alta potenza e da circa 30 m² di pannelli solari.</p>
+            <p>I 200 km/h sono una modalità di sprint: durano circa 17 minuti (59 km) in acqua calma. È il limite fisico di unire zero CO₂, 200 km/h, 13 tonnellate di dislocamento e un alloggio completo.</p>
+          </div>
+          <div class="callout"><b>Progetto preliminare.</b> Potenze, pesi e autonomie sono calcolati con ipotesi dichiarate in ogni capitolo. Non sono stati verificati in vasca né con simulazione fluidodinamica (CFD).</div>
+          <h3>Verifica dei requisiti</h3>
+          <p class="muted" style="margin:-12px 0 0">Tredici requisiti su quindici sono soddisfatti pienamente. Due hanno un limite dichiarato: lo sprint dura 17 minuti e i viaggi lunghi dipendono dai porti con idrogeno.</p>
+          <div class="tbl-wrap"><table id="t-req"></table></div>
+        </section>
+
+        <section class="doc-sec" id="s-dati" data-toc="Dati principali">
+          <header><span class="secno">2</span><h2>Dati principali</h2></header>
+          <p class="prose muted" style="margin:0">La barca rispetta i tre limiti: 4,85 m contro 5 m di larghezza, 3,7 m al tetto (4,96 m con l’albero radar alzato) e 19,0 m di lunghezza, esattamente al limite. Il dislocamento di 13 t è la somma dei pesi del capitolo 13.</p>
+          <dl class="kv" id="kv-dati"></dl>
+        </section>
+
+        <section class="doc-sec" id="s-tavole" data-toc="Tavole quotate">
+          <header><span class="secno">3</span><h2>Tavole quotate</h2></header>
+          <p class="prose muted" style="margin:0">I disegni sono viste ortografiche del modello 3D. La griglia è di un metro e parte dalla poppa; le quote sono in metri.</p>
+          <div id="drawing"></div>
+        </section>
+
+        <section class="doc-sec" id="s-architettura" data-toc="Architettura generale">
+          <header><span class="secno">4</span><h2>Architettura generale</h2></header>
+          <div class="prose">
+            <p>Albatros 19 è un catamarano con due scafi slanciati uniti da un ponte-ala. Il cockpit sta a prua, l’alloggio a metà barca e le macchine nei due scafi, in modo simmetrico: ogni scafo contiene un motore, metà delle celle a combustibile e dei serbatoi e due stringhe di batterie, così la barca non sbanda.</p>
+          </div>
+          <div class="sheet" style="padding:12px 0 4px">
+            <div class="drawing-scroll"><div id="layout-diagram"></div></div>
+            <div class="titleblock"><div><b>Tavola</b><span>A5 · Disposizione</span></div><div><b>Asse</b><span>m da poppa</span></div><div><b>Baricentro</b><span>7,78 m</span></div><div><b>Unità</b><span>m</span></div></div>
+          </div>
+          <div class="grid g2" style="align-items:center">
+            <figure class="fig"><div class="imgstage"><img src="img/exploded.webp" width="991" height="944" alt="Modello esploso: tetto solare, guscio, interni, ponte-ala e scafi separati" loading="lazy"></div><figcaption>Esploso del modello: dal tetto solare ai due scafi, con i sistemi nel ponte e negli scafi.</figcaption></figure>
+            <div class="prose">
+              <h3 style="margin-bottom:10px">Cinque zone</h3>
+              <p><strong>Scafi.</strong> Ciascuno è lungo 17,5 m al galleggiamento e largo 1,15 m, con doppio gradino a 5,3 e 10,2 m da poppa. Interasse di 3,7 m, costruzione in sandwich di carbonio.</p>
+              <p><strong>Ponte-ala.</strong> Circa 15 m tra 3 e 18 m da poppa, 55 m² di superficie: tiene insieme gli scafi e dà portanza.</p>
+              <p><strong>Modulo abitativo.</strong> 5,4 × 3,0 m tra 4,3 e 9,7 m da poppa. Il tetto solare continua fino al cockpit.</p>
+              <p><strong>Cockpit.</strong> 3,2 m a prua, con il pilota davanti e i due passeggeri affiancati dietro.</p>
+              <p><strong>Vano tecnico.</strong> Celle, idrogeno, batterie e acqua tra 4 e 11 m da poppa; motori ed eliche più indietro, pod di bassa velocità a 13 m.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-idro" data-toc="Idrodinamica e potenza">
+          <header><span class="secno">5</span><h2>Idrodinamica, aerodinamica e potenza</h2></header>
+          <div class="prose">
+            <p>La potenza richiesta passa da 382 kW a 55 km/h a 1.853 kW a 205 km/h. Sopra i 55 km/h le celle da sole non bastano: a 205 km/h le batterie forniscono circa 1.470 kW. I 2.200 kW installati lasciano un margine del 19% sullo sprint.</p>
+          </div>
+          <div class="grid g2">
+            <div class="prose"><h3 style="margin-bottom:8px">Scafi</h3><p>Due scafi stretti (lunghezza 15 volte la larghezza) con doppio gradino: a bassa velocità hanno poca resistenza, in planata il gradino riduce la superficie bagnata.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Ponte-ala</h3><p>Con 55 m² e un coefficiente di portanza di 0,45 sostiene 49 kN a 205 km/h: il 39% del peso. Il resto lo porta l’acqua.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Aria</h3><p>Con un CdA di 2,1 m² la resistenza dell’aria vale 4,2 kN a 205 km/h e assorbe 238 kW, il 13% della potenza di sprint.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Resistenza totale</h3><p>Il progetto assume il 16,7% del peso a 205 km/h (portanza/resistenza circa 6), con un massimo relativo del 12,5% a 40 km/h. È una stima da sostituire con prove in vasca.</p></div>
+          </div>
+          <div>
+            <h4 style="margin-bottom:8px">Chi porta il peso a 205 km/h</h4>
+            <div class="bar" aria-label="Ripartizione del peso a 205 km/h"><div style="width:39%;background:var(--fill-bronze);color:#fff">Ponte-ala 39%</div><div style="width:61%;background:var(--fill-sea);color:#fff">Acqua 61%</div></div>
+          </div>
+          <div class="callout"><b>Niente foil portanti.</b> A 205 km/h (110 nodi) i foil convenzionali cavitano: la portanza viene da scafi a gradino e ponte-ala, da verificare in CFD. Sul modello lo scafo si solleva di soli 0,45 m con 2,4° di assetto.</div>
+          <p class="muted small prose" style="margin:0">Termini di confronto: il record elettrico che ho trovato è di 183 km/h, con un idroplano da 150 kW (Electrek); la Frauscher x Porsche 850 Fantom ha fatto 92,3 km/h di media con una propulsione fino a 400 kW (Porsche Newsroom).</p>
+        </section>
+
+        <section class="doc-sec" id="s-propulsione" data-toc="Propulsione ed energia">
+          <header><span class="secno">6</span><h2>Propulsione ed energia</h2></header>
+          <div class="prose"><p>Due motori elettrici indipendenti da 1,1 MW di picco muovono due eliche di superficie. Per le basse velocità due pod retrattili da 30 kW sostituiscono le eliche principali, inefficienti sotto i 20 km/h. Le celle a combustibile danno la potenza di base, le batterie coprono la differenza negli sprint e il solare alimenta i servizi di bordo.</p></div>
+          <div>
+            <h4 style="margin-bottom:10px">Schema dell’energia, per andatura</h4>
+            <div class="seg" id="flow-modes" style="margin-bottom:12px"></div>
+            <div class="diagram"><div class="scroll"><div id="flow"></div></div></div>
+          </div>
+          <div class="tbl-wrap"><table id="t-prop"></table></div>
+          <div class="grid g2">
+            <div class="prose"><h3 style="margin-bottom:8px">Perché eliche di superficie</h3><p>Le eliche completamente immerse sono limitate dalla cavitazione. Quelle di superficie lavorano a giri più alti perché le pale escono e rientrano in acqua.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">L’ipotesi più delicata</h3><p>Il rendimento dell’elica: il progetto usa 0,70, il limite alto dell’intervallo 60-70% indicato dalla fonte. Con 0,60 la potenza a 205 km/h sale da 1,85 a 2,15 MW, quasi tutta quella installata.</p></div>
+          </div>
+          <h3>Energia a bordo</h3>
+          <div>
+            <div class="bar" aria-label="Energia utilizzabile a bordo"><div style="width:33.76%;background:var(--fill-sea);color:#fff">Batterie 424 kWh</div><div style="width:66.24%;background:var(--fill-bronze);color:#fff">Idrogeno 832 kWh</div></div>
+            <p class="note" style="margin-top:8px">Energia utilizzabile totale: 1.256 kWh.</p>
+          </div>
+          <div class="grid g3">
+            <div class="prose"><h4>Idrogeno</h4><p style="margin-top:8px">50 kg a 700 bar in 1.000 kg di serbatoi (5% di massa, ipotesi). Con celle al 50% e 33,3 kWh/kg di potere calorifico, un chilogrammo dà 16,65 kWh elettrici.</p></div>
+            <div class="prose"><h4>Batterie</h4><p style="margin-top:8px">514 kWh nominali a 150 Wh/kg di pacco (3.430 kg, ipotesi), 424 kWh utilizzabili. In sprint scaricano a circa 2,8 C.</p></div>
+            <div class="prose"><h4>Solare</h4><p style="margin-top:8px">Circa 30 m² al 22% danno 6,6 kWp: da 6,7 kWh al giorno in dicembre a 31,8 in luglio, 19 di media (ipotesi per il Mediterraneo).</p></div>
+          </div>
+          <p class="prose muted small" style="margin:0"><strong>Costo di uno sprint.</strong> Uno sprint completo e la successiva ricarica delle batterie dalle celle consumano circa 33 kg dei 50 kg di idrogeno (7 kg per lo sprint, 26 per la ricarica). Dalla rete di banchina la ricarica non costa idrogeno.</p>
+        </section>
+
+        <section class="doc-sec" id="s-modalita" data-toc="Modalità di navigazione">
+          <header><span class="secno">7</span><h2>Modalità di navigazione</h2></header>
+          <div class="prose"><p>Cinque modalità più l’ormeggio. Un sistema di gestione dell’energia sceglie la sorgente in base alla velocità richiesta e allo stato di carica. Le autonomie usano tutta l’energia a bordo (424 kWh di batteria e 832 kWh di idrogeno) e nell’ultima colonna sono ridotte del 20%.</p></div>
+          <div class="tbl-wrap"><table id="t-modes"></table></div>
+          <div class="grid g2">
+            <div class="prose"><p><strong>Sprint.</strong> Solo in acqua calma (onda sotto 0,3 m, ipotesi di progetto) e con i tre occupanti allacciati. Il modulo abitativo è chiuso e inaccessibile sopra i 40 km/h.</p><p><strong>Crociera veloce.</strong> 55 km/h è la velocità massima che le celle sostengono da sole (385 kW netti): si viaggia senza scaricare la batteria dello sprint.</p></div>
+            <div class="prose"><p><strong>Bassa velocità.</strong> Le potenze includono 5 kW di servizi di bordo, un valore prudente: il consumo abitativo reale è di circa 0,4 kW di media.</p><p><strong>Solo solare.</strong> In dicembre i pannelli (6,7 kWh al giorno) non coprono il carico abitativo di 9,9 kWh; da febbraio a ottobre lo coprono e avanza energia per la propulsione.</p></div>
+          </div>
+          <p style="margin:0"><a class="btn ghost sm" href="#prestazioni">Calcola autonomia e tempi →</a></p>
+        </section>
+
+        <section class="doc-sec" id="s-cockpit" data-toc="Cockpit e comandi">
+          <header><span class="secno">8</span><h2>Cockpit, sedili e comandi</h2></header>
+          <div class="grid g2" style="align-items:center">
+            <figure class="fig"><div class="imgstage"><img src="img/cockpit.webp" width="1488" height="841" alt="Cockpit con canopy aperto, sedile del pilota e due sedili dietro" loading="lazy"></div><figcaption>Il canopy si apre dal lato posteriore, con la cerniera sul davanti (circa 17°). Si apre solo sotto i 40 km/h.</figcaption></figure>
+            <div class="prose">
+              <p>Il cockpit è una cellula di carbonio a prua con canopy a bolla: il pilota siede davanti al centro, i due passeggeri affiancati dietro. I tre sono allacciati con cinture a 5 punti su sedili con 100 mm di corsa ammortizzata (ipotesi).</p>
+              <p><strong>Plancia a 180°.</strong> Una console bassa a ferro di cavallo avvolge il pilota, 0,5 m sopra il pavimento e sotto la linea del vetro: davanti non resta nessun montante o schermo alto a coprire la vista.</p>
+              <p><strong>Comandi.</strong> Sterzo elettrico con volante a yoke aperto in alto, due manette lineari (una per elica) e un tasto rosso protetto per lo Sprint. A sinistra il joystick per i due pod a 360°, a bassa velocità. Un cordino d’arresto è agganciato al pilota.</p>
+            </div>
+          </div>
+          <div class="grid g3">
+            <div class="prose"><h4>Visione</h4><p style="margin-top:8px">Quadro strumenti da circa 15″ e due schermi multifunzione da circa 12″. Radar e LiDAR con portata di 800 m (ipotesi): a 205 km/h la barca percorre 57 m al secondo, quindi si hanno circa 14 secondi per vedere un ostacolo.</p></div>
+            <div class="prose"><h4>Sicurezza dei comandi</h4><p style="margin-top:8px">Tre computer di controllo a voto di maggioranza: un guasto singolo non produce comandi errati. Lo sprint si abilita solo con i tre occupanti allacciati e il modulo abitativo chiuso.</p></div>
+            <div class="prose"><h4>Limitatore d’inviluppo</h4><p style="margin-top:8px">Riduce la potenza se onda, beccheggio o accelerazioni superano le soglie. Sopra i 100 km/h limita la virata a 0,3 g. AIS, VHF con chiamata digitale, EPIRB e collegamento satellitare.</p></div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-abitare" data-toc="Unità abitativa">
+          <header><span class="secno">9</span><h2>Unità abitativa</h2></header>
+          <div class="grid g2" style="align-items:center">
+            <div class="prose">
+              <p>Il modulo è una scatola di carbonio e sughero di 5,4 × 3,0 m, alta 1,95 m all’interno, a metà barca. Pesa 1.100 kg ed è abitabile all’ormeggio e sotto i 40 km/h, non in sprint.</p>
+              <p><strong>Acqua.</strong> Per 3 persone servono circa 120 L al giorno (40 L a testa, ipotesi): due ore di dissalatore al giorno e un serbatoio che dura 2,5 giorni anche a macchina ferma. Il progetto assume 8 Wh/L, compresi prefiltri, UV e pompe: 120 L costano circa 1 kWh.</p>
+            </div>
+            <figure class="fig"><div class="imgstage"><img src="img/interior.webp" width="1426" height="613" alt="Interni visti dall’alto con guscio e tetto rimossi: zona giorno, cucina, bagno e letto" loading="lazy"></div><figcaption>Interni senza guscio: letto a poppa, cucina a dritta, bagno e dinette verso prua.</figcaption></figure>
+          </div>
+          <div class="tbl-wrap"><table id="t-hab"></table></div>
+          <div>
+            <h4 style="margin-bottom:10px">Dove vanno i 9,9 kWh al giorno</h4>
+            <div class="hbars" id="load-bars"></div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-manovra" data-toc="Manovrabilità">
+          <header><span class="secno">10</span><h2>Manovrabilità</h2></header>
+          <div class="prose"><p>A bassa velocità la barca si guida con un joystick e gira su se stessa. Il raggio di virata a 0,3 g (il limite imposto sopra i 100 km/h) cresce col quadrato della velocità.</p></div>
+          <div class="calc">
+            <div class="ctrls">
+              <label class="f"><span class="lab">Velocità: <b id="tr-v" class="num">100</b> km/h</span><input type="range" id="tr-in" min="10" max="205" value="100" step="1"></label>
+              <p class="note" style="margin:0">Raggio = v² / (0,3 × g), con g = 9,81 m/s².</p>
+            </div>
+            <div class="outs">
+              <div class="out hl"><b id="tr-r">262<small>m</small></b><span>raggio di virata</span></div>
+              <div class="out"><b id="tr-d">524<small>m</small></b><span>diametro del cerchio</span></div>
+              <div class="out"><b id="tr-l">14<small>×</small></b><span>raggio, in lunghezze di barca</span></div>
+              <div class="out"><b id="tr-t">16<small>s</small></b><span>per cambiare rotta di 90°</span></div>
+            </div>
+          </div>
+          <div class="grid g3">
+            <div class="prose"><h4>Ormeggio</h4><p style="margin-top:8px">Due pod a 360° per avanzamento laterale e rotazione sul posto. Telecamere a 360°, sonar a prua e GNSS RTK assistono l’attracco, che può essere automatico.</p></div>
+            <div class="prose"><h4>20-100 km/h</h4><p style="margin-top:8px">La differenza di coppia tra i due motori, due timoni bilanciati e gli interceptor governano rotta e assetto.</p></div>
+            <div class="prose"><h4>Sprint</h4><p style="margin-top:8px">Timone quasi bloccato, rotta corretta con piccole differenze di spinta. Per invertire la rotta si scende sotto i 100 km/h.</p></div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-sicurezza" data-toc="Stabilità e sicurezza">
+          <header><span class="secno">11</span><h2>Stabilità, sicurezza e struttura</h2></header>
+          <div class="prose"><p>La stabilità a riposo è molto alta (GM stimato di 6,8 m, calcolo semplificato). Il rischio vero è a 205 km/h, dove una barca veloce può impennarsi o ribaltarsi: il progetto lo affronta con assetto attivo, limiti d’inviluppo e una cellula di sopravvivenza per i tre sedili.</p></div>
+          <div class="grid g3">
+            <div class="prose"><h3 style="margin-bottom:8px">Stabilità</h3><p><strong>A riposo.</strong> Interasse di 3,7 m: la barca non sbanda, ma il moto ondoso può essere secco.</p><p><strong>In sprint.</strong> Un impennaggio con flap attivi tiene il beccheggio sotto la soglia di sicurezza; se la supera, la potenza cala da sola.</p><p><strong>Mare.</strong> Lo sprint è ammesso solo in acqua calma.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Sicurezza</h3><p><strong>Idrogeno.</strong> Serbatoi in vani ventilati con rilevatori di gas, linee a doppia parete, sfiati e chiusura automatica.</p><p><strong>Elettrica.</strong> Quattro stringhe di batterie indipendenti, monitor di isolamento, antincendio nel vano.</p><p><strong>Ridondanza.</strong> Se un motore si ferma l’altro permette di rientrare; i pod sono una terza fonte di spinta.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Struttura</h3><p><strong>Scafi e ponte.</strong> Carbonio e schiuma PET a celle chiuse, dimensionati per gli urti sull’acqua a 205 km/h.</p><p><strong>Cockpit.</strong> Gabbia di carbonio a deformazione controllata attorno ai tre sedili.</p><p><strong>Occupanti.</strong> Cinture a 5 punti, canopy sganciabile, giubbotti autogonfiabili, EPIRB, zattera e compartimenti stagni.</p></div>
+          </div>
+          <p class="prose muted small" style="margin:0">Un catamarano capovolto resta a galla; il canopy si sgancia anche da capovolti. La riserva d’aria di emergenza per ogni occupante è ancora da definire.</p>
+        </section>
+
+        <section class="doc-sec" id="s-materiali" data-toc="Materiali e durabilità">
+          <header><span class="secno">12</span><h2>Materiali e durabilità</h2></header>
+          <div class="prose"><p>La barca non emette CO₂ in esercizio, ma non è a emissioni zero lungo tutta la vita: carbonio e batterie hanno un costo di produzione che il progetto riduce con riciclo e seconda vita, senza azzerarlo.</p></div>
+          <div class="tbl-wrap"><table id="t-mat"></table></div>
+          <p class="prose muted small" style="margin:0">I componenti sono sostituibili a moduli (celle, batterie, motori, pod). La vita di celle e batterie va confermata con i fornitori. Con 8 km/h la barca naviga 5 giorni di fila e l’alloggio vive 43 giorni sulle sole batterie: il limite è l’idrogeno, che oggi si trova solo in pochi porti attrezzati.</p>
+          <h3>Estetica</h3>
+          <div class="prose"><p>Il nome viene dall’albatro: una linea lunga, bassa e continua, con il ponte-ala come elemento che unisce tutto. Prua a lama, tetto solare nero e liscio integrato nel modulo, fascia di vetro continua, pod e albero radar ritratti a velocità elevata. Scafi bianco perla, ponte grafite, dettagli in bronzo; interni in sughero chiaro, lino e legno certificato FSC.</p></div>
+        </section>
+
+        <section class="doc-sec" id="s-pesi" data-toc="Pesi e baricentro">
+          <header><span class="secno">13</span><h2>Pesi e baricentro</h2></header>
+          <div class="prose"><p>La barca pesa 12.964 kg a pieno carico, con il baricentro a 7,78 m dalla poppa: il 44% della lunghezza al galleggiamento, valore tipico per scafi plananti (da confermare in vasca). Batterie e serbatoi stanno a poppa per bilanciare il cockpit a prua. Consumare tutto l’idrogeno sposta il baricentro di meno di 1 cm.</p></div>
+          <div class="hbars" id="mass-bars"></div>
+          <p class="note prose" style="margin:0">Le masse di batterie (150 Wh/kg a livello di pacco), celle (0,5 kW/kg di sistema) e serbatoi a 700 bar (5% di massa) sono ipotesi di progetto, non dati di catalogo.</p>
+        </section>
+
+        <section class="doc-sec" id="s-rischi" data-toc="Rischi e prossimi passi">
+          <header><span class="secno">14</span><h2>Rischi, limiti e prossimi passi</h2></header>
+          <div class="prose"><p>Il rischio principale è la velocità: i 205 km/h reggono con portanza/resistenza (L/D) di 6 e rendimento dell’elica di 0,60, oppure con L/D 5,5 e rendimento 0,65, ma non con valori inferiori. Nel caso peggiore della tabella la velocità massima con i 2,2 MW installati scende a 158 km/h.</p></div>
+          <div class="tbl-wrap"><table class="sens" id="t-sens"></table></div>
+          <p class="note prose" style="margin:0">Velocità massima con 2,2 MW elettrici e massa fissa di 12.964 kg (calcolo di progetto, rendimento elettrico 0,94). Il progetto parte da L/D = 6 e rendimento 0,70; con L/D = 6 e rendimento 0,60 lo sprint cala a 49 km.</p>
+          <div class="grid g2">
+            <ul class="prose" style="margin:0;padding-left:1.1em;color:var(--ink2)">
+              <li><strong>Nessun precedente.</strong> Una barca da 13 t con alloggio a 205 km/h non ha precedenti e il progetto non è stato verificato.</li>
+              <li><strong>Mare mosso.</strong> Sopra 0,3 m di onda lo sprint non è consentito: i carichi d’urto crescono col quadrato della velocità.</li>
+              <li><strong>Idrogeno.</strong> Il rifornimento a 700 bar richiede porti attrezzati; non c’è produzione a bordo.</li>
+            </ul>
+            <ul class="prose" style="margin:0;padding-left:1.1em;color:var(--ink2)">
+              <li><strong>Assetto.</strong> A 205 km/h una barca può impennarsi: il controllo attivo va dimostrato in vasca e al simulatore.</li>
+              <li><strong>Omologazione.</strong> Nessuna categoria standard copre una barca abitabile a 200 km/h: serve un percorso dedicato.</li>
+              <li><strong>Componenti e costi.</strong> Batterie, celle e serbatoi sono ipotesi non verificate con i fornitori. Il costo non è stato stimato.</li>
+            </ul>
+          </div>
+          <h3>Prossimi passi</h3>
+          <ol class="steps" id="next-steps"></ol>
+        </section>
+
+        <section class="doc-sec" id="s-fonti" data-toc="Fonti">
+          <header><span class="secno">15</span><h2>Fonti</h2></header>
+          <ul class="prose" style="margin:0;padding-left:1.1em;color:var(--ink2)" id="sources"></ul>
+          <p class="note prose" style="margin:0">Pesi, potenze, autonomie, GM e raggi di virata sono calcoli di questo progetto. L’irraggiamento solare mensile (da 1,4 a 6,7 ore di sole equivalente al giorno) è un’ipotesi per il Mediterraneo a circa 40° N, con rendimento d’impianto del 72%, non verificata su una fonte.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

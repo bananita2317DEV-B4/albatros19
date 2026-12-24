@@ -1,0 +1,2031 @@
+<title>Albatros 19</title>
+<meta name="claude:search" content="Sito del progetto concettuale Albatros 19, un catamarano a idrogeno di 19 metri che raggiunge 205 km/h senza CO2 in esercizio. Contiene la documentazione in quindici capitoli con tavole quotate, il catalogo dei 36 componenti, calcolatori di autonomia e di CO2, un modello 3D interattivo, un gioco di guida in cinque stati di mare e un video di presentazione. Grafica da tavola di architetto navale, in chiaro e in scuro.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Concetto: la tavola di un architetto navale. Righello da 19 m che segue la lettura, riquadri-tavola con quote vere,
+   un solo accento in bronzo su fondo mare. I pannelli "stage" restano blu notte in entrambi i temi: lo scafo è bianco perla. */
+:root{
+  --f-disp:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#ecf0f2; --surface:#f8fafb; --sunk:#e0e7ea; --ink:#0a1a24; --ink2:#3a4e59; --mute:#586c77; --rule:#c8d3d8;
+  --sea:#0a6f84; --sea-soft:rgba(10,111,132,.10); --bronze:#93531a; --bronze-soft:rgba(147,83,26,.12); --on-bronze:#fff;
+  --good:#1b7652; --good-soft:rgba(27,118,82,.12); --warn:#8f6200; --warn-soft:rgba(143,98,0,.13); --crit:#a8352a;
+  --stage:#081a26; --stage2:#0d2837; --stage-grid:rgba(120,190,215,.07); --stage-ink:#e9f1f4; --stage-mute:#93abb7;
+  --stage-rule:rgba(140,190,210,.22); --stage-sea:#58cbe2; --stage-bronze:#e5ad6c;
+  --shadow:0 1px 2px rgba(10,26,36,.06),0 10px 30px rgba(10,26,36,.08);
+  --fill-sea:#1d7f96; --fill-bronze:#a8672a;
+  --k1:#1d7f96; --k2:#a8672a; --k3:#4b6cb0; --k4:#4f7d33; --k5:#8a5aa8; --k6:#5f7480;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gutr:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06121a; --surface:#0c1e29; --sunk:#08171f; --ink:#e8eff2; --ink2:#bccdd4; --mute:#8ba2ac; --rule:#1c3643;
+  --sea:#58cbe2; --sea-soft:rgba(88,203,226,.11); --bronze:#e5ad6c; --bronze-soft:rgba(229,173,108,.13); --on-bronze:#1b1206;
+  --good:#5fd4a3; --good-soft:rgba(95,212,163,.12); --warn:#f2b54a; --warn-soft:rgba(242,181,74,.12); --crit:#ff7a6c;
+  --stage:#05111a; --stage2:#0a2230; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#06121a; --surface:#0c1e29; --sunk:#08171f; --ink:#e8eff2; --ink2:#bccdd4; --mute:#8ba2ac; --rule:#1c3643;
+  --sea:#58cbe2; --sea-soft:rgba(88,203,226,.11); --bronze:#e5ad6c; --bronze-soft:rgba(229,173,108,.13); --on-bronze:#1b1206;
+  --good:#5fd4a3; --good-soft:rgba(95,212,163,.12); --warn:#f2b54a; --warn-soft:rgba(242,181,74,.12); --crit:#ff7a6c;
+  --stage:#05111a; --stage2:#0a2230; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35); color-scheme:dark;}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--f-body);font-stretch:100%;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg,video{max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+p{margin:0 0 1em}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:3px}
+.stage :focus-visible{outline-color:var(--stage-sea)}
+
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.num{font-variant-numeric:tabular-nums}
+.mono,.eyebrow,.tag,th,.lab{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:500}
+.eyebrow{color:var(--bronze);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;flex:none}
+.stage .eyebrow{color:var(--stage-bronze)}
+h1,h2,h3,h4{margin:0;font-family:var(--f-disp);text-wrap:balance}
+h1{font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.015em;line-height:.95;font-size:clamp(3rem,10.4vw,8.4rem)}
+h2{font-weight:700;font-stretch:112%;letter-spacing:-.012em;line-height:1.08;font-size:clamp(1.7rem,3.4vw,2.7rem)}
+h3{font-weight:700;font-stretch:104%;font-size:1.2rem;line-height:1.25;letter-spacing:-.005em}
+h4{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--mute)}
+.lead{font-size:clamp(1.05rem,1.6vw,1.28rem);line-height:1.55;color:var(--ink2);max-width:60ch}
+.stage .lead{color:var(--stage-mute)}
+.muted{color:var(--mute)}
+.small{font-size:13.5px;line-height:1.5}
+.prose{max-width:68ch}
+.prose p{color:var(--ink2)}
+.prose strong,.kv strong{color:var(--ink);font-weight:650}
+
+/* pulsanti e controlli */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border-radius:2px;border:1.5px solid var(--bronze);
+  background:var(--bronze);color:var(--on-bronze);font-weight:650;font-size:15px;letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--ink2)}
+.stage .btn{background:var(--stage-bronze);border-color:var(--stage-bronze);color:#1b1206}
+.stage .btn.ghost{background:rgba(5,17,26,.6);color:var(--stage-ink);border-color:var(--stage-rule)}
+.stage .btn.ghost:hover{border-color:var(--stage-ink)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+.btn svg{width:18px;height:18px;flex:none}
+.chip{min-height:34px;padding:0 13px;border-radius:2px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink2);white-space:nowrap}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden;max-width:100%;flex-wrap:wrap}
+.seg button{min-height:38px;padding:0 15px;border:0;border-right:1px solid var(--rule);background:transparent;cursor:pointer;font-size:14px;font-weight:550;color:var(--ink2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.stage .seg{border-color:var(--stage-rule)}
+.stage .seg button{color:var(--stage-mute);border-color:var(--stage-rule)}
+.stage .seg button[aria-pressed="true"]{background:var(--stage-ink);color:var(--stage)}
+input[type=search],input[type=number],select{min-height:40px;border:1px solid var(--rule);border-radius:2px;background:var(--surface);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;width:100%}
+input[type=range]{width:100%;accent-color:var(--bronze);height:28px;margin:0}
+label.f{display:grid;gap:6px;font-size:13.5px;color:var(--ink2)}
+label.f .lab{color:var(--mute)}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;color:var(--ink2)}
+.chk input{accent-color:var(--bronze);width:17px;height:17px}
+
+/* intestazione */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-family:var(--f-disp);font-weight:800;font-stretch:125%;font-size:17px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.brand b{color:var(--bronze);font-weight:800}
+.mainnav{display:flex;gap:2px;margin-left:auto}
+.mainnav a{display:block;padding:8px 11px;text-decoration:none;font-size:14px;font-weight:550;color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}
+.mainnav a:hover{color:var(--ink)}
+.mainnav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--bronze)}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:2px;background:transparent;cursor:pointer;flex:none}
+.iconbtn:hover{border-color:var(--ink2)}
+.iconbtn svg{width:19px;height:19px}
+#menu-btn{display:none}
+.ruler{position:relative;height:12px;border-top:1px solid var(--rule);
+  background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/19)) 0 0/100% 6px no-repeat}
+.ruler i{position:absolute;left:0;top:0;height:3px;width:calc(var(--p,0)*100%);background:var(--bronze)}
+.ruler span{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:-1px;transform:translateY(-100%);display:none}
+.ruler-wrap{position:relative}
+.ruler-lab{position:absolute;right:var(--gutr);top:2px;font-family:var(--f-mono);font-size:9.5px;line-height:10px;letter-spacing:.07em;color:var(--mute);pointer-events:none;background:var(--bg);padding:0 6px}
+
+/* viste */
+.view{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.band{padding-block:clamp(48px,7vw,96px)}
+.band.tight{padding-block:clamp(32px,5vw,56px)}
+.band.alt{background:var(--sunk);border-block:1px solid var(--rule)}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(24px,4vw,44px);max-width:760px}
+.sec-head p{margin:0}
+.grid{display:grid;gap:clamp(16px,2.4vw,28px)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2>*,.g3>*,.g4>*{min-width:0}
+
+/* stage e hero */
+.stage{background:var(--stage);color:var(--stage-ink);position:relative;isolation:isolate;
+  background-image:linear-gradient(var(--stage-grid) 1px,transparent 1px),linear-gradient(90deg,var(--stage-grid) 1px,transparent 1px);background-size:44px 44px}
+.hero{overflow:hidden;--hz:60%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(5,17,26,.0) 0,rgba(10,40,58,.55) var(--hz),transparent var(--hz))}
+.sea{position:absolute;left:0;right:0;top:var(--hz);bottom:0;z-index:-1;background:linear-gradient(180deg,#0d4a60 0,#0a3547 38%,#06202d 100%);border-top:1px solid rgba(110,210,235,.55)}
+.sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(130,215,235,.10) 0 1px,transparent 1px 14px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);animation:drift 14s linear infinite}
+@keyframes drift{to{background-position:0 28px}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr);align-items:end;gap:0;min-height:clamp(520px,62vw,700px);padding-top:clamp(36px,6vw,72px)}
+.hero-copy{align-self:start;position:relative;z-index:2;padding-bottom:40px}
+.hero h1 span{display:block;color:var(--stage-bronze)}
+.hero .lead{margin:26px 0 30px;max-width:32ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-boat{margin:0 -4% 0 -13%;position:relative;z-index:1;align-self:end;padding-bottom:7%}
+.hero-boat img{display:block;width:100%;height:auto;animation:bob 7s ease-in-out infinite;filter:drop-shadow(0 22px 26px rgba(0,8,14,.45))}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.ledger{border-top:1px solid var(--stage-rule);background:rgba(5,17,26,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ledger-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.ledger-in div{padding:18px clamp(12px,2vw,24px);border-right:1px solid var(--stage-rule)}
+.ledger-in div:first-child{padding-left:0}
+.ledger-in div:last-child{border-right:0}
+.ledger-in b{display:block;font-family:var(--f-disp);font-stretch:118%;font-weight:750;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.05;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ledger-in b small{font-size:.5em;font-weight:600;color:var(--stage-bronze);letter-spacing:0;margin-left:3px}
+.ledger-in span{display:block;margin-top:6px;font-size:13px;color:var(--stage-mute);line-height:1.35}
+
+/* card ingresso */
+.entry{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--rule);overflow:hidden;transition:border-color .2s,transform .2s}
+.entry:hover{border-color:var(--bronze);transform:translateY(-2px)}
+.entry .pic{aspect-ratio:16/10;background:var(--stage);position:relative;overflow:hidden;display:grid;place-items:center}
+.entry .pic img{width:100%;height:100%;object-fit:contain}
+.entry .pic.cover img{object-fit:cover}
+.entry .pic.sm img{width:88%;height:auto}
+.entry .tx{padding:18px 20px 20px;display:grid;gap:8px}
+.entry .tx p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
+.entry .go{font-weight:650;font-size:14px;color:var(--bronze);display:flex;gap:6px;align-items:center;margin-top:4px}
+
+/* tavole (disegni) */
+.sheet{background:var(--stage);color:var(--stage-ink);border:1px solid var(--stage-rule);position:relative;
+  background-image:linear-gradient(var(--stage-grid) 1px,transparent 1px),linear-gradient(90deg,var(--stage-grid) 1px,transparent 1px);background-size:30px 30px}
+.sheet-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--stage-rule);background:rgba(5,17,26,.5)}
+.sheet-bar .tg{display:flex;flex-wrap:wrap;gap:6px 16px}
+.drawing-scroll{overflow-x:auto;padding:6px 0}
+.drawing-scroll svg{display:block;width:100%;min-width:820px;height:auto}
+.sheet svg text{font-family:var(--f-mono);fill:var(--stage-ink)}
+.titleblock{display:grid;grid-template-columns:repeat(4,auto);justify-content:end;border-top:1px solid var(--stage-rule);font-size:11.5px}
+.titleblock div{padding:8px 16px;border-left:1px solid var(--stage-rule)}
+.titleblock b{display:block;font-family:var(--f-mono);font-weight:500;font-size:10px;letter-spacing:.08em;color:var(--stage-mute);text-transform:uppercase}
+.titleblock span{font-weight:600}
+.dim-line{stroke:var(--stage-bronze);stroke-width:1.2;fill:none}
+.dim-tx{font-size:15px;fill:var(--stage-bronze)!important;font-weight:500}
+.ref-line{stroke:var(--stage-sea);stroke-width:1;stroke-dasharray:6 5;fill:none}
+.ref-tx{font-size:12.5px;fill:var(--stage-sea)!important}
+.grid-line{stroke:var(--stage-rule);stroke-width:.8}
+.grid-tx{font-size:11px;fill:var(--stage-mute)!important}
+
+/* tabelle */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+th{color:var(--mute);background:var(--sunk);white-space:nowrap;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--good-soft);color:var(--good)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.kv{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:0;border:1px solid var(--rule);background:var(--surface);font-size:14.5px}
+.kv dt,.kv dd{margin:0;padding:10px 14px;border-bottom:1px solid var(--rule)}
+.kv dt{color:var(--mute);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:13px;background:var(--sunk)}
+.kv dt:nth-last-of-type(1),.kv dd:last-of-type{border-bottom:0}
+
+/* documento con indice */
+.doc{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.toc{position:sticky;top:84px;display:grid;gap:2px;font-size:14px;max-height:calc(100vh - 110px);overflow:auto}
+.toc button{text-align:left;border:0;border-left:2px solid var(--rule);background:transparent;padding:7px 12px;cursor:pointer;color:var(--ink2);font-weight:500}
+.toc button:hover{color:var(--ink)}
+.toc button[aria-current="true"]{border-left-color:var(--bronze);color:var(--ink);font-weight:650}
+.toc .toc-t{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.doc-sec{padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--rule);scroll-margin-top:84px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.doc-sec>*{min-width:0}
+.doc-sec:first-child{border-top:0;padding-top:0}
+.doc-sec header{display:grid;gap:10px}
+.doc-sec .secno{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--bronze)}
+.callout{border-left:3px solid var(--bronze);background:var(--bronze-soft);padding:14px 18px;font-size:14.5px;color:var(--ink2);max-width:72ch}
+.callout b{color:var(--ink)}
+.fig{margin:0;display:grid;gap:10px}
+.fig figcaption{font-size:13.5px;color:var(--mute);max-width:70ch}
+.imgstage{background:var(--stage);display:grid;place-items:center;padding:clamp(10px,2vw,24px);border:1px solid var(--stage-rule);
+  background-image:linear-gradient(var(--stage-grid) 1px,transparent 1px),linear-gradient(90deg,var(--stage-grid) 1px,transparent 1px);background-size:30px 30px}
+.imgstage img{display:block;max-height:520px;width:auto;max-width:100%;height:auto}
+
+/* barre e grafici */
+.bar{display:flex;height:34px;border:1px solid var(--rule);background:var(--surface);overflow:hidden}
+.bar>div{display:grid;align-items:center;padding:0 10px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;color:#fff;min-width:0}
+.hbars{display:grid;gap:7px}
+.hbar{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 78px;gap:12px;align-items:center;font-size:14px}
+.hbar .nm{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .tr{height:14px;background:var(--sunk);border:1px solid var(--rule);position:relative}
+.hbar .tr i{position:absolute;inset:0 auto 0 0;background:var(--sea)}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.chart{background:var(--surface);border:1px solid var(--rule);padding:14px 14px 10px}
+.chart svg{display:block;width:100%;height:auto}
+.chart svg text{font-family:var(--f-mono);font-size:11px;fill:var(--mute)}
+.chart .ax{stroke:var(--rule);stroke-width:1}
+.chart .gl{stroke:var(--rule);stroke-width:1;stroke-dasharray:2 4}
+.chart .ln{fill:none;stroke:var(--sea);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart .ar{fill:var(--sea-soft);stroke:none}
+.chart .mk{fill:var(--bronze);stroke:var(--surface);stroke-width:2}
+.chart .tx2{fill:var(--ink)!important;font-weight:500}
+.chart .cur{stroke:var(--bronze);stroke-width:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+
+/* calcolatori */
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;background:var(--surface);border:1px solid var(--rule);padding:clamp(16px,2.6vw,32px)}
+.ctrls{display:grid;gap:18px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:0 1px 1px 0}
+.out{background:var(--surface);padding:14px 16px;border:1px solid var(--rule);margin:0 -1px -1px 0;min-width:0}
+.out b{display:block;font-family:var(--f-disp);font-stretch:112%;font-weight:700;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.out b small{font-size:.55em;font-weight:600;color:var(--mute);margin-left:3px}
+.out span{display:block;margin-top:4px;font-size:12.5px;color:var(--mute);line-height:1.35}
+.out.hl b{color:var(--bronze)}
+.note{font-size:13px;color:var(--mute);line-height:1.5}
+
+/* componenti */
+.cat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(16px,3vw,36px);align-items:start}
+.cat-tools{display:grid;gap:12px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:4px 14px;align-items:center;width:100%;text-align:left;padding:13px 16px;border:1px solid var(--rule);border-bottom:0;background:var(--surface);cursor:pointer}
+.prow:last-child{border-bottom:1px solid var(--rule)}
+.prow:hover{background:var(--sunk)}
+.prow[aria-pressed="true"]{background:var(--sea-soft);border-left:3px solid var(--sea);padding-left:14px}
+.prow .nm{font-weight:650;font-size:15px;grid-column:1;grid-row:1}
+.prow .ly{font-size:12.5px;color:var(--mute);grid-column:1;grid-row:2}
+.prow .ms{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;font-size:14.5px;grid-column:2;grid-row:1}
+.mini{grid-column:1/-1;grid-row:3;height:6px;position:relative;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/19));margin-top:4px}
+.mini i{position:absolute;top:-3px;width:10px;height:12px;margin-left:-5px;background:var(--bronze);border-radius:1px}
+.pdetail{position:sticky;top:84px;background:var(--surface);border:1px solid var(--rule);display:grid}
+.pdetail .hd{padding:20px 22px 6px;display:grid;gap:6px}
+.pdetail .bd{padding:6px 22px 22px;display:grid;gap:16px}
+.pdetail .kv{font-size:14px}
+.pdetail .ph{padding:34px 22px;color:var(--mute);font-size:14.5px}
+
+/* modalità */
+.modestage{position:relative;padding:clamp(14px,2.4vw,30px);display:grid;place-items:center;min-height:clamp(220px,34vw,420px);overflow:hidden;--hz:62%}
+.modestage .sea{opacity:.9}
+.modestage img{display:block;width:min(100%,780px);height:auto;filter:drop-shadow(0 18px 20px rgba(0,8,14,.4));transition:opacity .25s}
+.speedo{position:absolute;left:16px;top:14px;font-family:var(--f-disp);font-stretch:125%;font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;z-index:2}
+.speedo small{font-size:.28em;color:var(--stage-bronze);margin-left:6px;letter-spacing:.04em;font-stretch:100%;font-weight:600}
+.srcline{position:absolute;right:16px;top:16px;z-index:2;text-align:right;color:var(--stage-mute)}
+
+/* schemi */
+.diagram{background:var(--surface);border:1px solid var(--rule);padding:12px}
+.diagram svg{display:block;width:100%;height:auto;min-width:640px}
+.diagram .scroll{overflow-x:auto}
+.diagram text{font-family:var(--f-body);font-size:13.5px;fill:var(--ink)}
+.diagram .t2{font-family:var(--f-mono);font-size:10.5px;fill:var(--mute);letter-spacing:.04em}
+.node rect{fill:var(--sunk);stroke:var(--rule);stroke-width:1.2}
+.node.on rect{stroke:var(--bronze);fill:var(--bronze-soft)}
+.edge{fill:none;stroke:var(--rule);stroke-width:2}
+.edge.on{stroke:var(--bronze);stroke-dasharray:7 6;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+
+/* video */
+.player{background:#000;position:relative;aspect-ratio:16/9;width:100%}
+.player video{width:100%;height:100%;display:block;background:#000}
+.chapters{display:grid;gap:0;border:1px solid var(--rule);background:var(--surface)}
+.chap{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px;border:0;border-bottom:1px solid var(--rule);background:transparent;text-align:left;cursor:pointer}
+.chap:last-child{border-bottom:0}
+.chap:hover{background:var(--sunk)}
+.chap[aria-current="true"]{background:var(--sea-soft);box-shadow:inset 3px 0 0 var(--sea)}
+.chap img{width:96px;height:54px;object-fit:cover;display:block;background:var(--stage)}
+.chap b{display:block;font-size:14.5px;color:var(--ink)}
+.chap span{font-size:13px;color:var(--mute);line-height:1.35}
+.chap time{font-family:var(--f-mono);font-size:12px;color:var(--mute)}
+.vlayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(16px,3vw,32px);align-items:start}
+
+/* incorporati */
+.embed{border:1px solid var(--stage-rule);background:var(--stage);position:relative}
+.embed iframe{display:block;width:100%;border:0;height:min(78vh,760px);min-height:480px;background:var(--stage)}
+.embed .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--stage-rule);color:var(--stage-mute);font-size:13px}
+.embed.full iframe{height:100%;min-height:0}
+.embed:fullscreen{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.ph-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--stage-mute);font-size:14px;pointer-events:none}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;align-items:center}
+kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:1px 7px;background:var(--surface);min-width:26px;text-align:center;display:inline-block}
+.seacard{display:grid;background:var(--surface);border:1px solid var(--rule);overflow:hidden}
+.seacard img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.seacard div{padding:12px 14px 14px;display:grid;gap:4px}
+.seacard p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.45}
+.meter{display:flex;gap:3px;margin-top:2px}
+.meter i{width:18px;height:5px;background:var(--rule)}
+.meter i.on{background:var(--bronze)}
+
+/* faq e glossario */
+details.faq{border-top:1px solid var(--rule)}
+details.faq:last-of-type{border-bottom:1px solid var(--rule)}
+details.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:650;font-size:1.05rem;display:flex;justify-content:space-between;gap:16px;align-items:center}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";font-family:var(--f-mono);font-size:20px;color:var(--bronze);flex:none}
+details.faq[open] summary::after{content:"–"}
+details.faq .ans{padding:0 0 20px;max-width:70ch;color:var(--ink2)}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.gloss div{padding:12px 0;border-bottom:1px solid var(--rule)}
+.gloss dt{font-weight:700;font-size:15px}
+.gloss dd{margin:2px 0 0;color:var(--ink2);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--rule);background:var(--surface)}
+.steps li{list-style:none;padding:16px;border-right:1px solid var(--rule);display:grid;gap:6px;align-content:start}
+.steps li:last-child{border-right:0}
+.steps ol,.steps{margin:0;padding:0}
+.steps li b{font-size:15px}
+.steps li span{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.steps li .lab{color:var(--bronze)}
+.sens td,.sens th{text-align:center;font-variant-numeric:tabular-nums}
+.sens td{font-weight:650}
+.sens td.bad{background:var(--warn-soft);color:var(--warn)}
+.sens td.good{background:var(--good-soft);color:var(--good)}
+.sens td.base{outline:2px solid var(--bronze);outline-offset:-2px}
+
+footer{background:var(--stage);color:var(--stage-ink);margin-top:0}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:44px}
+footer p{color:var(--stage-mute);font-size:14px;margin:8px 0 0;max-width:46ch}
+footer a{color:var(--stage-ink);text-decoration:none;display:block;padding:5px 0;font-size:14.5px}
+footer a:hover{color:var(--stage-bronze)}
+footer h4{color:var(--stage-mute);margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+/* aggiunte */
+.sheet .seg{border-color:var(--stage-rule)}
+.sheet .seg button{color:var(--stage-mute);border-color:var(--stage-rule)}
+.sheet .seg button[aria-pressed="true"]{background:var(--stage-ink);color:var(--stage)}
+.sheet .chk{color:var(--stage-mute)}
+.sheet :focus-visible{outline-color:var(--stage-sea)}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mcard{display:grid;gap:6px;padding:16px 18px;background:var(--surface);border:1px solid var(--rule);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.mcard:hover{border-color:var(--bronze);transform:translateY(-2px)}
+.mcard b{font-family:var(--f-disp);font-stretch:118%;font-weight:750;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1;font-variant-numeric:tabular-nums}
+.mcard b small{font-size:.45em;color:var(--bronze);margin-left:4px;font-weight:600}
+.mcard span{font-size:13.5px;color:var(--ink2);line-height:1.4}
+.steps li.done{background:var(--good-soft)}
+.steps li.done .lab{color:var(--good)}
+.embed:fullscreen iframe{height:100%;min-height:0}
+a.seacard{text-decoration:none;color:inherit}
+.seacard h3{font-size:1.02rem}
+.seacard small{font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;color:var(--mute)}
+.bar>div.k1{background:var(--k1)}.bar>div.k2{background:var(--k2)}.bar>div.k3{background:var(--k3)}
+.bar>div.k4{background:var(--k4)}.bar>div.k5{background:var(--k5)}.bar>div.k6{background:var(--k6)}
+.chart .sb{fill:var(--sea)}
+.chart .sb.lo{fill:var(--sea);opacity:.42}
+.chart .ln2{stroke:var(--bronze);stroke-width:1.6;stroke-dasharray:6 4}
+.hbar .tr i.b{background:var(--bronze)}
+@media (max-width:980px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width:1180px){
+  .mainnav{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--rule);padding:8px var(--gutr) 14px var(--gut);display:none;gap:0;margin:0}
+  .top.open .mainnav{display:flex}
+  .mainnav a{padding:12px 4px;border-bottom:1px solid var(--rule);font-size:16px}
+  #menu-btn{display:grid}
+  #theme-btn{margin-left:auto}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero-boat{margin:0 -6% 0 -6%;padding-bottom:12%}
+  .ledger-in{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledger-in div:nth-child(2n){border-right:0}
+  .ledger-in div:nth-child(2n+1){padding-left:0}
+  .ledger-in div{border-bottom:1px solid var(--stage-rule)}
+  .ledger-in div:last-child{grid-column:1/-1;border-bottom:0}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;display:flex;flex-wrap:nowrap;overflow-x:auto;max-height:none;gap:6px;padding-bottom:6px}
+  .toc .toc-t{display:none}
+  .toc button{border:1px solid var(--rule);white-space:nowrap;padding:7px 12px}
+  .toc button[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .cat,.vlayout,.calc{grid-template-columns:minmax(0,1fr)}
+  .pdetail{position:static}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps li{border-bottom:1px solid var(--rule)}
+  .steps li:last-child:nth-child(odd){grid-column:1/-1}
+  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .wrap>:first-child{grid-column:1/-1}
+}
+@media (max-width:620px){
+  .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+  .gloss{grid-template-columns:minmax(0,1fr)}
+  .hbar{grid-template-columns:minmax(0,1fr) 70px;gap:4px 10px}
+  .hbar .tr{grid-column:1/-1;grid-row:2}
+  .chap{grid-template-columns:72px minmax(0,1fr)}
+  .chap img{width:72px;height:41px}
+  .chap time{display:none}
+  .titleblock{grid-template-columns:repeat(2,auto)}
+  .ruler-lab{display:none}
+  .kv{grid-template-columns:minmax(0,1fr)}
+  .kv dt{border-bottom:0;padding-bottom:0}
+  .speedo{font-size:2.2rem}
+  .seacard small{letter-spacing:0;font-size:10.5px}
+  #group-bar>div{font-size:0}
+  .diagram::after{content:"Scorri di lato per vedere tutto lo schema →";display:block;margin-top:8px;font:10.5px/1.3 var(--f-mono);letter-spacing:.03em;color:var(--mute);text-align:right}
+  #drawing .sheet-bar::after{content:"Scorri di lato per vedere tutto il disegno →";flex-basis:100%;font:10.5px/1.3 var(--f-mono);letter-spacing:.03em;color:var(--stage-mute)}
+  table.stk thead{display:none}
+  table.stk,table.stk tbody,table.stk tr,table.stk td{display:block;width:100%}
+  table.stk tr{padding:11px 14px;border-bottom:1px solid var(--rule)}
+  table.stk tr:last-child{border-bottom:0}
+  table.stk td{border:0;padding:3px 0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;white-space:normal;text-align:left}
+  table.stk td::before{content:attr(data-l);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+  table.stk td:first-child{display:block;font-weight:700;padding-bottom:5px}
+  table.stk td:first-child::before{content:none}
+  table.stk td.nw{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Albatros 19, pagina iniziale">Albatros <b>19</b></a>
+    <nav class="mainnav" id="mainnav" aria-label="Sezioni del sito">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#progetto" data-nav="progetto">Progetto</a>
+      <a href="#componenti" data-nav="componenti">Componenti</a>
+      <a href="#prestazioni" data-nav="prestazioni">Prestazioni</a>
+      <a href="#modello" data-nav="modello">Modello 3D</a>
+      <a href="#gioco" data-nav="gioco">Gioco</a>
+      <a href="#video" data-nav="video">Video</a>
+      <a href="#sostenibilita" data-nav="sostenibilita">Sostenibilità</a>
+      <a href="#info" data-nav="info">Info</a>
+    </nav>
+    <button class="iconbtn" id="theme-btn" type="button" aria-label="Cambia tema chiaro o scuro" title="Tema chiaro o scuro">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+    <button class="iconbtn" id="menu-btn" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mainnav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="ruler-wrap" aria-hidden="true"><div class="ruler" id="ruler"><i></i></div><span class="ruler-lab" id="ruler-lab">0,0 / 19 m</span></div>
+</header>
+<main id="main" tabindex="-1">
+<section class="view" data-view="home" hidden>
+  <div class="hero stage">
+    <div class="sea" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Progetto concettuale · catamarano a idrogeno</p>
+          <h1>Albatros<span>19</span></h1>
+          <p class="lead">Diciannove metri, due scafi, 205 km/h. Nessuna CO₂ in esercizio e, a bordo, una casa completa: cucina, letto e acqua depurata.</p>
+          <div class="cta">
+            <a class="btn" href="#gioco">Guida la barca</a>
+            <a class="btn ghost" href="#video">Guarda il video</a>
+            <a class="btn ghost" href="#modello">Apri il modello 3D</a>
+          </div>
+        </div>
+        <figure class="hero-boat">
+          <img src="img/hero.webp" width="1789" height="715" alt="Albatros 19 in vista a tre quarti da prua: due scafi bianchi, ponte grafite, cockpit a bolla e tetto solare nero">
+        </figure>
+      </div>
+    </div>
+    <div class="ledger">
+      <div class="wrap ledger-in">
+        <div><b>205<small>km/h</small></b><span>velocità di sprint, per circa 17 minuti</span></div>
+        <div><b>19,0<small>m</small></b><span>lunghezza; 4,85 m di larghezza, 3,7 m al tetto</span></div>
+        <div><b>0<small>g CO₂</small></b><span>allo scarico: l’unico scarico è acqua</span></div>
+        <div><b>181<small>km</small></b><span>a 55 km/h con le sole celle a combustibile</span></div>
+        <div><b>956<small>km</small></b><span>a 8 km/h con i pod elettrici, in cinque giorni</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Dentro il progetto</p>
+        <h2>Leggi, guarda, esplora, guida</h2>
+        <p class="lead">Tutto quello che esiste di Albatros 19 sta in queste pagine: i calcoli, il modello in scala reale, un gioco di guida e un video di presentazione.</p>
+      </div>
+      <div class="grid g4">
+        <a class="entry" href="#progetto">
+          <div class="pic sm"><img src="img/side_moor.webp" width="2000" height="583" alt="Profilo di Albatros 19" loading="lazy"></div>
+          <div class="tx"><h3>Documentazione</h3><p>Requisiti, tavole quotate, energia, comandi, pesi e rischi: quindici capitoli con i numeri e le ipotesi.</p><span class="go">Apri il progetto →</span></div>
+        </a>
+        <a class="entry" href="#modello">
+          <div class="pic sm"><img src="img/xray.webp" width="1550" height="970" alt="Vista radiografica con batterie, celle e serbatoi" loading="lazy"></div>
+          <div class="tx"><h3>Modello 3D</h3><p>36 componenti in scala reale. Spaccato, esploso, vetro apribile e scheda tecnica per ogni parte.</p><span class="go">Esplora il modello →</span></div>
+        </a>
+        <a class="entry" href="#gioco">
+          <div class="pic cover"><img src="img/game_agitato.jpg" width="1280" height="720" alt="Il gioco Traversata in mare agitato" loading="lazy"></div>
+          <div class="tx"><h3>Traversata, il gioco</h3><p>Guida il catamarano tra le boe in cinque condizioni di mare, dal calmo alla tempesta e alla notte.</p><span class="go">Gioca nel sito →</span></div>
+        </a>
+        <a class="entry" href="#video">
+          <div class="pic cover"><img src="img/poster.jpg" width="1280" height="720" alt="Fotogramma del video di presentazione" loading="lazy"></div>
+          <div class="tx"><h3>Video</h3><p>Un minuto e mezzo con colonna sonora: esterno, scafi, cockpit, interni, sistemi e le quattro andature.</p><span class="go">Guarda il video →</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">L’idea</p>
+        <h2>Una barca che sa andare piano e, per un quarto d’ora, molto forte</h2>
+      </div>
+      <div class="grid g3">
+        <div class="prose"><h4>Andature</h4><h3 style="margin:10px 0">Tre velocità, tre fonti di energia</h3><p>Otto chilometri orari con due pod elettrici per vivere a bordo per giorni. Cinquantacinque con le sole celle a combustibile. Duecentocinque in sprint, con le batterie in aiuto.</p></div>
+        <div class="prose"><h4>Energia</h4><h3 style="margin:10px 0">Idrogeno verde, batterie e sole</h3><p>50 kg di idrogeno a 700 bar, celle PEM da 400 kW, 514 kWh di batterie e circa 30 m² di pannelli sul tetto. A poppa, per bilanciare il cockpit.</p></div>
+        <div class="prose"><h4>Abitare</h4><h3 style="margin:10px 0">Una casa a bordo</h3><p>Un modulo di 5,4 m con cucina a induzione, letto doppio, bagno e dissalatore a osmosi inversa da 60 litri all’ora. Si vive con le sole batterie per 43 giorni.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:center;gap:clamp(24px,5vw,72px)">
+        <div class="prose">
+          <p class="eyebrow">Senza giri di parole</p>
+          <h2 style="margin-bottom:18px">I 200 km/h sono uno sprint, non una crociera</h2>
+          <p>Unire zero CO₂, 200 km/h, 13 tonnellate e un alloggio completo ha un limite fisico: lo sprint dura circa 17 minuti e copre 59 chilometri in acqua calma. Gli altri requisiti sono soddisfatti senza compromessi.</p>
+          <p>Il progetto è preliminare: potenze, pesi e autonomie sono calcolati con ipotesi dichiarate in ogni capitolo, non provati in vasca né simulati in fluidodinamica.</p>
+          <p style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 0"><a class="btn" href="#progetto">Vedi la verifica dei requisiti</a><a class="btn ghost" href="#prestazioni">Prova i calcolatori</a></p>
+        </div>
+        <div class="grid g2" id="home-modes" style="gap:12px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Cinque mari</p>
+        <h2>Prova la barca in mare, prima che esista</h2>
+        <p class="lead">Calmo, mosso, agitato, tempesta, notte. Le onde sono vere somme di Gerstner, lo scafo soffre i colpi e l’energia finisce.</p>
+      </div>
+      <div class="grid g5" id="home-seas"></div>
+      <p style="margin:28px 0 0"><a class="btn" href="#gioco">Apri il gioco</a></p>
+    </div>
+  </div>
+</section>
+<section class="view" data-view="progetto" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Documentazione di progetto</p>
+      <h2 style="max-width:20ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Un catamarano a idrogeno da 205 km/h, con una casa dentro</h2>
+      <p class="lead" style="margin-top:18px">Quindici capitoli, dai requisiti ai rischi. Ogni numero ha la sua ipotesi dichiarata, e le tavole sono quotate sul modello 3D.</p>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap doc">
+      <nav class="toc" id="toc" aria-label="Capitoli"><div class="toc-t">Capitoli</div></nav>
+      <div id="doc-body">
+
+        <section class="doc-sec" id="s-sintesi" data-toc="Sintesi e requisiti">
+          <header><span class="secno">1</span><h2>Sintesi e requisiti</h2></header>
+          <div class="prose">
+            <p>Albatros 19 è un catamarano a scafi stretti di 19 m che raggiunge 205 km/h in sprint e naviga per giorni a 8 km/h, senza emettere CO₂ in esercizio. L’energia viene da idrogeno verde in celle a combustibile (400 kW), da 514 kWh di batterie ad alta potenza e da circa 30 m² di pannelli solari.</p>
+            <p>I 200 km/h sono una modalità di sprint: durano circa 17 minuti (59 km) in acqua calma. È il limite fisico di unire zero CO₂, 200 km/h, 13 tonnellate di dislocamento e un alloggio completo.</p>
+          </div>
+          <div class="callout"><b>Progetto preliminare.</b> Potenze, pesi e autonomie sono calcolati con ipotesi dichiarate in ogni capitolo. Non sono stati verificati in vasca né con simulazione fluidodinamica (CFD).</div>
+          <h3>Verifica dei requisiti</h3>
+          <p class="muted" style="margin:-12px 0 0">Tredici requisiti su quindici sono soddisfatti pienamente. Due hanno un limite dichiarato: lo sprint dura 17 minuti e i viaggi lunghi dipendono dai porti con idrogeno.</p>
+          <div class="tbl-wrap"><table id="t-req"></table></div>
+        </section>
+
+        <section class="doc-sec" id="s-dati" data-toc="Dati principali">
+          <header><span class="secno">2</span><h2>Dati principali</h2></header>
+          <p class="prose muted" style="margin:0">La barca rispetta i tre limiti: 4,85 m contro 5 m di larghezza, 3,7 m al tetto (4,96 m con l’albero radar alzato) e 19,0 m di lunghezza, esattamente al limite. Il dislocamento di 13 t è la somma dei pesi del capitolo 13.</p>
+          <dl class="kv" id="kv-dati"></dl>
+        </section>
+
+        <section class="doc-sec" id="s-tavole" data-toc="Tavole quotate">
+          <header><span class="secno">3</span><h2>Tavole quotate</h2></header>
+          <p class="prose muted" style="margin:0">I disegni sono viste ortografiche del modello 3D. La griglia è di un metro e parte dalla poppa; le quote sono in metri.</p>
+          <div id="drawing"></div>
+        </section>
+
+        <section class="doc-sec" id="s-architettura" data-toc="Architettura generale">
+          <header><span class="secno">4</span><h2>Architettura generale</h2></header>
+          <div class="prose">
+            <p>Albatros 19 è un catamarano con due scafi slanciati uniti da un ponte-ala. Il cockpit sta a prua, l’alloggio a metà barca e le macchine nei due scafi, in modo simmetrico: ogni scafo contiene un motore, metà delle celle a combustibile e dei serbatoi e due stringhe di batterie, così la barca non sbanda.</p>
+          </div>
+          <div class="sheet" style="padding:12px 0 4px">
+            <div class="drawing-scroll"><div id="layout-diagram"></div></div>
+            <div class="titleblock"><div><b>Tavola</b><span>A5 · Disposizione</span></div><div><b>Asse</b><span>m da poppa</span></div><div><b>Baricentro</b><span>7,78 m</span></div><div><b>Unità</b><span>m</span></div></div>
+          </div>
+          <div class="grid g2" style="align-items:center">
+            <figure class="fig"><div class="imgstage"><img src="img/exploded.webp" width="991" height="944" alt="Modello esploso: tetto solare, guscio, interni, ponte-ala e scafi separati" loading="lazy"></div><figcaption>Esploso del modello: dal tetto solare ai due scafi, con i sistemi nel ponte e negli scafi.</figcaption></figure>
+            <div class="prose">
+              <h3 style="margin-bottom:10px">Cinque zone</h3>
+              <p><strong>Scafi.</strong> Ciascuno è lungo 17,5 m al galleggiamento e largo 1,15 m, con doppio gradino a 5,3 e 10,2 m da poppa. Interasse di 3,7 m, costruzione in sandwich di carbonio.</p>
+              <p><strong>Ponte-ala.</strong> Circa 15 m tra 3 e 18 m da poppa, 55 m² di superficie: tiene insieme gli scafi e dà portanza.</p>
+              <p><strong>Modulo abitativo.</strong> 5,4 × 3,0 m tra 4,3 e 9,7 m da poppa. Il tetto solare continua fino al cockpit.</p>
+              <p><strong>Cockpit.</strong> 3,2 m a prua, con il pilota davanti e i due passeggeri affiancati dietro.</p>
+              <p><strong>Vano tecnico.</strong> Celle, idrogeno, batterie e acqua tra 4 e 11 m da poppa; motori ed eliche più indietro, pod di bassa velocità a 13 m.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-idro" data-toc="Idrodinamica e potenza">
+          <header><span class="secno">5</span><h2>Idrodinamica, aerodinamica e potenza</h2></header>
+          <div class="prose">
+            <p>La potenza richiesta passa da 382 kW a 55 km/h a 1.853 kW a 205 km/h. Sopra i 55 km/h le celle da sole non bastano: a 205 km/h le batterie forniscono circa 1.470 kW. I 2.200 kW installati lasciano un margine del 19% sullo sprint.</p>
+          </div>
+          <div class="grid g2">
+            <div class="prose"><h3 style="margin-bottom:8px">Scafi</h3><p>Due scafi stretti (lunghezza 15 volte la larghezza) con doppio gradino: a bassa velocità hanno poca resistenza, in planata il gradino riduce la superficie bagnata.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Ponte-ala</h3><p>Con 55 m² e un coefficiente di portanza di 0,45 sostiene 49 kN a 205 km/h: il 39% del peso. Il resto lo porta l’acqua.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Aria</h3><p>Con un CdA di 2,1 m² la resistenza dell’aria vale 4,2 kN a 205 km/h e assorbe 238 kW, il 13% della potenza di sprint.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Resistenza totale</h3><p>Il progetto assume il 16,7% del peso a 205 km/h (portanza/resistenza circa 6), con un massimo relativo del 12,5% a 40 km/h. È una stima da sostituire con prove in vasca.</p></div>
+          </div>
+          <div>
+            <h4 style="margin-bottom:8px">Chi porta il peso a 205 km/h</h4>
+            <div class="bar" aria-label="Ripartizione del peso a 205 km/h"><div style="width:39%;background:var(--fill-bronze);color:#fff">Ponte-ala 39%</div><div style="width:61%;background:var(--fill-sea);color:#fff">Acqua 61%</div></div>
+          </div>
+          <div class="callout"><b>Niente foil portanti.</b> A 205 km/h (110 nodi) i foil convenzionali cavitano: la portanza viene da scafi a gradino e ponte-ala, da verificare in CFD. Sul modello lo scafo si solleva di soli 0,45 m con 2,4° di assetto.</div>
+          <p class="muted small prose" style="margin:0">Termini di confronto: il record elettrico che ho trovato è di 183 km/h, con un idroplano da 150 kW (Electrek); la Frauscher x Porsche 850 Fantom ha fatto 92,3 km/h di media con una propulsione fino a 400 kW (Porsche Newsroom).</p>
+        </section>
+
+        <section class="doc-sec" id="s-propulsione" data-toc="Propulsione ed energia">
+          <header><span class="secno">6</span><h2>Propulsione ed energia</h2></header>
+          <div class="prose"><p>Due motori elettrici indipendenti da 1,1 MW di picco muovono due eliche di superficie. Per le basse velocità due pod retrattili da 30 kW sostituiscono le eliche principali, inefficienti sotto i 20 km/h. Le celle a combustibile danno la potenza di base, le batterie coprono la differenza negli sprint e il solare alimenta i servizi di bordo.</p></div>
+          <div>
+            <h4 style="margin-bottom:10px">Schema dell’energia, per andatura</h4>
+            <div class="seg" id="flow-modes" style="margin-bottom:12px"></div>
+            <div class="diagram"><div class="scroll"><div id="flow"></div></div></div>
+          </div>
+          <div class="tbl-wrap"><table id="t-prop"></table></div>
+          <div class="grid g2">
+            <div class="prose"><h3 style="margin-bottom:8px">Perché eliche di superficie</h3><p>Le eliche completamente immerse sono limitate dalla cavitazione. Quelle di superficie lavorano a giri più alti perché le pale escono e rientrano in acqua.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">L’ipotesi più delicata</h3><p>Il rendimento dell’elica: il progetto usa 0,70, il limite alto dell’intervallo 60-70% indicato dalla fonte. Con 0,60 la potenza a 205 km/h sale da 1,85 a 2,15 MW, quasi tutta quella installata.</p></div>
+          </div>
+          <h3>Energia a bordo</h3>
+          <div>
+            <div class="bar" aria-label="Energia utilizzabile a bordo"><div style="width:33.76%;background:var(--fill-sea);color:#fff">Batterie 424 kWh</div><div style="width:66.24%;background:var(--fill-bronze);color:#fff">Idrogeno 832 kWh</div></div>
+            <p class="note" style="margin-top:8px">Energia utilizzabile totale: 1.256 kWh.</p>
+          </div>
+          <div class="grid g3">
+            <div class="prose"><h4>Idrogeno</h4><p style="margin-top:8px">50 kg a 700 bar in 1.000 kg di serbatoi (5% di massa, ipotesi). Con celle al 50% e 33,3 kWh/kg di potere calorifico, un chilogrammo dà 16,65 kWh elettrici.</p></div>
+            <div class="prose"><h4>Batterie</h4><p style="margin-top:8px">514 kWh nominali a 150 Wh/kg di pacco (3.430 kg, ipotesi), 424 kWh utilizzabili. In sprint scaricano a circa 2,8 C.</p></div>
+            <div class="prose"><h4>Solare</h4><p style="margin-top:8px">Circa 30 m² al 22% danno 6,6 kWp: da 6,7 kWh al giorno in dicembre a 31,8 in luglio, 19 di media (ipotesi per il Mediterraneo).</p></div>
+          </div>
+          <p class="prose muted small" style="margin:0"><strong>Costo di uno sprint.</strong> Uno sprint completo e la successiva ricarica delle batterie dalle celle consumano circa 33 kg dei 50 kg di idrogeno (7 kg per lo sprint, 26 per la ricarica). Dalla rete di banchina la ricarica non costa idrogeno.</p>
+        </section>
+
+        <section class="doc-sec" id="s-modalita" data-toc="Modalità di navigazione">
+          <header><span class="secno">7</span><h2>Modalità di navigazione</h2></header>
+          <div class="prose"><p>Cinque modalità più l’ormeggio. Un sistema di gestione dell’energia sceglie la sorgente in base alla velocità richiesta e allo stato di carica. Le autonomie usano tutta l’energia a bordo (424 kWh di batteria e 832 kWh di idrogeno) e nell’ultima colonna sono ridotte del 20%.</p></div>
+          <div class="tbl-wrap"><table id="t-modes"></table></div>
+          <div class="grid g2">
+            <div class="prose"><p><strong>Sprint.</strong> Solo in acqua calma (onda sotto 0,3 m, ipotesi di progetto) e con i tre occupanti allacciati. Il modulo abitativo è chiuso e inaccessibile sopra i 40 km/h.</p><p><strong>Crociera veloce.</strong> 55 km/h è la velocità massima che le celle sostengono da sole (385 kW netti): si viaggia senza scaricare la batteria dello sprint.</p></div>
+            <div class="prose"><p><strong>Bassa velocità.</strong> Le potenze includono 5 kW di servizi di bordo, un valore prudente: il consumo abitativo reale è di circa 0,4 kW di media.</p><p><strong>Solo solare.</strong> In dicembre i pannelli (6,7 kWh al giorno) non coprono il carico abitativo di 9,9 kWh; da febbraio a ottobre lo coprono e avanza energia per la propulsione.</p></div>
+          </div>
+          <p style="margin:0"><a class="btn ghost sm" href="#prestazioni">Calcola autonomia e tempi →</a></p>
+        </section>
+
+        <section class="doc-sec" id="s-cockpit" data-toc="Cockpit e comandi">
+          <header><span class="secno">8</span><h2>Cockpit, sedili e comandi</h2></header>
+          <div class="grid g2" style="align-items:center">
+            <figure class="fig"><div class="imgstage"><img src="img/cockpit.webp" width="1488" height="841" alt="Cockpit con canopy aperto, sedile del pilota e due sedili dietro" loading="lazy"></div><figcaption>Il canopy si apre dal lato posteriore, con la cerniera sul davanti (circa 17°). Si apre solo sotto i 40 km/h.</figcaption></figure>
+            <div class="prose">
+              <p>Il cockpit è una cellula di carbonio a prua con canopy a bolla: il pilota siede davanti al centro, i due passeggeri affiancati dietro. I tre sono allacciati con cinture a 5 punti su sedili con 100 mm di corsa ammortizzata (ipotesi).</p>
+              <p><strong>Plancia a 180°.</strong> Una console bassa a ferro di cavallo avvolge il pilota, 0,5 m sopra il pavimento e sotto la linea del vetro: davanti non resta nessun montante o schermo alto a coprire la vista.</p>
+              <p><strong>Comandi.</strong> Sterzo elettrico con volante a yoke aperto in alto, due manette lineari (una per elica) e un tasto rosso protetto per lo Sprint. A sinistra il joystick per i due pod a 360°, a bassa velocità. Un cordino d’arresto è agganciato al pilota.</p>
+            </div>
+          </div>
+          <div class="grid g3">
+            <div class="prose"><h4>Visione</h4><p style="margin-top:8px">Quadro strumenti da circa 15″ e due schermi multifunzione da circa 12″. Radar e LiDAR con portata di 800 m (ipotesi): a 205 km/h la barca percorre 57 m al secondo, quindi si hanno circa 14 secondi per vedere un ostacolo.</p></div>
+            <div class="prose"><h4>Sicurezza dei comandi</h4><p style="margin-top:8px">Tre computer di controllo a voto di maggioranza: un guasto singolo non produce comandi errati. Lo sprint si abilita solo con i tre occupanti allacciati e il modulo abitativo chiuso.</p></div>
+            <div class="prose"><h4>Limitatore d’inviluppo</h4><p style="margin-top:8px">Riduce la potenza se onda, beccheggio o accelerazioni superano le soglie. Sopra i 100 km/h limita la virata a 0,3 g. AIS, VHF con chiamata digitale, EPIRB e collegamento satellitare.</p></div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-abitare" data-toc="Unità abitativa">
+          <header><span class="secno">9</span><h2>Unità abitativa</h2></header>
+          <div class="grid g2" style="align-items:center">
+            <div class="prose">
+              <p>Il modulo è una scatola di carbonio e sughero di 5,4 × 3,0 m, alta 1,95 m all’interno, a metà barca. Pesa 1.100 kg ed è abitabile all’ormeggio e sotto i 40 km/h, non in sprint.</p>
+              <p><strong>Acqua.</strong> Per 3 persone servono circa 120 L al giorno (40 L a testa, ipotesi): due ore di dissalatore al giorno e un serbatoio che dura 2,5 giorni anche a macchina ferma. Il progetto assume 8 Wh/L, compresi prefiltri, UV e pompe: 120 L costano circa 1 kWh.</p>
+            </div>
+            <figure class="fig"><div class="imgstage"><img src="img/interior.webp" width="1426" height="613" alt="Interni visti dall’alto con guscio e tetto rimossi: zona giorno, cucina, bagno e letto" loading="lazy"></div><figcaption>Interni senza guscio: letto a poppa, cucina a dritta, bagno e dinette verso prua.</figcaption></figure>
+          </div>
+          <div class="tbl-wrap"><table id="t-hab"></table></div>
+          <div>
+            <h4 style="margin-bottom:10px">Dove vanno i 9,9 kWh al giorno</h4>
+            <div class="hbars" id="load-bars"></div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-manovra" data-toc="Manovrabilità">
+          <header><span class="secno">10</span><h2>Manovrabilità</h2></header>
+          <div class="prose"><p>A bassa velocità la barca si guida con un joystick e gira su se stessa. Il raggio di virata a 0,3 g (il limite imposto sopra i 100 km/h) cresce col quadrato della velocità.</p></div>
+          <div class="calc">
+            <div class="ctrls">
+              <label class="f"><span class="lab">Velocità: <b id="tr-v" class="num">100</b> km/h</span><input type="range" id="tr-in" min="10" max="205" value="100" step="1"></label>
+              <p class="note" style="margin:0">Raggio = v² / (0,3 × g), con g = 9,81 m/s².</p>
+            </div>
+            <div class="outs">
+              <div class="out hl"><b id="tr-r">262<small>m</small></b><span>raggio di virata</span></div>
+              <div class="out"><b id="tr-d">524<small>m</small></b><span>diametro del cerchio</span></div>
+              <div class="out"><b id="tr-l">14<small>×</small></b><span>raggio, in lunghezze di barca</span></div>
+              <div class="out"><b id="tr-t">16<small>s</small></b><span>per cambiare rotta di 90°</span></div>
+            </div>
+          </div>
+          <div class="grid g3">
+            <div class="prose"><h4>Ormeggio</h4><p style="margin-top:8px">Due pod a 360° per avanzamento laterale e rotazione sul posto. Telecamere a 360°, sonar a prua e GNSS RTK assistono l’attracco, che può essere automatico.</p></div>
+            <div class="prose"><h4>20-100 km/h</h4><p style="margin-top:8px">La differenza di coppia tra i due motori, due timoni bilanciati e gli interceptor governano rotta e assetto.</p></div>
+            <div class="prose"><h4>Sprint</h4><p style="margin-top:8px">Timone quasi bloccato, rotta corretta con piccole differenze di spinta. Per invertire la rotta si scende sotto i 100 km/h.</p></div>
+          </div>
+        </section>
+
+        <section class="doc-sec" id="s-sicurezza" data-toc="Stabilità e sicurezza">
+          <header><span class="secno">11</span><h2>Stabilità, sicurezza e struttura</h2></header>
+          <div class="prose"><p>La stabilità a riposo è molto alta (GM stimato di 6,8 m, calcolo semplificato). Il rischio vero è a 205 km/h, dove una barca veloce può impennarsi o ribaltarsi: il progetto lo affronta con assetto attivo, limiti d’inviluppo e una cellula di sopravvivenza per i tre sedili.</p></div>
+          <div class="grid g3">
+            <div class="prose"><h3 style="margin-bottom:8px">Stabilità</h3><p><strong>A riposo.</strong> Interasse di 3,7 m: la barca non sbanda, ma il moto ondoso può essere secco.</p><p><strong>In sprint.</strong> Un impennaggio con flap attivi tiene il beccheggio sotto la soglia di sicurezza; se la supera, la potenza cala da sola.</p><p><strong>Mare.</strong> Lo sprint è ammesso solo in acqua calma.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Sicurezza</h3><p><strong>Idrogeno.</strong> Serbatoi in vani ventilati con rilevatori di gas, linee a doppia parete, sfiati e chiusura automatica.</p><p><strong>Elettrica.</strong> Quattro stringhe di batterie indipendenti, monitor di isolamento, antincendio nel vano.</p><p><strong>Ridondanza.</strong> Se un motore si ferma l’altro permette di rientrare; i pod sono una terza fonte di spinta.</p></div>
+            <div class="prose"><h3 style="margin-bottom:8px">Struttura</h3><p><strong>Scafi e ponte.</strong> Carbonio e schiuma PET a celle chiuse, dimensionati per gli urti sull’acqua a 205 km/h.</p><p><strong>Cockpit.</strong> Gabbia di carbonio a deformazione controllata attorno ai tre sedili.</p><p><strong>Occupanti.</strong> Cinture a 5 punti, canopy sganciabile, giubbotti autogonfiabili, EPIRB, zattera e compartimenti stagni.</p></div>
+          </div>
+          <p class="prose muted small" style="margin:0">Un catamarano capovolto resta a galla; il canopy si sgancia anche da capovolti. La riserva d’aria di emergenza per ogni occupante è ancora da definire.</p>
+        </section>
+
+        <section class="doc-sec" id="s-materiali" data-toc="Materiali e durabilità">
+          <header><span class="secno">12</span><h2>Materiali e durabilità</h2></header>
+          <div class="prose"><p>La barca non emette CO₂ in esercizio, ma non è a emissioni zero lungo tutta la vita: carbonio e batterie hanno un costo di produzione che il progetto riduce con riciclo e seconda vita, senza azzerarlo.</p></div>
+          <div class="tbl-wrap"><table id="t-mat"></table></div>
+          <p class="prose muted small" style="margin:0">I componenti sono sostituibili a moduli (celle, batterie, motori, pod). La vita di celle e batterie va confermata con i fornitori. Con 8 km/h la barca naviga 5 giorni di fila e l’alloggio vive 43 giorni sulle sole batterie: il limite è l’idrogeno, che oggi si trova solo in pochi porti attrezzati.</p>
+          <h3>Estetica</h3>
+          <div class="prose"><p>Il nome viene dall’albatro: una linea lunga, bassa e continua, con il ponte-ala come elemento che unisce tutto. Prua a lama, tetto solare nero e liscio integrato nel modulo, fascia di vetro continua, pod e albero radar ritratti a velocità elevata. Scafi bianco perla, ponte grafite, dettagli in bronzo; interni in sughero chiaro, lino e legno certificato FSC.</p></div>
+        </section>
+
+        <section class="doc-sec" id="s-pesi" data-toc="Pesi e baricentro">
+          <header><span class="secno">13</span><h2>Pesi e baricentro</h2></header>
+          <div class="prose"><p>La barca pesa 12.964 kg a pieno carico, con il baricentro a 7,78 m dalla poppa: il 44% della lunghezza al galleggiamento, valore tipico per scafi plananti (da confermare in vasca). Batterie e serbatoi stanno a poppa per bilanciare il cockpit a prua. Consumare tutto l’idrogeno sposta il baricentro di meno di 1 cm.</p></div>
+          <div class="hbars" id="mass-bars"></div>
+          <p class="note prose" style="margin:0">Le masse di batterie (150 Wh/kg a livello di pacco), celle (0,5 kW/kg di sistema) e serbatoi a 700 bar (5% di massa) sono ipotesi di progetto, non dati di catalogo.</p>
+        </section>
+
+        <section class="doc-sec" id="s-rischi" data-toc="Rischi e prossimi passi">
+          <header><span class="secno">14</span><h2>Rischi, limiti e prossimi passi</h2></header>
+          <div class="prose"><p>Il rischio principale è la velocità: i 205 km/h reggono con portanza/resistenza (L/D) di 6 e rendimento dell’elica di 0,60, oppure con L/D 5,5 e rendimento 0,65, ma non con valori inferiori. Nel caso peggiore della tabella la velocità massima con i 2,2 MW installati scende a 158 km/h.</p></div>
+          <div class="tbl-wrap"><table class="sens" id="t-sens"></table></div>
+          <p class="note prose" style="margin:0">Velocità massima con 2,2 MW elettrici e massa fissa di 12.964 kg (calcolo di progetto, rendimento elettrico 0,94). Il progetto parte da L/D = 6 e rendimento 0,70; con L/D = 6 e rendimento 0,60 lo sprint cala a 49 km.</p>
+          <div class="grid g2">
+            <ul class="prose" style="margin:0;padding-left:1.1em;color:var(--ink2)">
+              <li><strong>Nessun precedente.</strong> Una barca da 13 t con alloggio a 205 km/h non ha precedenti e il progetto non è stato verificato.</li>
+              <li><strong>Mare mosso.</strong> Sopra 0,3 m di onda lo sprint non è consentito: i carichi d’urto crescono col quadrato della velocità.</li>
+              <li><strong>Idrogeno.</strong> Il rifornimento a 700 bar richiede porti attrezzati; non c’è produzione a bordo.</li>
+            </ul>
+            <ul class="prose" style="margin:0;padding-left:1.1em;color:var(--ink2)">
+              <li><strong>Assetto.</strong> A 205 km/h una barca può impennarsi: il controllo attivo va dimostrato in vasca e al simulatore.</li>
+              <li><strong>Omologazione.</strong> Nessuna categoria standard copre una barca abitabile a 200 km/h: serve un percorso dedicato.</li>
+              <li><strong>Componenti e costi.</strong> Batterie, celle e serbatoi sono ipotesi non verificate con i fornitori. Il costo non è stato stimato.</li>
+            </ul>
+          </div>
+          <h3>Prossimi passi</h3>
+          <ol class="steps" id="next-steps"></ol>
+        </section>
+
+        <section class="doc-sec" id="s-fonti" data-toc="Fonti">
+          <header><span class="secno">15</span><h2>Fonti</h2></header>
+          <ul class="prose" style="margin:0;padding-left:1.1em;color:var(--ink2)" id="sources"></ul>
+          <p class="note prose" style="margin:0">Pesi, potenze, autonomie, GM e raggi di virata sono calcoli di questo progetto. L’irraggiamento solare mensile (da 1,4 a 6,7 ore di sole equivalente al giorno) è un’ipotesi per il Mediterraneo a circa 40° N, con rendimento d’impianto del 72%, non verificata su una fonte.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" data-view="componenti" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Catalogo</p>
+      <h2 style="max-width:18ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">36 componenti, uno per uno</h2>
+      <p class="lead" style="margin-top:18px">Massa, posizione lungo la barca e specifiche di ogni parte del modello 3D. Filtra per gruppo, cerca per nome, ordina per peso.</p>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap">
+      <div class="calc" style="grid-template-columns:minmax(0,1fr);margin-bottom:clamp(24px,4vw,40px)">
+        <div>
+          <h4 style="margin-bottom:10px">Dove vanno i 12.964 kg, per gruppo</h4>
+          <div class="bar" id="group-bar" style="height:42px"></div>
+          <div class="legend" id="group-legend"></div>
+        </div>
+      </div>
+      <div class="cat">
+        <div>
+          <div class="cat-tools">
+            <label class="f"><span class="lab">Cerca</span><input type="search" id="p-q" placeholder="Per esempio: batteria, elica, canopy" autocomplete="off"></label>
+            <div class="chips" id="p-chips" role="group" aria-label="Filtra per gruppo"></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <span class="lab muted">Ordina</span>
+              <div class="seg" id="p-sort"><button type="button" aria-pressed="true" data-s="x">Posizione</button><button type="button" aria-pressed="false" data-s="m">Massa</button><button type="button" aria-pressed="false" data-s="n">Nome</button></div>
+              <span class="note" id="p-count"></span>
+            </div>
+          </div>
+          <div id="p-list"></div>
+        </div>
+        <aside class="pdetail" id="p-detail" aria-live="polite"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="prestazioni" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Prestazioni</p>
+      <h2 style="max-width:20ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Quanto va lontano, a che velocità</h2>
+      <p class="lead" style="margin-top:18px">Scegli un’andatura o muovi il cursore: potenza, sorgente, autonomia e tempi vengono dal bilancio energetico del progetto.</p>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Andature</p><h2>Quattro modi di muoversi</h2></div>
+      <div class="stage modestage" id="mode-stage">
+        <div class="sea" aria-hidden="true"></div>
+        <div class="speedo"><span id="m-km">0</span><small>km/h</small></div>
+        <div class="srcline lab" id="m-src">Pannelli solari</div>
+        <img id="m-img" src="img/mode_moor.webp" width="1300" height="661" alt="Albatros 19 all’ormeggio">
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin:16px 0">
+        <div class="seg" id="m-seg" role="group" aria-label="Andatura"></div>
+        <span class="note" id="m-note" style="max-width:62ch"></span>
+      </div>
+      <div class="outs" id="m-outs"></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Calcolatore</p><h2>Velocità, potenza e autonomia</h2>
+        <p>Muovi il cursore da 8 a 205 km/h. Il calcolo parte dai punti dichiarati nel progetto (8, 55, 80 e 205 km/h) e interpola quelli in mezzo: i valori intermedi sono stime.</p></div>
+      <div class="calc">
+        <div class="ctrls">
+          <label class="f"><span class="lab">Velocità: <b id="s-v" class="num">55</b> km/h (<span id="s-kn" class="num">30</span> nodi)</span><input type="range" id="s-in" min="8" max="205" value="55" step="1"></label>
+          <label class="chk"><input type="checkbox" id="s-res" checked> Riserva del 20%</label>
+          <p class="note" style="margin:0">Energia utilizzabile 1.256 kWh (424 di batterie, 832 di idrogeno), celle da 385 kW netti, solare escluso. Sopra 55 km/h il limite è la batteria.</p>
+        </div>
+        <div>
+          <div class="outs" id="s-outs"></div>
+          <p class="note" id="s-src" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:clamp(16px,2.4vw,28px)">
+        <div class="chart"><h4 style="margin-bottom:6px">Potenza richiesta (kW)</h4><div id="ch-power"></div></div>
+        <div class="chart"><h4 style="margin-bottom:6px">Autonomia con tutta l’energia (km)</h4><div id="ch-range"></div></div>
+      </div>
+      <p class="note prose" style="margin-top:12px">Nei quattro punti del progetto i risultati coincidono con la tabella del capitolo 7, a meno di arrotondamenti. Il calcolo non include il solare.</p>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Pianificatore</p><h2>Una traversata, rifornimenti compresi</h2>
+        <p>Scegli distanza e andatura. Il calcolo dice tempo, energia, idrogeno e quante soste servono per restare entro la riserva del 20%.</p></div>
+      <div class="calc">
+        <div class="ctrls">
+          <label class="f"><span class="lab">Distanza: <b id="t-d" class="num">300</b> km</span><input type="range" id="t-din" min="10" max="2000" value="300" step="10"></label>
+          <label class="f"><span class="lab">Andatura</span><select id="t-mode"></select></label>
+          <p class="note" style="margin:0">Una sosta corrisponde a un pieno completo di idrogeno e batterie.</p>
+        </div>
+        <div><div class="outs" id="t-outs"></div><p class="note" id="t-msg" style="margin:10px 0 0"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Per orientarsi</p><h2>Dove si colloca</h2><p>Confronto indicativo: Albatros 19 esiste solo come progetto.</p></div>
+      <div class="tbl-wrap"><table id="t-cmp"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="modello" hidden>
+  <div class="stage" style="padding-block:clamp(32px,5vw,56px) 0">
+    <div class="wrap">
+      <p class="eyebrow">Modello 3D</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Albatros 19 in scala reale</h2>
+      <p class="lead" style="margin:18px 0 28px">36 componenti selezionabili, vetro apribile, spaccato, esploso e le quattro andature. Trascina per ruotare, usa la rotella per lo zoom e tocca una parte per la scheda.</p>
+    </div>
+  </div>
+  <div class="band tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="embed" id="emb-model">
+        <iframe data-src="model.html" title="Modello 3D interattivo di Albatros 19" allow="fullscreen"></iframe>
+        <div class="ph-load">Carico il modello…</div>
+        <div class="bar2"><span>Se i comandi non rispondono, tocca prima il modello.</span><button class="btn sm ghost" type="button" data-full="emb-model">Schermo intero</button></div>
+      </div>
+      <div style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px" id="model-quick" aria-label="Scorciatoie"></div>
+      <div class="grid g3" style="margin-top:clamp(28px,4vw,48px)">
+        <div class="prose"><h3 style="margin-bottom:8px">Spaccato ed esploso</h3><p>Rendi trasparenti scafi e guscio per vedere batterie, celle, serbatoi e cavi, oppure separa i gruppi per capire come è montata la barca.</p></div>
+        <div class="prose"><h3 style="margin-bottom:8px">Plancia a 180°</h3><p>Apri il vetro, entra con la camera nel cockpit e guarda volante, manette e joystick che seguono lo stato di navigazione.</p></div>
+        <div class="prose"><h3 style="margin-bottom:8px">Quattro andature</h3><p>Dall’ormeggio ai 205 km/h: cambiano pod, albero radar, interceptor, flap e assetto dello scafo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="gioco" hidden>
+  <div class="stage" style="padding-block:clamp(32px,5vw,56px) 0">
+    <div class="wrap">
+      <p class="eyebrow">Gioco</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Traversata</h2>
+      <p class="lead" style="margin:18px 0 28px">Guida il catamarano tra sei boe. Scegli il mare, gestisci potenza ed energia e non farti rompere lo scafo dalle onde.</p>
+    </div>
+  </div>
+  <div class="band tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="embed" id="emb-game">
+        <iframe data-src="game.html" title="Gioco Traversata" allow="fullscreen; autoplay"></iframe>
+        <div class="ph-load">Carico il gioco…</div>
+        <div class="bar2"><span>Clicca nel gioco per attivare la tastiera. Il suono parte al primo comando.</span><button class="btn sm ghost" type="button" data-full="emb-game">Schermo intero</button></div>
+      </div>
+      <div class="grid g2" style="margin-top:clamp(28px,4vw,48px);align-items:start">
+        <div>
+          <h3 style="margin-bottom:14px">Comandi</h3>
+          <div class="keys">
+            <span><kbd>W</kbd> <kbd>S</kbd></span><span>più o meno potenza</span>
+            <span><kbd>A</kbd> <kbd>D</kbd></span><span>timone a sinistra e a destra</span>
+            <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>pod, crociera, sprint</span>
+            <span><kbd>Spazio</kbd></span><span>ferma i motori</span>
+            <span><kbd>C</kbd></span><span>cambia camera</span>
+            <span><kbd>M</kbd> <kbd>P</kbd></span><span>suono e pausa</span>
+          </div>
+          <p class="note" style="margin-top:14px">Su telefono compaiono i comandi a schermo. Con “Navigazione libera” non ci sono boe, danni né consumi.</p>
+        </div>
+        <div class="prose">
+          <h3 style="margin-bottom:14px">Come si perde, come si vince</h3>
+          <p><strong>Boe.</strong> Passa a meno di 70 m da ognuna delle sei, nell’ordine. Un fascio arancio indica la prossima.</p>
+          <p><strong>Scafo.</strong> Ogni colpo d’onda sopra una certa accelerazione lo danneggia, e più si va forte, più pesano i colpi: a 205 km/h anche un’onda piccola costa danni.</p>
+          <p><strong>Energia.</strong> Il consumo segue la potenza della barca meno quella del tetto solare: 55 km/h costano molto meno di 205.</p>
+          <p><strong>Risultato.</strong> Il tempo migliore resta nel tuo browser.</p>
+        </div>
+      </div>
+      <div class="sec-head" style="margin-top:clamp(40px,6vw,72px)"><p class="eyebrow">Cinque mari</p><h2>Scegli le condizioni</h2></div>
+      <div class="grid g5" id="game-seas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="video" hidden>
+  <div class="stage" style="padding-block:clamp(32px,5vw,56px) 0">
+    <div class="wrap">
+      <p class="eyebrow">Video</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Albatros 19 in un minuto e mezzo</h2>
+      <p class="lead" style="margin:18px 0 28px">Esterno, scafi, tetto solare, cockpit, interni, sistemi e le quattro andature, con colonna sonora.</p>
+    </div>
+  </div>
+  <div class="band tight" style="padding-top:0">
+    <div class="wrap vlayout">
+      <div>
+        <div class="player"><video id="vid" controls playsinline preload="metadata" poster="img/poster.jpg"><source src="video.mp4" type="video/mp4">Il tuo browser non riproduce questo video.</video></div>
+        <p class="note" style="margin-top:12px">Durata 1:34, 1280 × 720. Scegli un capitolo per saltare al punto che ti interessa.</p>
+        <div class="grid g3" style="margin-top:clamp(20px,3vw,32px);gap:12px">
+          <a class="mcard" href="#modello"><h3 style="font-size:1.02rem">Apri il modello 3D</h3><span>Gira intorno alla barca e apri il vetro del cockpit.</span></a>
+          <a class="mcard" href="#gioco"><h3 style="font-size:1.02rem">Guidala tu</h3><span>Cinque stati di mare, dal calmo alla tempesta.</span></a>
+          <a class="mcard" href="#progetto"><h3 style="font-size:1.02rem">Leggi i numeri</h3><span>Quindici capitoli con le ipotesi dichiarate.</span></a>
+        </div>
+      </div>
+      <div class="chapters" id="chapters" role="group" aria-label="Capitoli del video"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="sostenibilita" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Sostenibilità</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Zero CO₂ in esercizio, e il resto del conto</h2>
+      <p class="lead" style="margin-top:18px">Cosa evita la barca, cosa no, e dove stanno le ipotesi. Il bilancio di ciclo di vita non è stato calcolato.</p>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Il ciclo</p><h2>Dall’energia rinnovabile all’acqua</h2>
+        <p>L’idrogeno è verde solo se nasce da elettrolisi con energia rinnovabile. Il progetto prevede solo questo, e non include produzione a bordo.</p></div>
+      <div class="diagram"><div class="scroll"><div id="h2cycle"></div></div></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Calcolatore</p><h2>Quanta CO₂ evita una traversata</h2>
+        <p>Confronto con una barca a gasolio che richieda la stessa potenza all’asse. Le ipotesi sono scritte qui sotto e si possono cambiare.</p></div>
+      <div class="calc">
+        <div class="ctrls">
+          <label class="f"><span class="lab">Distanza: <b id="c-d" class="num">180</b> km</span><input type="range" id="c-din" min="10" max="1500" value="180" step="10"></label>
+          <label class="f"><span class="lab">Andatura</span><select id="c-mode"></select></label>
+          <label class="f"><span class="lab">Rendimento del diesel: <b id="c-e" class="num">40</b>%</span><input type="range" id="c-ein" min="25" max="50" value="40" step="1"></label>
+          <p class="note" style="margin:0">Gasolio 9,95 kWh/L e 2,68 kg di CO₂ per litro bruciato. Conta solo lo scarico: non la produzione del carburante né quella della barca.</p>
+        </div>
+        <div>
+          <div class="outs" id="c-outs"></div>
+          <p class="note" id="c-msg" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:clamp(24px,4vw,56px);align-items:start">
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Sole</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Quando il tetto basta a vivere</h2></div>
+          <div class="chart"><h4 style="margin-bottom:6px">kWh al giorno dal tetto solare (ipotesi, Mediterraneo)</h4><div id="ch-solar"></div>
+            <div class="legend"><span><i style="background:var(--sea)"></i>Produzione media del mese</span><span><i style="background:var(--bronze)"></i>Carico abitativo 9,9 kWh</span></div></div>
+          <p class="note" id="solar-msg" style="margin-top:10px"></p>
+        </div>
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Ormeggio</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Quanto si resta a bordo</h2></div>
+          <div class="calc" style="grid-template-columns:minmax(0,1fr)">
+            <div class="ctrls">
+              <label class="f"><span class="lab">Persone a bordo: <b id="w-p" class="num">3</b></span><input type="range" id="w-pin" min="1" max="3" value="3" step="1"></label>
+              <label class="f"><span class="lab">Carica della batteria: <b id="w-c" class="num">100</b>%</span><input type="range" id="w-cin" min="10" max="100" value="100" step="5"></label>
+              <label class="f"><span class="lab">Contributo del sole</span><select id="w-m"></select></label>
+            </div>
+            <div class="outs" id="w-outs"></div>
+          </div>
+          <p class="note" style="margin-top:10px">Carico di 9,9 kWh al giorno per 3 persone, in parte fisso (clima, frigorifero) e in parte legato alle persone: qui è scalato in modo lineare, un’approssimazione semplice. L’acqua è calcolata a 40 L a testa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Materiali</p><h2>Cosa c’è dentro e perché</h2></div>
+      <div class="tbl-wrap"><table id="t-mat2"></table></div>
+      <div class="grid g3" style="margin-top:clamp(24px,4vw,44px)">
+        <div class="prose"><h4>Cosa è verde</h4><p style="margin-top:8px">Nessuna CO₂ in esercizio, nessun biocida nell’antivegetativa, reflui trattati, interni rinnovabili, batterie con seconda vita come accumulo fisso.</p></div>
+        <div class="prose"><h4>Cosa non lo è del tutto</h4><p style="margin-top:8px">Fibra di carbonio e batterie hanno un costo di produzione che il riciclo riduce senza azzerare. Non è stato calcolato.</p></div>
+        <div class="prose"><h4>Cosa dipende da altri</h4><p style="margin-top:8px">L’idrogeno verde: serve una rete di porti con rifornimento a 700 bar e produzione da rinnovabili.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="info" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Informazioni</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Domande, termini e stato del progetto</h2>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:clamp(28px,5vw,72px);align-items:start">
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Domande frequenti</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Le sei che fanno tutti</h2></div>
+          <div id="faq"></div>
+        </div>
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Come leggere il sito</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Cosa è calcolo e cosa è ipotesi</h2></div>
+          <div class="prose">
+            <p>Albatros 19 è un <strong>progetto concettuale</strong>. Il modello 3D, il gioco e il video sono realizzati sulle stesse cifre della documentazione, e queste cifre sono calcoli di progetto: potenze, pesi, autonomie, stabilità e raggi di virata.</p>
+            <p>Quando un valore viene da una fonte esterna, il capitolo la cita. Quando è un’ipotesi (per esempio il rendimento dell’elica o la densità delle batterie), c’è scritto “ipotesi”. Il costo non è stato stimato.</p>
+            <p>Nel gioco la fisica è semplificata per essere divertente: rispetta i numeri della barca, non è una simulazione di vasca.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Stato</p><h2>Dove si trova il progetto, e cosa manca</h2></div>
+      <ol class="steps" id="status-steps"></ol>
+      <p class="note prose" style="margin-top:12px">Le tappe oltre il concetto sono il piano proposto dai prossimi passi del capitolo 14: non sono lavori in corso.</p>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Glossario</p><h2>I termini, in chiaro</h2></div>
+      <dl class="gloss" id="gloss"></dl>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap grid g2" style="gap:clamp(28px,5vw,72px);align-items:start">
+      <div>
+        <div class="sec-head" style="margin-bottom:18px"><p class="eyebrow">Versioni</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Storia del progetto</h2></div>
+        <div class="tbl-wrap"><table id="t-log"></table></div>
+      </div>
+      <div class="prose">
+        <div class="sec-head" style="margin-bottom:18px"><p class="eyebrow">Crediti</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Chi ha fatto cosa</h2></div>
+        <p>Progetto, modello 3D, gioco, video e sito sono stati realizzati con Claude. Il modello è costruito con Three.js; i grafici sono disegnati a mano in SVG.</p>
+        <p>Albatros 19 non è un prodotto in vendita né un’azienda: non ci sono contatti commerciali, preventivi o moduli d’ordine.</p>
+        <p class="note">Se usi i numeri per un lavoro vero, parti dai prossimi passi del capitolo 14 e dalle fonti del capitolo 15.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#home" style="display:inline-flex">Albatros <b style="color:var(--stage-bronze)">19</b></a>
+      <p>Progetto concettuale di un catamarano a idrogeno da 19 m e 205 km/h, con alloggio completo. Non è un prodotto in vendita né un’azienda: non ci sono contatti commerciali.</p>
+    </div>
+    <div>
+      <h4>Leggi</h4>
+      <a href="#progetto">Documentazione</a>
+      <a href="#componenti">Componenti</a>
+      <a href="#prestazioni">Prestazioni</a>
+      <a href="#sostenibilita">Sostenibilità</a>
+    </div>
+    <div>
+      <h4>Esplora</h4>
+      <a href="#modello">Modello 3D</a>
+      <a href="#gioco">Gioco</a>
+      <a href="#video">Video</a>
+      <a href="#info">Domande e glossario</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ---------- contenuti e dati del progetto ---------- */
+const ROUTES=['home','progetto','componenti','prestazioni','modello','gioco','video','sostenibilita','info'];
+
+const REQ=[
+ ['Energia sostenibile, senza CO₂','Idrogeno verde, batterie e solare; l’unico scarico è acqua','ok'],
+ ['3 posti: 1 alla guida, 2 dietro','Cockpit a canopy: pilota davanti, due sedili affiancati dietro','ok'],
+ ['Alta sostenibilità','Materiali riciclabili o di origine biologica, nessun biocida, batterie a seconda vita','ok'],
+ ['Almeno 200 km/h','205 km/h in sprint, circa 17 minuti, acqua calma','warn'],
+ ['Max 5 m di larghezza, 4-5 m di altezza, 19 m di lunghezza','4,85 m × 3,7 m (4,96 m con l’albero) × 19,0 m','ok'],
+ ['Funzionamento 100%','Bilanci di potenza, energia, peso e acqua chiusi; motori, batterie e pompe ridondanti','ok'],
+ ['Unità abitativa completa','Modulo di 5,4 m: cucina, letto doppio, bagno, depurazione acqua','ok'],
+ ['Modalità a bassa velocità','Due pod retrattili da 30 kW: 8 km/h, circa 765 km con riserva del 20%','ok'],
+ ['Facile manovrabilità','Joystick e pod a 360° a bassa velocità; assetto attivo in sprint','ok'],
+ ['Pannelli solari','Circa 30 m², 6,6 kWp, circa 19 kWh al giorno in media annua','ok'],
+ ['Aerodinamica','CdA 2,1 m²; il ponte-ala porta il 39% del peso a 205 km/h','ok'],
+ ['Resistenza','Sandwich carbonio e schiuma; cellula di sopravvivenza per i 3 sedili','ok'],
+ ['Durabilità e stabilità nei lunghi viaggi','Scafi stretti, GM 6,8 m a riposo, 5 giorni a 8 km/h; il rifornimento H₂ richiede porti attrezzati','warn'],
+ ['Sicura','Idrogeno in vani ventilati, due motori indipendenti, cinture a 5 punti, canopy sganciabile','ok'],
+ ['Esteticamente bella','Linea bassa e continua, tetto solare integrato, canopy a bolla','ok']
+];
+
+const DATI=[
+ ['Lunghezza fuori tutto','19,0 m'],
+ ['Larghezza massima','4,85 m (limite 5,0 m)'],
+ ['Altezza dalla chiglia al tetto','3,7 m; 4,96 m con l’albero radar alzato'],
+ ['Scafi','2, lunghi 17,5 m al galleggiamento e larghi 1,15 m; interasse 3,7 m'],
+ ['Dislocamento a pieno carico','13,0 t (12.964 kg)'],
+ ['Baricentro (LCG)','7,78 m da poppa, 44% della lunghezza al galleggiamento'],
+ ['Pescaggio a riposo','0,57 m per scafo'],
+ ['Motori elettrici','2 × 1,1 MW di picco (2,2 MW)'],
+ ['Batterie','514 kWh nominali, 424 kWh utilizzabili'],
+ ['Celle a combustibile','400 kW PEM (385 kW netti)'],
+ ['Idrogeno','50 kg a 700 bar, pari a 832 kWh elettrici'],
+ ['Pannelli solari','circa 30 m² (30,7 m² sul modello), 6,6 kWp'],
+ ['Acqua dolce','300 L; produzione 60 L/h'],
+ ['Sprint','205 km/h per circa 17 minuti'],
+ ['Crociera veloce','55 km/h con le sole celle a combustibile'],
+ ['Bassa velocità','8 km/h con due pod elettrici retrattili'],
+ ['Posti','3 nel cockpit; letto doppio nel modulo abitativo']
+];
+
+/* andature: [chiave, etichetta, km/h, kW, sorgente, autonomia teorica, con riserva, nota] */
+const MODES=[
+ {k:'moor',lab:'Ormeggio',km:0,kw:0,src:'Pannelli solari',img:'mode_moor',w:1300,h:661,alt:'Albatros 19 all’ormeggio, con vetro aperto, pod abbassati e albero radar alzato',
+  note:'Ferma all’ormeggio. Albero radar alzato, pod abbassati per le manovre. I pannelli ricaricano le batterie e le sole batterie alimentano l’alloggio per circa 43 giorni.',
+  rng:'—',res:'—',dur:'43 giorni di alloggio'},
+ {k:'slow',lab:'Bassa velocità',km:8,kw:11,src:'Pod · batteria',img:'mode_slow',w:1300,h:663,alt:'Albatros 19 a 8 km/h sui due pod',
+  note:'8 km/h con i due pod orientabili a 360°: la barca gira su se stessa e si accosta di lato. Le eliche principali sono ferme.',
+  rng:'956 km',res:'765 km',dur:'5 giorni'},
+ {k:'cruise',lab:'Crociera veloce',km:55,kw:382,src:'Celle a combustibile',img:'mode_cruise',w:1300,h:535,alt:'Albatros 19 a 55 km/h con pod e albero ritratti',
+  note:'55 km/h solo con le celle a combustibile, senza scaricare le batterie. Pod e albero radar sono ritratti.',
+  rng:'181 km',res:'145 km',dur:'3 h 17 min'},
+ {k:'sprint',lab:'Sprint',km:205,kw:1853,src:'Celle + batterie',img:'mode_sprint',w:1300,h:488,alt:'Albatros 19 in sprint a 205 km/h, scafo sollevato',
+  note:'205 km/h per circa 17 minuti: il ponte-ala porta il 39% del peso, gli interceptor scendono e i flap lavorano. Eliche di superficie in presa.',
+  rng:'59 km',res:'47 km',dur:'17 min'}
+];
+const MODES_T=[
+ ['Sprint','205 km/h','Batterie + celle','1.850 kW','59 km (17 min)','47 km'],
+ ['Planata veloce','80 km/h','Batterie + celle','570 kW','177 km','142 km'],
+ ['Crociera veloce','55 km/h','Solo celle','380 kW','181 km','145 km'],
+ ['Bassa velocità','8 km/h','Pod, celle e batterie','11 kW','956 km (5 giorni)','765 km'],
+ ['Solo solare','5 km/h','Pannelli','2 kW','24 km al giorno (media annua), 58 km in luglio','—']
+];
+
+const PROP=[
+ ['Motori','2 sincroni a magneti permanenti, raffreddati a liquido; 1,1 MW di picco per 20 minuti, 0,5 MW continui ciascuno (ipotesi)','367 kg'],
+ ['Inverter','2 × 1,1 MW al carburo di silicio','147 kg'],
+ ['Riduttori, assi, eliche','Rapporto fisso; eliche di superficie a 5 pale','520 kg'],
+ ['Pod di bassa velocità','2 × 30 kW, orientabili a 360°, retrattili sopra i 20 km/h','180 kg']
+];
+
+const HAB=[
+ ['Cucina','Piano a induzione a 2 zone, lavello, frigorifero da 90 L, dispensa'],
+ ['Letto','Matrimoniale di 1,9 × 1,5 m con vani sotto il materasso'],
+ ['Bagno','WC, doccia con recupero dell’acqua, lavabo'],
+ ['Clima','Pompa di calore reversibile'],
+ ['Depurazione acqua','Dissalatore a osmosi inversa da 60 L/h, filtro a carboni attivi, lampada UV, rimineralizzazione; serbatoio potabile da 300 L'],
+ ['Reflui','Acque grigie filtrate e disinfettate con UV; acque nere in un serbatoio da 80 L con trattamento biologico a membrana; nessuno scarico in acque protette']
+];
+const LOAD=[['Clima',3.5],['Cucina',1.5],['Elettronica',1.2],['Depurazione',1.0],['Usi vari',1.0],['Frigorifero',0.9],['Luci',0.5],['Reflui',0.3]];
+
+const MAT=[
+ ['Scafi e ponte','Sandwich di carbonio, resina epossidica in parte di origine biologica, anima in schiuma PET riciclata','Massa minima con rigidezza e resistenza agli urti'],
+ ['Parti a contatto con l’acqua salata','Titanio e bronzo al nichel-alluminio; nessun accoppiamento galvanico','Resistenza alla corrosione nei lunghi periodi in mare'],
+ ['Antivegetativa','Rivestimento siliconico senza biocidi','Nessun veleno nell’acqua'],
+ ['Interni','Sughero, lino, legno certificato FSC','Materiali rinnovabili e leggeri'],
+ ['Batterie','Celle al litio ad alta potenza, a 4 stringhe sostituibili','Dopo l’uso in barca, seconda vita come accumulo fisso'],
+ ['Idrogeno','Solo idrogeno verde, da elettrolisi con energia rinnovabile; serbatoi in composito di tipo IV','Nessuna CO₂ a monte del rifornimento']
+];
+
+const MASS=[
+ ['Batterie, 514 kWh',3430,7.0],['Scafi e ponte (struttura)',3000,8.8],['Modulo abitativo',1100,7.0],['Idrogeno e serbatoi, 50 kg',1000,6.0],
+ ['Celle a combustibile, 400 kW',800,5.4],['Cockpit, 3 sedili e canopy',650,15.6],['Ausiliari, controllo, sicurezza',600,8.0],['Riduttori, assi, eliche',520,1.6],
+ ['Persone e bagaglio',520,13.5],['Motori e inverter',514,2.6],['Acqua, dissalatore, reflui',440,7.5],['Pannelli solari',210,8.0],['Pod di bassa velocità',180,13.0]
+];
+
+/* velocità massima [L/D][rendimento elica 0,60 / 0,65 / 0,70] */
+const SENS=[[4.5,158,171,184],[5.0,176,190,205],[5.5,193,209,225],[6.0,211,228,246]];
+
+const NEXT=[
+ ['CFD e vasca','Simulare lo scafo a gradino con ponte-ala e provare un modello in vasca, per confermare L/D.'],
+ ['Eliche','Misurare il rendimento delle eliche di superficie su un modello a 100 nodi equivalenti.'],
+ ['Potenza','Se L/D è sotto 5,7, passare a motori da 1,25 MW (circa 70 kg in più, stima).'],
+ ['Fornitori','Confermare con i fornitori batterie, celle e serbatoi.'],
+ ['Rischi','Analisi dei pericoli dell’idrogeno e del carico strutturale da urto; stima dei costi e piano di certificazione.']
+];
+
+const SOURCES=[
+ ['Electrek, record elettrico dell’Università di Princeton','183 km/h con un idroplano D-Stock e un motore da 150 kW.','https://electrek.co/2023/10/27/world-top-speed-record-for-electric-powerboat-shattered-by-university-team/'],
+ ['Porsche Newsroom, Frauscher x Porsche 850 Fantom','49,84 nodi (92,3 km/h) di media con una propulsione fino a 400 kW.','https://newsroom.porsche.com/en/2025/products/porsche-frauscher-850-fantom-monaco-energy-boat-challenge-40075.html'],
+ ['Scaling for speed on the water (arXiv)','Limiti di cavitazione delle eliche immerse; eliche di superficie con rendimento di picco del 60-70%.','https://arxiv.org/pdf/1602.00900'],
+ ['Yachting Monthly, guida ai dissalatori','20-60 L/h con recupero di energia a 4-5 Wh/L; unità ad alta pressione da 2 a 3 volte tanto.','https://www.yachtingmonthly.com/gear/everything-you-need-to-know-about-watermakers-92817'],
+ ['MARAD, Nautilus Phase I Report','Efficienza delle celle PEM del 41-53%; potere calorifico dell’idrogeno di 119,96 MJ/kg.','https://www.maritime.dot.gov/sites/marad.dot.gov/files/2023-10/Final%20Final%20Final%20Final%20Nautilus%20Phase%20I%20Report.pdf']
+];
+
+const CMP=[
+ ['Albatros 19 (progetto)','Sprint 205 km/h','Celle + batterie, 2,2 MW installati','Concetto: non costruito, non provato'],
+ ['Record elettrico, idroplano D-Stock','183 km/h','Motore da 150 kW','Record dichiarato nella fonte (Electrek)'],
+ ['Frauscher x Porsche 850 Fantom','92,3 km/h di media','Propulsione fino a 400 kW','Barca da regata (Porsche Newsroom)']
+];
+
+const FAQ=[
+ ['Può davvero fare 200 km/h?','Sulla carta sì, per circa 17 minuti e solo in acqua calma: servono 1.853 kW, di cui 1.470 dalle batterie. Il risultato dipende da due numeri non verificati: il rapporto portanza/resistenza (L/D 6) e il rendimento dell’elica (0,70). Con L/D 5 e rendimento 0,60 si scende a 176 km/h. Per saperlo davvero servono CFD e una prova in vasca.'],
+ ['Perché non usa i foil?','A 205 km/h (110 nodi) i foil convenzionali cavitano. La portanza viene invece da scafi a doppio gradino e da un ponte-ala che porta il 39% del peso. Sul modello lo scafo si solleva di 0,45 m.'],
+ ['Dove si rifornisce l’idrogeno?','Il rifornimento a 700 bar richiede porti attrezzati, che oggi sono pochi. Il progetto non include produzione a bordo. A 8 km/h la barca naviga cinque giorni e l’alloggio vive 43 giorni sulle batterie, ma per tratte lunghe il limite è l’idrogeno.'],
+ ['Quanto costa?','Il costo non è stato stimato. Fa parte dei prossimi passi, insieme al piano di certificazione.'],
+ ['Zero CO₂ vuol dire a emissioni zero?','Vuol dire nessuna CO₂ in esercizio: l’unico scarico è acqua. Carbonio e batterie hanno un costo di produzione che il progetto riduce con riciclo e seconda vita, senza azzerarlo. L’idrogeno è verde solo se prodotto con energia rinnovabile.'],
+ ['Si può costruire?','Non ancora. È un progetto concettuale con bilanci chiusi e ipotesi dichiarate. Per costruirlo servono CFD, vasca, un prototipo in scala, conferme dai fornitori e un percorso di omologazione dedicato, perché nessuna categoria standard copre una barca abitabile a 200 km/h.']
+];
+
+const GLOSS=[
+ ['Ponte-ala','Superficie portante tra i due scafi: tiene insieme la barca e, ad alta velocità, ne sostiene il 39% del peso.'],
+ ['Catamarano a gradino','Due scafi stretti con interruzioni nel fondo, i gradini, che riducono la superficie bagnata in planata.'],
+ ['L/D','Rapporto tra portanza e resistenza: più è alto, meno potenza serve per la stessa velocità.'],
+ ['CdA','Coefficiente di resistenza per l’area frontale: dice quanto l’aria frena la barca. Qui 2,1 m².'],
+ ['PEM','Cella a combustibile a membrana polimerica: trasforma idrogeno e ossigeno in elettricità e acqua.'],
+ ['kWp','Potenza di picco dei pannelli solari in condizioni standard. Qui 6,6 kWp.'],
+ ['C (di scarica)','Velocità di scarica della batteria rispetto alla sua capacità: 2,8 C vuol dire svuotarla in circa 21 minuti.'],
+ ['GM','Altezza metacentrica: misura la stabilità a riposo. Più è grande, più la barca resiste a inclinarsi. Qui 6,8 m.'],
+ ['LCG','Posizione longitudinale del baricentro, misurata dalla poppa. Qui 7,78 m.'],
+ ['Interceptor','Lame regolabili sul fondo di poppa che modificano l’assetto di beccheggio.'],
+ ['Eliche di superficie','Eliche con le pale che escono e rientrano in acqua: evitano i limiti di cavitazione di quelle immerse.'],
+ ['Cavitazione','Formazione di bolle di vapore sulle pale ad alta velocità: consuma l’elica e ne riduce la spinta.'],
+ ['CFD','Simulazione fluidodinamica al computer del flusso intorno a scafo e ponte.'],
+ ['EPIRB','Radiofaro di emergenza che segnala la posizione via satellite.'],
+ ['AIS e DSC','Sistemi di identificazione e di chiamata digitale via radio, per evitare collisioni e chiedere aiuto.'],
+ ['GNSS RTK','Posizionamento satellitare di precisione, usato per l’attracco assistito.']
+];
+
+const STATUS=[
+ ['Fatto','Concetto','Requisiti verificati, bilanci chiusi, modello 3D, gioco, video e questo sito.',true],
+ ['Proposto','CFD e vasca','Conferma di portanza/resistenza e rendimento delle eliche.',false],
+ ['Proposto','Modello in scala','Prototipo per prove di assetto, sprint e controllo attivo.',false],
+ ['Proposto','Barca prototipo','Costruzione con fornitori confermati per batterie, celle e serbatoi.',false],
+ ['Proposto','Omologazione','Percorso di certificazione dedicato per una barca abitabile a 200 km/h.',false]
+];
+
+const LOG=[
+ ['Rev. A','Documento di progetto: requisiti, bilanci di potenza, energia, pesi e rischi.'],
+ ['Rev. B','Modello 3D: cockpit integrato, vetro apribile, antenna a poppa, ponte-ala rastremato, plancia a 180° con comandi realistici, modulo abitativo arretrato di 0,8 m.'],
+ ['Rev. C','Video di presentazione (1:34) e gioco di guida Traversata con cinque stati di mare.'],
+ ['Rev. D','Questo sito: documentazione, catalogo, calcolatori, modello, gioco e video in un unico posto.']
+];
+
+const CHAPS=[
+ [0,'Titolo','La barca in mare e il nome del progetto.','ch_titolo'],
+ [5,'Esterno','Giro attorno allo scafo: 19 m di lunghezza, 4,85 m di larghezza.','ch_esterno'],
+ [16,'Scafi e ponte-ala','Due scafi a gradino e il ponte che li unisce.','ch_scafi'],
+ [24,'Tetto solare','I pannelli integrati nella linea del tetto.','ch_solare'],
+ [30,'Cockpit','Canopy a bolla, sedili e plancia a 180°.','ch_cockpit'],
+ [41,'Interni','Cucina, letto, bagno e zona giorno.','ch_interni'],
+ [53,'Sistemi','Batterie, celle, idrogeno e propulsione.','ch_sistemi'],
+ [64,'Quattro andature','Dall’ormeggio allo sprint a 205 km/h.','ch_modi'],
+ [83,'Scheda tecnica','I numeri principali.','ch_scheda'],
+ [90,'Finale','L’ultima inquadratura.','ch_finale']
+];
+const VID_END=94.5;
+
+const SEAS=[
+ {k:'calmo',n:'Calmo',s:'Forza 2 · onde 0,4 m',lv:1,d:'Onde corte e vento leggero. Il mare per imparare.',img:'game_calmo'},
+ {k:'mosso',n:'Mosso',s:'Forza 4 · onde 1,3 m',lv:2,d:'La barca comincia a muoversi sotto di te.',img:'game_mosso'},
+ {k:'agitato',n:'Agitato',s:'Forza 6 · onde 3,2 m',lv:3,d:'Onde lunghe, schiuma e pioggia leggera. Scegli la potenza con cura.',img:'game_agitato'},
+ {k:'tempesta',n:'Tempesta',s:'Forza 9 · onde 6,5 m',lv:5,d:'Pioggia, fulmini e onde di sei metri e mezzo. Ogni colpo conta.',img:'game_tempesta'},
+ {k:'notte',n:'Notte',s:'Forza 3 · onde 1,0 m',lv:2,d:'Mare quasi calmo, ma al buio: contano la lampada di prua e la bussola.',img:'game_notte'}
+];
+
+const SOLAR_H=[1.8,2.6,3.8,4.8,5.8,6.4,6.7,5.9,4.6,3.1,1.9,1.4];
+const MONTHS=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const MON3=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+
+/* costanti del bilancio */
+const K={ETOT:1256,EBAT:424,EH2:832,FC:385,KWP:6.6,SYS:0.72,H2KWH:16.65,ETA_EL:0.94,LOAD:9.9,WEIGHT_KG:12964,L:19};
+
+/* ---------- utilità ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(attrs)for(const k in attrs){ const v=attrs[k]; if(v==null||v===false)continue; if(k==='class')e.className=v; else if(k==='html')e.innerHTML=v; else if(k.startsWith('on'))e.addEventListener(k.slice(2),v); else e.setAttribute(k,v===true?'':v); }
+  kids.flat().forEach(c=>{ if(c==null||c===false)return; e.append(c.nodeType?c:document.createTextNode(c)); });
+  return e;
+}
+function sv(tag,attrs,...kids){
+  const e=document.createElementNS(NS,tag);
+  if(attrs)for(const k in attrs){ const v=attrs[k]; if(v==null)continue; if(k==='class')e.setAttribute('class',v); else if(k==='text')e.textContent=v; else e.setAttribute(k,v); }
+  kids.flat().forEach(c=>{ if(c)e.append(c); });
+  return e;
+}
+const it=new Intl.NumberFormat('it-IT',{maximumFractionDigits:0});
+function fmt(n,d=0){ if(!isFinite(n))return '—'; return n.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}); }
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function hm(hours){ const m=Math.round(hours*60); if(m<60)return m+' min'; const hh=Math.floor(m/60),mm=m%60; if(hh>=48)return fmt(hours/24,1)+' giorni'; return hh+' h'+(mm?(' '+String(mm).padStart(2,'0')+' min'):''); }
+function hmH(hours){ const m=Math.round(hours*60); if(m<60)return m+'<small>min</small>'; const hh=Math.floor(m/60),mm=m%60; if(hh>=48)return fmt(hours/24,1)+'<small>giorni</small>'; return hh+'<small>h</small>'+(mm?(' '+String(mm).padStart(2,'0')+'<small>min</small>'):''); }
+function mmss(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function setOuts(el,list){
+  el.replaceChildren(...list.map(o=>h('div',{class:'out'+(o.hl?' hl':'')},h('b',{html:o.v+(o.u?'<small>'+o.u+'</small>':'')}),h('span',null,o.l))));
+}
+function tbl(el,head,rows,opts={}){
+  const r=opts.right||[], nw=opts.nw||[];
+  el.replaceChildren(
+    h('thead',null,h('tr',null,head.map((t,i)=>h('th',{class:(r.includes(i)?'r':'')+(nw.includes(i)?' nw':'')},t)))),
+    h('tbody',null,rows.map(row=>h('tr',null,row.map((c,i)=>{ const td=h('td',{class:(r.includes(i)?'r':'')+(nw.includes(i)?' nw':''),'data-l':head[i]}); if(c&&c.nodeType)td.append(c); else td.innerHTML=c; return td; }))))
+  );
+  el.classList.toggle('stk',!!opts.stack);
+}
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2200); }
+
+/* ---------- interpolazione monotona (Fritsch-Carlson) ---------- */
+function pchip(xs,ys){
+  const n=xs.length, d=[], m=new Array(n);
+  for(let i=0;i<n-1;i++)d[i]=(ys[i+1]-ys[i])/(xs[i+1]-xs[i]);
+  m[0]=d[0]; m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++) m[i]=(d[i-1]*d[i]<=0)?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){
+    if(d[i]===0){m[i]=m[i+1]=0;continue;}
+    const a=m[i]/d[i], b=m[i+1]/d[i], s=a*a+b*b;
+    if(s>9){ const t=3/Math.sqrt(s); m[i]=t*a*d[i]; m[i+1]=t*b*d[i]; }
+  }
+  return x=>{
+    if(x<=xs[0])return ys[0]; if(x>=xs[n-1])return ys[n-1];
+    let i=0; while(x>xs[i+1])i++;
+    const dx=xs[i+1]-xs[i], t=(x-xs[i])/dx, t2=t*t, t3=t2*t;
+    return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*dx*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*dx*m[i+1];
+  };
+}
+/* potenza elettrica richiesta, kW. Punti dichiarati dal progetto: 5, 8, 55, 80, 205 km/h; gli altri sono stime */
+const P_PTS=[[0,0],[5,2],[8,10.51],[20,90],[40,270],[55,382],[80,570],[120,940],[160,1350],[205,1853]];
+const Pkw=pchip(P_PTS.map(p=>p[0]),P_PTS.map(p=>p[1]));
+function perf(v){
+  const P=Math.max(0.001,Pkw(v));
+  const fc=Math.min(P,K.FC), bat=Math.max(0,P-K.FC);
+  const t=P<=K.FC?K.ETOT/P:Math.min(K.ETOT/P,K.EBAT/bat);
+  let src; if(v<=8)src='Pod · batteria'; else if(v<=20)src='Pod, celle e batterie'; else if(P<=K.FC)src='Celle a combustibile'; else src='Celle + batterie';
+  return {v,P,fc,bat,t,km:v*t,kwhkm:P/v,src};
+}
+const solarDay=m=>SOLAR_H[m]*K.KWP*K.SYS;
+
+/* ---------- grafico XY ---------- */
+function chartXY(el,o){
+  const W=620,H=300,L=52,R=16,T=14,B=40, iw=W-L-R, ih=H-T-B;
+  const X=x=>L+(x-o.x0)/(o.x1-o.x0)*iw, Y=y=>T+ih-(y-o.y0)/(o.y1-o.y0)*ih;
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.label});
+  o.yt.forEach(t=>{ s.append(sv('line',{class:t===o.y0?'ax':'gl',x1:L,x2:W-R,y1:Y(t),y2:Y(t)}),sv('text',{x:L-8,y:Y(t)+4,'text-anchor':'end',text:fmt(t)})); });
+  o.xt.forEach(t=>{ s.append(sv('line',{class:'ax',x1:X(t),x2:X(t),y1:T+ih,y2:T+ih+4}),sv('text',{x:X(t),y:H-20,'text-anchor':'middle',text:fmt(t)})); });
+  s.append(sv('text',{x:L+iw/2,y:H-3,'text-anchor':'middle',text:o.xl}));
+  const pts=o.pts.map(p=>[X(p[0]),Y(p[1])]);
+  s.append(sv('path',{class:'ar',d:'M'+pts.map(p=>p.join(',')).join('L')+`L${X(o.pts[o.pts.length-1][0])},${Y(o.y0)}L${X(o.pts[0][0])},${Y(o.y0)}Z`}));
+  s.append(sv('path',{class:'ln',d:'M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')}));
+  (o.marks||[]).forEach(m=>{ s.append(sv('circle',{class:'mk',cx:X(m[0]),cy:Y(m[1]),r:5}),sv('text',{class:'tx2',x:X(m[0])+(m[3]||0),y:Y(m[1])-10,'text-anchor':m[4]||'middle',text:m[2]})); });
+  if(o.hline){ s.append(sv('line',{class:'ref',x1:L,x2:W-R,y1:Y(o.hline[0]),y2:Y(o.hline[0]),stroke:'var(--bronze)','stroke-dasharray':'5 4','stroke-width':1.4}),sv('text',{x:W-R-4,y:Y(o.hline[0])-6,'text-anchor':'end',text:o.hline[1],style:'fill:var(--bronze)'})); }
+  const cur=sv('line',{class:'cur',y1:T,y2:T+ih,x1:-9,x2:-9}), dot=sv('circle',{class:'mk',r:6,cx:-9,cy:-9});
+  s.append(cur,dot);
+  el.replaceChildren(s);
+  return v=>{ const y=o.f(v); cur.setAttribute('x1',X(v)); cur.setAttribute('x2',X(v)); dot.setAttribute('cx',X(v)); dot.setAttribute('cy',Y(clamp(y,o.y0,o.y1))); };
+}
+
+/* ---------- tavole quotate ---------- */
+const DRW={
+  side:{img:'side_moor',pxm:113.70,sx:1200,sy:675,X0:9.5,Y0:1.9,name:'Profilo',tav:'A1',view:'Fiancata'},
+  top:{img:'top',pxm:113.70,sx:1200,sy:675,X0:9.5,Z0:0,name:'Pianta',tav:'A2',view:'Dall’alto'},
+  front:{img:'front',pxm:189.6,sx:1200,sy:675,Y0:2.3,name:'Prua',tav:'A3',view:'Da prua'},
+  rear:{img:'rear',pxm:189.6,sx:1200,sy:675,Y0:2.3,name:'Poppa',tav:'A4',view:'Da poppa'}
+};
+let MAN={};
+const U=50; // unità SVG per metro
+
+function drawingSVG(view,opt){
+  const D=DRW[view];
+  const sprint=view==='side'&&!!opt.sprint;
+  let imgName=D.img;
+  if(view==='side'){ if(opt.xray)imgName='side_xray'; else if(opt.sprint)imgName='side_sprint'; }
+  const m=MAN[imgName]||MAN[D.img];
+  const px=D.pxm, ow=m.ow, oh=m.oh, cx=m.cx, cy=m.cy;
+  // geometria in metri: x orizzontale della vista (a), y verticale (b, verso l'alto)
+  let aMin,aMax,bMin,bMax, toA, toB;
+  if(view==='side'){ aMin=-1.6;aMax=23.4;bMin=-2.3;bMax=6.9; }
+  else if(view==='top'){ aMin=-2.6;aMax=23.0;bMin=-4.7;bMax=3.9; }
+  else { aMin=-5.4;aMax=5.4;bMin=-2.7;bMax=6.3; }
+  const Wd=(aMax-aMin)*U, Hd=(bMax-bMin)*U;
+  const ax=a=>(a-aMin)*U, by=b=>(bMax-b)*U;
+  const s=sv('svg',{viewBox:`0 0 ${Wd} ${Hd}`,role:'img','aria-label':'Tavola '+D.tav+', '+D.name+', con quote in metri'});
+  const defs=sv('defs',null,
+    sv('marker',{id:'ar-'+view,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},sv('path',{d:'M0,1 L10,5 L0,9 z',fill:'var(--stage-bronze)'})));
+  s.append(defs);
+  // griglia da 1 m
+  const g=sv('g');
+  let a0,a1,b0,b1;
+  if(view==='side'){ a0=0;a1=19;b0=0;b1=6; } else if(view==='top'){ a0=0;a1=19;b0=-3;b1=3; } else { a0=-4;a1=4;b0=0;b1=6; }
+  const bNum=bMin+0.4;
+  for(let a=a0;a<=a1;a++){ g.append(sv('line',{class:'grid-line',x1:ax(a),x2:ax(a),y1:by(b1+0.25),y2:by(bNum+0.3)}));
+    g.append(sv('text',{class:'grid-tx',x:ax(a),y:by(bNum),'text-anchor':'middle',text:(view==='side'||view==='top')?String(a):(a===0?'0':String(Math.abs(a)))})); }
+  g.append(sv('text',{class:'grid-tx',x:ax(a1)+22,y:by(bNum),text:view==='side'||view==='top'?'m da poppa':'m'}));
+  for(let b=b0;b<=b1;b++){ g.append(sv('line',{class:'grid-line',x1:ax(a0-0.25),x2:ax(a1+0.25),y1:by(b),y2:by(b)})); g.append(sv('text',{class:'grid-tx',x:ax(a0-(view==='front'||view==='rear'?0.7:0.25))-6,y:by(b)+4,'text-anchor':'end',text:(view==='top')?String(Math.abs(b)):String(b)})); }
+  s.append(g);
+  // immagine
+  let aL,aT,aW,aH;
+  if(view==='side'){ aL=D.X0+(cx-D.sx)/px; aW=ow/px; const yT=D.Y0+(D.sy-cy)/px; aT=yT; aH=oh/px; }
+  else if(view==='top'){ aL=D.X0+(cx-D.sx)/px; aW=ow/px; aT=-((cy-D.sy)/px); aH=oh/px; /* b = -Z verso l'alto = +Z in basso */ aT=-( (cy-D.sy)/px ); }
+  else { const zL=(cx-D.sx)/px; const zR=zL+ow/px; if(view==='front'){ aL=-zR; } else { aL=zL; } aW=ow/px; aT=D.Y0+(D.sy-cy)/px; aH=oh/px; }
+  // per la pianta: b verso l'alto = -Z; l'immagine ha il bordo alto a Z=(cy-sy)/px, cioè b=-(cy-sy)/px
+  s.append(sv('image',{href:'img/'+imgName+'.webp',x:ax(aL),y:by(aT),width:aW*U,height:aH*U,preserveAspectRatio:'none'}));
+  const gD=sv('g'); const gR=sv('g');
+  const dimH=(x1,x2,b,txt,off=-12,anchorY)=>{
+    const y=by(b); gD.append(sv('line',{class:'dim-line',x1:ax(x1),x2:ax(x2),y1:y,y2:y,'marker-start':`url(#ar-${view})`,'marker-end':`url(#ar-${view})`}));
+    gD.append(sv('text',{class:'dim-tx',x:(ax(x1)+ax(x2))/2,y:y+off,'text-anchor':'middle',text:txt}));
+  };
+  const ext=(x,b1,b2)=>gD.append(sv('line',{class:'dim-line',x1:ax(x),x2:ax(x),y1:by(b1),y2:by(b2),'stroke-opacity':.55,'stroke-dasharray':'3 3'}));
+  const dimV=(a,b1,b2,txt,side=1)=>{
+    const x=ax(a); gD.append(sv('line',{class:'dim-line',x1:x,x2:x,y1:by(b1),y2:by(b2),'marker-start':`url(#ar-${view})`,'marker-end':`url(#ar-${view})`}));
+    const t=sv('text',{class:'dim-tx',x:x+side*9,y:(by(b1)+by(b2))/2,'text-anchor':side>0?'start':'end',text:txt}); gD.append(t);
+  };
+  const extH=(b,a1,a2)=>gD.append(sv('line',{class:'dim-line',x1:ax(a1),x2:ax(a2),y1:by(b),y2:by(b),'stroke-opacity':.55,'stroke-dasharray':'3 3'}));
+  if(opt.dims){
+    if(view==='side'){
+      ext(0,-0.1,-1.0); ext(19,-0.1,-1.0); dimH(0,19,-0.95,'Lunghezza fuori tutto 19,0 m',19);
+      if(!sprint){ extH(0,19.1,20.7); extH(3.7,19.1,20.2); extH(4.96,5.6,21.8);
+        dimV(20.0,0,3.7,'3,7 m',1); dimV(21.6,0,4.96,'4,96 m',1); }
+      ext(4.3,5.2,6.0); ext(9.7,5.2,6.0); dimH(4.3,9.7,5.85,'Modulo abitativo 5,4 m',-8);
+      ext(14.0,3.9,6.0); ext(17.2,3.9,6.0); dimH(14.0,17.2,5.85,'Cockpit 3,2 m',-8);
+      ext(3,3.0,6.65); ext(18,3.0,6.65); dimH(3,18,6.5,'Ponte-ala circa 15 m (3 – 18 m da poppa)',-8);
+    } else if(view==='top'){
+      ext(0,2.7,3.55); ext(19,2.7,3.55); dimH(0,19,3.4,'19,0 m',-8);
+      extH(-2.425,19.1,20.7); extH(2.425,19.1,20.7); dimV(20.4,-2.425,2.425,'4,85 m',1);
+      extH(-1.85,-0.4,-1.35); extH(1.85,-0.4,-1.35); dimV(-1.0,-1.85,1.85,'3,7 m',-1);
+      ext(4.3,-3.5,-2.6); ext(9.7,-3.5,-2.6); dimH(4.3,9.7,-3.4,'Modulo 5,4 m',-8);
+      ext(14.0,-3.5,-2.6); ext(17.2,-3.5,-2.6); dimH(14.0,17.2,-3.4,'Cockpit 3,2 m',-8);
+      gD.append(sv('text',{class:'dim-tx',x:ax(1.5),y:by(-2.9),text:'dritta',style:'fill:var(--stage-mute)!important;font-size:12px'}),sv('text',{class:'dim-tx',x:ax(1.5),y:by(3.0)+4,text:'sinistra',style:'fill:var(--stage-mute)!important;font-size:12px'}));
+    } else {
+      const sg=view==='front'?-1:1; // dritta a sinistra in vista da prua
+      const zx=z=>sg*z;
+      ext(zx(-2.425),-0.1,-1.55); ext(zx(2.425),-0.1,-1.55); dimH(zx(-2.425),zx(2.425),-1.45,'Larghezza 4,85 m',19);
+      ext(zx(-1.85),0.9,-0.9); ext(zx(1.85),0.9,-0.9); dimH(zx(-1.85),zx(1.85),-0.8,'Interasse 3,7 m',-8);
+      extH(3.7,-3.2,-0.3); dimV(-3.2,0,3.7,'3,7 m',-1);
+      extH(4.96,0.1,3.3); dimV(3.3,0,4.96,'4,96 m',1);
+      gD.append(sv('text',{class:'dim-tx',x:ax(-5.2),y:by(5.5),style:'fill:var(--stage-mute)!important;font-size:12px',text:view==='front'?'dritta':'sinistra'}),sv('text',{class:'dim-tx',x:ax(5.2),y:by(5.5),'text-anchor':'end',style:'fill:var(--stage-mute)!important;font-size:12px',text:view==='front'?'sinistra':'dritta'}));
+    }
+  }
+  if(opt.refs){
+    const wl=0.57;
+    if(view==='side'||view==='front'||view==='rear'){
+      const x1=view==='side'?-1.5:-5.1, x2=view==='side'?22.4:5.1;
+      gR.append(sv('line',{class:'ref-line',x1:ax(x1),x2:ax(x2),y1:by(wl),y2:by(wl)}),sv('text',{class:'ref-tx',x:ax(x1)+4,y:by(wl)-5,text:'+0,57 m'}));
+    }
+    if((view==='side'||view==='top')&&!sprint){
+      const yT=view==='side'?by(-0.3):by(3.05), yB=view==='side'?by(5.2):by(-3.05);
+      gR.append(sv('line',{class:'ref-line',x1:ax(7.78),x2:ax(7.78),y1:view==='side'?by(5.2):by(-3.05),y2:view==='side'?by(-0.3):by(3.05)}));
+      const cyb=view==='side'?by(0.95):by(0);
+      gR.append(sv('circle',{cx:ax(7.78),cy:cyb,r:9,fill:'none',stroke:'var(--stage-sea)','stroke-width':1.6}),sv('path',{d:`M${ax(7.78)-9},${cyb}H${ax(7.78)+9}M${ax(7.78)},${cyb-9}V${cyb+9}`,stroke:'var(--stage-sea)','stroke-width':1.2,fill:'none'}));
+      gR.append(sv('text',{class:'ref-tx',x:ax(7.78)+13,y:view==='side'?by(5.2)-6:by(3.0)+2,text:'baricentro 7,78 m'}));
+      [5.3,10.2].forEach(x=>{ if(view==='side'){ gR.append(sv('path',{d:`M${ax(x)},${by(0)}v14`,stroke:'var(--stage-sea)','stroke-width':1.6}),sv('text',{class:'ref-tx',x:ax(x),y:by(0)+28,'text-anchor':'middle',text:'gradino '+String(x).replace('.',',')})); } });
+      if(view==='side'){ gR.append(sv('path',{d:`M${ax(13)},${by(0.1)}v-0`,stroke:'none'})); }
+    }
+  }
+  s.append(gR,gD);
+  if(view==='front'||view==='rear'){ s.style.minWidth='0'; s.style.width='min(100%,640px)'; s.style.margin='0 auto'; }
+  return s;
+}
+
+/* ---------- disposizione lungo la barca ---------- */
+function layoutDiagram(el){
+  const W=1100,H=300, L=50, sc=(W-2*L)/19, X=x=>L+x*sc;
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Disposizione dei gruppi lungo i 19 metri della barca'});
+  s.setAttribute('style','min-width:820px;width:100%;height:auto;display:block');
+  for(let i=0;i<=19;i++){ s.append(sv('line',{class:'grid-line',x1:X(i),x2:X(i),y1:36,y2:H-30}),sv('text',{class:'grid-tx',x:X(i),y:26,'text-anchor':'middle',text:String(i)})); }
+  s.append(sv('text',{class:'grid-tx',x:X(19)+8,y:26,text:'m',style:'font-size:12px'}));
+  const lane=(y,x1,x2,txt,fill,stroke,tc)=>{ s.append(sv('rect',{x:X(x1),y,width:(x2-x1)*sc,height:30,rx:2,fill,stroke:stroke||fill,'stroke-width':1.2}),sv('text',{x:X(x1)+9,y:y+20,style:`font-size:13.5px;font-family:var(--f-body);font-weight:600;fill:${tc||'#fff'}`,text:txt})); };
+  lane(46,0,19,'Scafi, doppio gradino a 5,3 e 10,2 m','rgba(150,190,205,.16)','rgba(150,190,205,.5)','var(--stage-ink)');
+  lane(84,3,18,'Ponte-ala (circa 15 m, 55 m²)','rgba(229,173,108,.20)','rgba(229,173,108,.7)','var(--stage-ink)');
+  lane(122,4.3,9.7,'Modulo abitativo','#2a8aa3','#58cbe2');
+  lane(122,14,17.2,'Cockpit','#a8692a','#e5ad6c');
+  lane(160,4,11,'Celle · idrogeno · batterie · acqua','rgba(88,203,226,.22)','rgba(88,203,226,.7)','var(--stage-ink)');
+  lane(198,0,3,'Motori, eliche','rgba(255,255,255,.12)','rgba(255,255,255,.45)','var(--stage-ink)');
+  const mk=(x,y,txt,anchor)=>{ s.append(sv('path',{d:`M${X(x)},${y}v14`,stroke:'var(--stage-bronze)','stroke-width':2}),sv('text',{x:X(x),y:y+30,'text-anchor':anchor||'middle',style:'font-size:12px;fill:var(--stage-bronze)',text:txt})); };
+  mk(13,198,'pod di bassa velocità 13 m'); mk(5.6,198,'albero radar 5,6 m'); mk(17.4,198,'radar e LiDAR 17,4 m','middle');
+  s.append(sv('line',{class:'ref-line',x1:X(7.78),x2:X(7.78),y1:36,y2:H-30}),sv('text',{class:'ref-tx',x:X(7.78)+6,y:H-14,text:'baricentro 7,78 m'}));
+  el.replaceChildren(s);
+}
+
+/* ---------- schema dell'energia ---------- */
+function flowDiagram(el){
+  const s=sv('svg',{viewBox:'0 0 900 360',role:'img','aria-label':'Schema dei flussi di energia'});
+  const N=(id,x,y,w,hh,t1,t2,modes)=>{
+    const g=sv('g',{class:'node',id:'n-'+id,'data-modes':modes});
+    g.append(sv('rect',{x,y,width:w,height:hh,rx:3}),sv('text',{x:x+12,y:y+hh/2-3,text:t1,style:'font-weight:650'}),sv('text',{class:'t2',x:x+12,y:y+hh/2+15,text:t2}));
+    return g; };
+  const E=(id,d,modes)=>sv('path',{class:'edge',id:'e-'+id,d,'data-modes':modes});
+  const edges=[
+    E('sun','M190,50 H530 V100','moor slow cruise'),
+    E('h2','M190,150 H240','slow cruise sprint'),
+    E('fc','M400,150 H470','slow cruise sprint'),
+    E('bat','M400,250 H430 V190 H470','moor slow sprint'),
+    E('mot','M590,150 H640','cruise sprint'),
+    E('pod','M590,185 H615 V250 H640','slow'),
+    E('hab','M590,115 H615 V50 H640','moor slow cruise'),
+    E('prop','M790,150 H806','cruise sprint')
+  ];
+  s.append(...edges);
+  s.append(
+    N('sun',14,22,176,56,'Pannelli solari','circa 30 m² · 6,6 kWp','moor slow cruise'),
+    N('h2',14,122,176,56,'Idrogeno','50 kg · 700 bar','slow cruise sprint'),
+    N('fc',240,122,160,56,'Celle PEM','400 kW (385 netti)','slow cruise sprint'),
+    N('bat',230,222,170,56,'Batterie','514 kWh · 2,8 C in sprint','moor slow sprint'),
+    N('bus',470,100,120,130,'Bus','alta tensione','moor slow cruise sprint'),
+    N('hab',640,22,150,56,'Alloggio e servizi','9,9 kWh al giorno','moor slow cruise'),
+    N('mot',640,122,150,56,'Inverter e motori','2 × 1,1 MW','cruise sprint'),
+    N('pod',640,222,150,56,'Pod','2 × 30 kW · 360°','slow'),
+    N('prop',806,122,88,56,'Eliche','superficie','cruise sprint')
+  );
+  s.append(sv('text',{class:'t2',x:20,y:340,text:'Le linee in bronzo sono i percorsi attivi nell’andatura scelta.'}));
+  el.replaceChildren(s);
+  return mode=>{ $$('[data-modes]',s).forEach(n=>{ const on=n.dataset.modes.split(' ').includes(mode); n.classList.toggle('on',on); }); };
+}
+
+function h2Cycle(el){
+  const s=sv('svg',{viewBox:'0 0 1000 270',role:'img','aria-label':'Ciclo dell’idrogeno verde'});
+  const steps=[['Sole e vento','fonti rinnovabili'],['Elettrolisi','acqua → H₂ + O₂'],['Idrogeno verde','prodotto a terra'],['Serbatoi','700 bar a bordo'],['Celle PEM','produce elettricità'],['Acqua','unico scarico']];
+  const w=156,gap=10,x0=7,y=56;
+  steps.forEach((t,i)=>{ const x=x0+i*(w+gap);
+    s.append(sv('g',{class:'node on'},sv('rect',{x,y,width:w,height:72,rx:3}),sv('text',{x:x+10,y:y+30,text:t[0],style:'font-weight:650;font-size:13px'}),sv('text',{class:'t2',x:x+10,y:y+50,text:t[1]})));
+    if(i<steps.length-1) s.append(sv('path',{class:'edge on',d:`M${x+w},${y+36} H${x+w+gap}`}));
+  });
+  s.append(sv('path',{class:'edge',d:'M'+(x0+5*(w+gap)+w/2)+',128 V215 H'+(x0+1*(w+gap)+w/2)+' V128',style:'stroke-dasharray:6 6'}));
+  s.append(sv('text',{class:'t2',x:500,y:240,'text-anchor':'middle',text:'L’acqua che esce dalle celle può tornare all’elettrolisi: il ciclo si chiude a terra.'}));
+  s.append(sv('text',{class:'t2',x:x0,y:30,text:'A TERRA'}),sv('text',{class:'t2',x:x0+3*(w+gap),y:30,text:'A BORDO'}));
+  el.replaceChildren(s);
+}
+
+/* ---------- viste: ogni INIT parte alla prima apertura ---------- */
+const INIT={}, SHOW={}, HIDE={};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let MODEL_QUEUE=[], MODEL_READY=false;
+
+const PLAN_MODES=[[8,'Bassa velocità · 8 km/h'],[55,'Crociera veloce · 55 km/h'],[80,'Planata veloce · 80 km/h'],[205,'Sprint · 205 km/h']];
+const GROUPS=[
+  {k:'k1',n:'Struttura',layers:['scafi','ponte','guscio','solare']},
+  {k:'k2',n:'Alloggio',layers:['cockpit','interni','acqua']},
+  {k:'k3',n:'Propulsione',layers:['propulsione','pod']},
+  {k:'k4',n:'Energia',layers:['celle','idrogeno','batterie']},
+  {k:'k5',n:'Impianti e dotazioni',layers:['impianti','dotazioni']}
+];
+const PEOPLE={k:'k6',n:'Persone e bagaglio',mass:520};
+const groupOf=layer=>GROUPS.find(g=>g.layers.includes(layer))||GROUPS[0];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+function modelCall(...args){
+  const f=$('#emb-model iframe');
+  if(MODEL_READY&&f&&f.contentWindow){ f.contentWindow.postMessage({albatrosCall:args},'*'); }
+  else MODEL_QUEUE.push(args);
+}
+function flushModel(){
+  const f=$('#emb-model iframe'); if(!f||!f.contentWindow)return;
+  MODEL_QUEUE.splice(0).forEach(a=>f.contentWindow.postMessage({albatrosCall:a},'*'));
+}
+function openInModel(id){ MODEL_QUEUE=[['select',id]]; if(location.hash==='#modello'){ flushModel(); } else location.hash='#modello'; }
+
+function hbars(el,rows,max,fmtv,cls){
+  el.replaceChildren(...rows.map(r=>h('div',{class:'hbar'},
+    h('span',{class:'nm',title:r[0]},r[0]),
+    h('span',{class:'tr'},h('i',{class:cls||null,style:'width:'+(r[1]/max*100).toFixed(1)+'%'})),
+    h('span',{class:'v'},fmtv(r[1])))));
+}
+function meter(lv){ return h('span',{class:'meter',role:'img','aria-label':'Impegno '+lv+' su 5'},[1,2,3,4,5].map(i=>h('i',{class:i<=lv?'on':null}))); }
+function seaCard(link){
+  return s=>h(link?'a':'div',{class:'seacard',href:link?'#gioco':null},
+    h('img',{src:'img/'+s.img+'.jpg',width:1280,height:720,alt:'Il gioco Traversata in mare '+s.n.toLowerCase(),loading:'lazy'}),
+    h('div',null,h('h3',null,s.n),h('small',null,s.s),h('p',null,s.d),meter(s.lv)));
+}
+function countTo(el,to){
+  const from=+el.dataset.v||0; el.dataset.v=to; cancelAnimationFrame(el._raf);
+  if(RM||from===to){ el.textContent=fmt(to); return; }
+  const t0=performance.now(), d=650;
+  const step=t=>{ const p=Math.min(1,(t-t0)/d), e=1-Math.pow(1-p,3); el.textContent=fmt(from+(to-from)*e); if(p<1)el._raf=requestAnimationFrame(step); };
+  el._raf=requestAnimationFrame(step);
+}
+
+/* ---------- home ---------- */
+INIT.home=()=>{
+  $('#home-modes').replaceChildren(...MODES.map(m=>h('a',{class:'mcard',href:'#prestazioni'},
+    h('b',{html:fmt(m.km)+'<small>km/h</small>'}),h('h3',{style:'font-size:1.02rem'},m.lab),h('span',null,m.src))));
+  $('#home-seas').replaceChildren(...SEAS.map(seaCard(true)));
+};
+
+/* ---------- progetto ---------- */
+function drawing(){
+  const el=$('#drawing'); if(!MAN.side_moor){ el.textContent='Le tavole non sono disponibili: manca il file delle misure.'; return; }
+  const st={view:'side',dims:true,refs:true,state:'moor'};
+  const STATES=[['moor','Ormeggio'],['sprint','Sprint'],['xray','Radiografia']];
+  const segV=h('div',{class:'seg',role:'group','aria-label':'Vista'},['side','top','front','rear'].map(v=>
+    h('button',{type:'button','data-v':v,'aria-pressed':String(v===st.view),onclick:()=>{ st.view=v; draw(); }},DRW[v].name)));
+  const segS=h('div',{class:'seg',role:'group','aria-label':'Stato della barca'},STATES.map(([k,l])=>
+    h('button',{type:'button','data-s':k,'aria-pressed':String(k===st.state),onclick:()=>{ st.state=k; draw(); }},l)));
+  const chD=h('input',{type:'checkbox',id:'dr-dims',checked:true,onchange:e=>{ st.dims=e.target.checked; draw(); }});
+  const chR=h('input',{type:'checkbox',id:'dr-refs',checked:true,onchange:e=>{ st.refs=e.target.checked; draw(); }});
+  const box=h('div',{class:'drawing-scroll',id:'dr-box'});
+  const tb=h('div',{class:'titleblock'},
+    h('div',null,h('b',null,'Tavola'),h('span',{id:'tb-tav'})),h('div',null,h('b',null,'Vista'),h('span',{id:'tb-view'})),
+    h('div',null,h('b',null,'Stato'),h('span',{id:'tb-state'})),h('div',null,h('b',null,'Unità'),h('span',null,'m')));
+  el.replaceChildren(h('div',{class:'sheet'},
+    h('div',{class:'sheet-bar'},h('div',{class:'tg'},segV,segS),h('div',{class:'tg'},
+      h('label',{class:'chk',for:'dr-dims'},chD,'Quote'),h('label',{class:'chk',for:'dr-refs'},chR,'Riferimenti'))),
+    box,tb),h('p',{class:'note',id:'dr-note',style:'margin:10px 0 0;max-width:80ch'}));
+  const NOTES={side:'Linea azzurra tratteggiata: galleggiamento, a +0,57 m dalla chiglia. Il mirino è il baricentro, a 7,78 m da poppa.',
+    sprint:'In sprint lo scafo si solleva di 0,45 m e si inclina di 2,4°: restano solo le quote lungo la barca, perché quelle verticali valgono a riposo.',
+    top:'Il mirino è il baricentro, a 7,78 m da poppa. In pianta la dritta è in basso e la sinistra in alto.',
+    fr:'Le misure partono dall’asse della barca. Linea azzurra tratteggiata: galleggiamento, a +0,57 m dalla chiglia.'};
+  function draw(){
+    const side=st.view==='side';
+    box.replaceChildren(drawingSVG(st.view,{dims:st.dims,refs:st.refs,sprint:side&&st.state==='sprint',xray:side&&st.state==='xray'}));
+    $$('button',segV).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.view)));
+    $$('button',segS).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.state)));
+    segS.hidden=!side;
+    $('#dr-note').textContent=side?(st.state==='sprint'?NOTES.sprint:NOTES.side):(st.view==='top'?NOTES.top:NOTES.fr);
+    $('#tb-tav').textContent=DRW[st.view].tav; $('#tb-view').textContent=DRW[st.view].view;
+    $('#tb-state').textContent=side?STATES.find(s=>s[0]===st.state)[1]:'Ormeggio';
+  }
+  draw();
+}
+
+function buildToc(){
+  const toc=$('#toc'), secs=$$('.doc-sec[data-toc]'); if(!toc||!secs.length)return;
+  secs.forEach((s,i)=>toc.append(h('button',{type:'button','data-t':s.id,'aria-current':String(i===0),
+    onclick:()=>s.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},(i+1)+'. '+s.dataset.toc)));
+  let tick=false, cur=null;
+  const upd=()=>{
+    tick=false; if(!toc.getClientRects().length)return;
+    let on=secs[0]; for(const s of secs){ if(s.getBoundingClientRect().top<=130)on=s; else break; }
+    if(on===cur)return; cur=on;
+    $$('button',toc).forEach(b=>{ const a=b.dataset.t===on.id; b.setAttribute('aria-current',String(a)); if(a&&toc.scrollWidth>toc.clientWidth)toc.scrollLeft=b.offsetLeft-toc.clientWidth/2+b.clientWidth/2; });
+  };
+  addEventListener('scroll',()=>{ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true});
+  addEventListener('hashchange',()=>setTimeout(upd,60));
+  upd();
+}
+
+INIT.progetto=()=>{
+  tbl($('#t-req'),['Requisito','Come è soddisfatto','Esito'],REQ.map(r=>[r[0],r[1],'<span class="pill '+r[2]+'">'+(r[2]==='ok'?'Soddisfatto':'Con limite')+'</span>']),{stack:true});
+  $('#kv-dati').replaceChildren(...DATI.flatMap(r=>[h('dt',null,r[0]),h('dd',null,r[1])]));
+  drawing();
+  layoutDiagram($('#layout-diagram'));
+  const upd=flowDiagram($('#flow')), fm=$('#flow-modes');
+  fm.replaceChildren(...MODES.map(m=>h('button',{type:'button','data-k':m.k,'aria-pressed':String(m.k==='cruise'),onclick:()=>{
+    $$('button',fm).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===m.k))); upd(m.k); }},m.lab)));
+  upd('cruise');
+  tbl($('#t-prop'),['Componente','Dati','Massa'],PROP,{right:[2],nw:[2]});
+  tbl($('#t-modes'),['Modalità','Velocità','Sorgente','Potenza','Autonomia','Con riserva 20%'],MODES_T,{nw:[0,1,3,5],stack:true});
+  tbl($('#t-hab'),['Funzione','Dotazione'],HAB);
+  hbars($('#load-bars'),LOAD,3.5,v=>fmt(v,1)+' kWh');
+  tbl($('#t-mat'),['Parte','Materiale','Perché'],MAT,{stack:true});
+  hbars($('#mass-bars'),MASS.map(r=>[r[0],r[1]]),3430,v=>fmt(v)+' kg');
+  // sensibilità
+  const ts=$('#t-sens');
+  tbl(ts,['L/D','Elica 0,60','Elica 0,65','Elica 0,70'],SENS.map(r=>[fmt(r[0],1),...r.slice(1).map(v=>String(v))]));
+  $$('tbody tr',ts).forEach((tr,ri)=>$$('td',tr).forEach((td,ci)=>{
+    if(ci===0){ td.style.fontWeight='650'; return; }
+    td.className=SENS[ri][ci]>=205?'good':'bad'; if(SENS[ri][0]===6&&ci===3)td.classList.add('base');
+  }));
+  $('#next-steps').replaceChildren(...NEXT.map((n,i)=>h('li',null,h('span',{class:'lab'},'Passo '+(i+1)),h('b',null,n[0]),h('span',null,n[1]))));
+  $('#sources').replaceChildren(...SOURCES.map(s=>h('li',null,h('a',{href:s[2],target:'_blank',rel:'noopener noreferrer',style:'color:var(--sea)'},s[0]),' · '+s[1])));
+  // raggio di virata
+  const tIn=$('#tr-in');
+  const tr=()=>{ const v=+tIn.value, ms=v/3.6, r=ms*ms/(0.3*9.81), t=Math.PI/2*r/ms;
+    $('#tr-v').textContent=v; $('#tr-r').innerHTML=fmt(r)+'<small>m</small>'; $('#tr-d').innerHTML=fmt(2*r)+'<small>m</small>';
+    $('#tr-l').innerHTML=fmt(r/K.L,1)+'<small>×</small>'; $('#tr-t').innerHTML=fmt(t)+'<small>s</small>'; };
+  tIn.addEventListener('input',tr); tr();
+  buildToc();
+};
+
+/* ---------- componenti ---------- */
+INIT.componenti=async()=>{
+  const list=$('#p-list'), box=$('#p-detail'), home=box.parentNode;
+  let D;
+  try{ D=await (await fetch('data/parts.json')).json(); }
+  catch(e){ list.textContent='Il catalogo non si carica: riprova tra poco.'; return; }
+  const parts=D.parts, mq=matchMedia('(max-width:980px)');
+  const st={q:'',g:'all',s:'x',sel:mq.matches?null:(parts.find(p=>p.id==='fc')||parts[0]).id};
+  const tot=K.WEIGHT_KG;
+  // barra dei gruppi
+  const gm=GROUPS.map(g=>({...g,kg:parts.filter(p=>g.layers.includes(p.layer)).reduce((a,p)=>a+p.mass,0)})).concat([{...PEOPLE,kg:PEOPLE.mass}]);
+  $('#group-bar').replaceChildren(...gm.map(g=>h('div',{class:g.k,style:'width:'+(g.kg/tot*100).toFixed(2)+'%',title:g.n+': '+fmt(g.kg)+' kg'},g.kg/tot<0.07?'':g.n)));
+  $('#group-legend').replaceChildren(...gm.map(g=>h('span',null,h('i',{style:'background:var(--'+g.k+')'}),g.n+' · '+fmt(g.kg)+' kg · '+fmt(g.kg/tot*100)+'%')));
+  // filtri
+  const chips=$('#p-chips');
+  const chipDefs=[['all','Tutti ('+parts.length+')'],...GROUPS.map(g=>[g.n,g.n+' ('+parts.filter(p=>g.layers.includes(p.layer)).length+')'])];
+  chips.replaceChildren(...chipDefs.map(([k,l])=>h('button',{type:'button',class:'chip','data-g':k,'aria-pressed':String(k===st.g),onclick:()=>{ st.g=k; render(); }},l)));
+  $('#p-q').addEventListener('input',e=>{ st.q=e.target.value; render(); });
+  $$('#p-sort button').forEach(b=>b.addEventListener('click',()=>{ st.s=b.dataset.s; render(); }));
+  const stem=w=>w.length>4?w.replace(/[aeio]$/,''):w;
+  function match(p){
+    if(st.g!=='all'&&groupOf(p.layer).n!==st.g)return false;
+    const words=st.q.toLowerCase().split(/\s+/).filter(Boolean); if(!words.length)return true;
+    const hay=(p.name+' '+p.ln+' '+p.desc+' '+p.id+' '+p.specs.map(s=>s[0]+' '+s[1]).join(' ')).toLowerCase();
+    return words.every(w=>hay.includes(stem(w)));
+  }
+  function render(){
+    const L=parts.filter(match);
+    if(st.s==='x')L.sort((a,b)=>a.x-b.x||b.mass-a.mass); else if(st.s==='m')L.sort((a,b)=>b.mass-a.mass||a.x-b.x); else L.sort((a,b)=>a.name.localeCompare(b.name,'it'));
+    $$('button',chips).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===st.g)));
+    $$('#p-sort button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st.s)));
+    $('#p-count').textContent=L.length+' di '+parts.length+' componenti · '+fmt(L.reduce((a,p)=>a+p.mass,0))+' kg';
+    home.append(box);
+    if(mq.matches&&!L.some(p=>p.id===st.sel))st.sel=null;
+    if(!L.length){ list.replaceChildren(h('p',{class:'note',style:'padding:18px 4px'},'Nessun componente corrisponde. Prova con un’altra parola o con “Tutti”.')); }
+    else list.replaceChildren(...L.map(p=>h('button',{type:'button',class:'prow','aria-pressed':String(p.id===st.sel),'data-id':p.id,onclick:()=>choose(p.id)},
+      h('span',{class:'nm'},p.name),h('span',{class:'ms'},fmt(p.mass)+' kg'),
+      h('span',{class:'ly'},p.ln+' · '+fmt(p.x,1)+' m da poppa'),
+      h('span',{class:'mini'},h('i',{style:'left:'+(p.x/K.L*100).toFixed(1)+'%'})))));
+    detail();
+  }
+  function detail(){
+    const p=parts.find(x=>x.id===st.sel);
+    if(!p){ box.hidden=mq.matches; box.replaceChildren(h('div',{class:'ph'},'Scegli un componente dalla lista per vedere la scheda.')); return; }
+    box.hidden=false;
+    box.replaceChildren(
+      h('div',{class:'hd'},h('span',{class:'lab',style:'color:var(--bronze)'},p.ln),h('h3',null,p.name),
+        h('span',{class:'note'},fmt(p.mass)+' kg · '+fmt(p.x,1)+' m da poppa · '+fmt(p.mass/tot*100,1)+'% della massa totale')),
+      h('div',{class:'bd'},h('p',{style:'margin:0;color:var(--ink2)'},p.desc),
+        h('dl',{class:'kv'},p.specs.flatMap(s=>[h('dt',null,s[0]),h('dd',null,s[1])])),
+        h('div',null,h('button',{type:'button',class:'btn sm',onclick:()=>openInModel(p.id)},'Vedi nel modello 3D'))));
+    const row=$('.prow[data-id="'+p.id+'"]',list);
+    if(mq.matches&&row)row.after(box); else home.append(box);
+  }
+  function choose(id){
+    st.sel=st.sel===id&&mq.matches?null:id; $$('.prow',list).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===st.sel))); detail();
+    if(mq.matches&&st.sel)box.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+  }
+  mq.addEventListener('change',render);
+  render();
+};
+
+/* ---------- prestazioni ---------- */
+INIT.prestazioni=()=>{
+  MODES.forEach(m=>{ const i=new Image(); i.src='img/'+m.img+'.webp'; });
+  const seg=$('#m-seg'), img=$('#m-img');
+  function modeOuts(m){
+    if(m.k==='moor')return [{l:'Potenza di propulsione',v:'0',u:'kW'},{l:'Alloggio sulle sole batterie',v:'43',u:'giorni',hl:true},
+      {l:'Ricarica solare, da dicembre a luglio',v:fmt(solarDay(11),1)+'–'+fmt(solarDay(6),1),u:'kWh/giorno'},{l:'Pod',v:'giù'}];
+    const num=s=>s.replace(/ (km)$/,'<small>$1</small>');
+    return [{l:'Potenza',v:fmt(m.kw),u:'kW'},{l:'Autonomia con tutta l’energia',v:num(m.rng),hl:true},{l:'Con riserva del 20%',v:num(m.res)},{l:'Tenuta',v:m.dur}];
+  }
+  function setMode(k){
+    const m=MODES.find(x=>x.k===k);
+    $$('button',seg).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+    countTo($('#m-km'),m.km);
+    $('#m-src').textContent=m.src; $('#m-note').textContent=m.note;
+    setOuts($('#m-outs'),modeOuts(m));
+    const apply=()=>{ img.src='img/'+m.img+'.webp'; img.width=m.w; img.height=m.h; img.alt=m.alt; img.onload=()=>{ img.style.opacity=1; }; setTimeout(()=>{ img.style.opacity=1; },700); };
+    if(RM||!img.getAttribute('src')||img.getAttribute('src')==='img/'+m.img+'.webp'){ apply(); } else { img.style.opacity=0; setTimeout(apply,180); }
+  }
+  seg.replaceChildren(...MODES.map(m=>h('button',{type:'button','data-k':m.k,'aria-pressed':'false',onclick:()=>setMode(m.k)},m.lab)));
+  $('#m-km').dataset.v='0'; setMode('cruise');
+
+  // calcolatore velocità
+  const sIn=$('#s-in'), sRes=$('#s-res');
+  const pts=[]; for(let v=0;v<=205;v+=5)pts.push([v,Pkw(v)]);
+  const cPow=chartXY($('#ch-power'),{x0:0,x1:205,y0:0,y1:2000,xt:[0,50,100,150,200],yt:[0,500,1000,1500,2000],xl:'Velocità (km/h)',label:'Potenza richiesta in funzione della velocità',
+    pts,f:Pkw,marks:[[8,10.5,'8 km/h',6,'start'],[55,382,'55'],[205,1853,'205',-8,'end']],hline:[K.FC,'celle a combustibile 385 kW']});
+  const rp=[]; for(let v=8;v<=205;v+=3)rp.push([v,perf(v).km]); rp.push([205,perf(205).km]);
+  const cRng=chartXY($('#ch-range'),{x0:8,x1:205,y0:0,y1:1000,xt:[50,100,150,200],yt:[0,250,500,750,1000],xl:'Velocità (km/h)',label:'Autonomia in funzione della velocità',
+    pts:rp,f:v=>perf(v).km,marks:[[8,perf(8).km,fmt(perf(8).km),8,'start'],[55,perf(55).km,fmt(perf(55).km)],[205,perf(205).km,fmt(perf(205).km),-8,'end']]});
+  function sUpd(){
+    const v=+sIn.value, r=perf(v), f=sRes.checked?0.8:1;
+    $('#s-v').textContent=v; $('#s-kn').textContent=fmt(v/1.852);
+    setOuts($('#s-outs'),[{l:'Potenza richiesta',v:fmt(r.P),u:'kW'},{l:'Autonomia'+(sRes.checked?' con riserva':''),v:fmt(r.km*f),u:'km',hl:true},
+      {l:'Tempo di navigazione',v:hmH(r.t*f)},{l:'Consumo',v:fmt(r.kwhkm,1),u:'kWh/km'},{l:'Dalle celle',v:fmt(r.fc),u:'kW'},{l:'Dalla batteria',v:fmt(r.bat),u:'kW'}]);
+    let msg=r.src+'. ';
+    if(r.bat>0&&K.EBAT/r.bat<K.ETOT/r.P) msg+='La batteria copre '+fmt(r.bat)+' kW oltre i '+fmt(K.FC)+' kW delle celle e si svuota in '+hm(K.EBAT/r.bat)+': è il limite dell’autonomia.';
+    else msg+='Il limite è l’energia totale a bordo, '+fmt(K.ETOT)+' kWh.';
+    $('#s-src').textContent=msg; cPow(v); cRng(v);
+  }
+  sIn.addEventListener('input',sUpd); sRes.addEventListener('change',sUpd); sUpd();
+
+  // pianificatore
+  const tMode=$('#t-mode'); tMode.replaceChildren(...PLAN_MODES.map(([v,l])=>h('option',{value:v,selected:v===55},l)));
+  function tUpd(){
+    const D=+$('#t-din').value, v=+tMode.value, r=perf(v), use=r.km*0.8, legs=Math.max(1,Math.ceil(D/use)), stops=legs-1;
+    const time=D/v, E=r.P*time, h2=E*(r.fc/r.P)/K.H2KWH;
+    $('#t-d').textContent=fmt(D);
+    setOuts($('#t-outs'),[{l:'Tempo di navigazione',v:hmH(time)},{l:'Soste di rifornimento',v:String(stops),hl:true},{l:'Energia consumata',v:fmt(E),u:'kWh'},
+      {l:'Idrogeno consumato',v:fmt(h2),u:'kg'},{l:'Un pieno dura, con riserva',v:fmt(use),u:'km'}]);
+    $('#t-msg').textContent=stops===0?'La tratta sta in un solo pieno, con la riserva del 20% intatta.'
+      :'Servono '+stops+(stops===1?' sosta':' soste')+' di rifornimento. L’idrogeno a 700 bar si trova solo in porti attrezzati: controlla la rotta prima di partire.'
+        +(v>=150?' In sprint un pieno dura meno di 20 minuti: questa andatura è pensata per tratti brevi.':'');
+  }
+  $('#t-din').addEventListener('input',tUpd); tMode.addEventListener('change',tUpd); tUpd();
+  tbl($('#t-cmp'),['Imbarcazione','Velocità','Propulsione','Nota'],CMP,{stack:true});
+};
+
+/* ---------- modello ---------- */
+INIT.modello=()=>{
+  const box=$('#model-quick');
+  const VIEW=[['persp','Prospettiva'],['side','Fianco'],['top','Pianta'],['front','Prua'],['rear','Poppa']];
+  const grp=(label,kids)=>h('div',{class:'seg',role:'group','aria-label':label},kids);
+  const vb=VIEW.map(([k,l])=>h('button',{type:'button','data-k':k,'aria-pressed':String(k==='persp'),onclick:()=>{ vb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k))); modelCall('setView',k); }},l));
+  const mb=MODES.map(m=>h('button',{type:'button','data-k':m.k,'aria-pressed':String(m.k==='moor'),onclick:()=>{
+    mb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===m.k))); modelCall('setMode',m.k); tg.canopy.state(m.k==='moor'); }},m.lab));
+  const tg={};
+  const toggle=(id,label,on,off)=>{ const b=h('button',{type:'button',class:'chip','aria-pressed':'false',onclick:()=>{ const v=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(v)); modelCall(...(v?on:off)); }},label);
+    tg[id]=b; b.state=v=>b.setAttribute('aria-pressed',String(v)); return b; };
+  box.replaceChildren(grp('Vista',vb),grp('Andatura',mb),toggle('xray','Spaccato',['setXray',true],['setXray',false]),toggle('exp','Esploso',['setExplode',1],['setExplode',0]),toggle('canopy','Vetro aperto',['setCanopy',true],['setCanopy',false]));
+  box.style.alignItems='center';
+  box.dataset.ready='1';
+  SHOW.modello=()=>{ vb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k==='persp'))); mb.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k==='moor')));
+    tg.xray.state(false); tg.exp.state(false); tg.canopy.state(true); };
+};
+
+/* ---------- gioco ---------- */
+INIT.gioco=()=>{ $('#game-seas').replaceChildren(...SEAS.map(seaCard(false))); };
+
+/* ---------- video ---------- */
+INIT.video=()=>{
+  const vid=$('#vid'), box=$('#chapters');
+  box.replaceChildren(...CHAPS.map((c,i)=>h('button',{type:'button',class:'chap','data-i':i,'aria-current':String(i===0),onclick:()=>{
+      vid.currentTime=c[0]+0.05; const p=vid.play(); if(p&&p.catch)p.catch(()=>{}); }},
+    h('img',{src:'img/'+c[3]+'.jpg',width:640,height:360,alt:'',loading:'lazy'}),
+    h('div',null,h('b',null,c[1]),h('span',null,c[2])),h('time',null,mmss(c[0])))));
+  vid.addEventListener('timeupdate',()=>{
+    const t=vid.currentTime; let k=0; CHAPS.forEach((c,i)=>{ if(t>=c[0]-0.01)k=i; });
+    $$('.chap',box).forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));
+  });
+  HIDE.video=()=>{ try{ vid.pause(); }catch(_){} };
+};
+
+/* ---------- sostenibilità ---------- */
+function solarChart(el){
+  const W=620,H=300,L=40,R=14,T=18,B=34, iw=W-L-R, ih=H-T-B, ymax=35, Y=y=>T+ih-y/ymax*ih, bw=iw/12;
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Produzione solare media di ogni mese in kWh al giorno, confrontata con il carico abitativo di 9,9 kWh'});
+  [0,10,20,30].forEach(t=>s.append(sv('line',{class:t?'gl':'ax',x1:L,x2:W-R,y1:Y(t),y2:Y(t)}),sv('text',{x:L-8,y:Y(t)+4,'text-anchor':'end',text:String(t)})));
+  for(let m=0;m<12;m++){
+    const v=solarDay(m), x=L+m*bw+bw*.15;
+    s.append(sv('rect',{class:'sb'+(v<K.LOAD?' lo':''),x,y:Y(v),width:bw*.7,height:Y(0)-Y(v)}),
+      sv('text',{x:x+bw*.35,y:(K.LOAD-v>0&&K.LOAD-v<2.4)?Y(v)+13:Y(v)-5,'text-anchor':'middle',style:'font-size:10px',text:fmt(v,1)}),
+      sv('text',{x:x+bw*.35,y:H-14,'text-anchor':'middle',text:MON3[m]}));
+  }
+  s.append(sv('line',{class:'ln2',x1:L,x2:W-R,y1:Y(K.LOAD),y2:Y(K.LOAD)}));
+  el.replaceChildren(s);
+}
+INIT.sostenibilita=()=>{
+  h2Cycle($('#h2cycle'));
+  // CO2
+  const cm=$('#c-mode'); cm.replaceChildren(...PLAN_MODES.map(([v,l])=>h('option',{value:v,selected:v===55},l)));
+  function cUpd(){
+    const D=+$('#c-din').value, v=+cm.value, eta=+$('#c-ein').value/100, r=perf(v);
+    const E=r.P*D/v, litres=E*K.ETA_EL/eta/9.95, co2=litres*2.68, h2=E*(r.fc/r.P)/K.H2KWH;
+    $('#c-d').textContent=fmt(D); $('#c-e').textContent=fmt(eta*100);
+    setOuts($('#c-outs'),[{l:'Gasolio di una barca equivalente',v:fmt(litres),u:'L'},{l:'CO₂ evitata allo scarico',v:fmt(co2),u:'kg',hl:true},
+      {l:'CO₂ di Albatros 19 allo scarico',v:'0',u:'kg'},{l:'Energia usata da Albatros 19',v:fmt(E),u:'kWh'},{l:'Idrogeno consumato',v:fmt(h2),u:'kg'}]);
+    $('#c-msg').textContent='Per '+fmt(D)+' km una barca a gasolio con motore al '+fmt(eta*100)+'% brucerebbe circa '+fmt(litres)+' L ed emetterebbe circa '+fmt(co2)+' kg di CO₂. Albatros 19 non emette CO₂ allo scarico, a patto che l’idrogeno sia verde.';
+  }
+  $('#c-din').addEventListener('input',cUpd); $('#c-ein').addEventListener('input',cUpd); cm.addEventListener('change',cUpd); cUpd();
+  // sole
+  solarChart($('#ch-solar'));
+  const ok=MONTHS.map((_,m)=>solarDay(m)>=K.LOAD), n=ok.filter(Boolean).length, first=ok.indexOf(true), last=ok.lastIndexOf(true);
+  const worst=SOLAR_H.indexOf(Math.min(...SOLAR_H));
+  $('#solar-msg').textContent='Il tetto copre il carico di '+fmt(K.LOAD,1)+' kWh al giorno in '+n+' mesi su 12 ('+MONTHS[first]+'–'+MONTHS[last]+'). In '+MONTHS[worst]+' ne produce '+fmt(solarDay(worst),1)+', il '+fmt(solarDay(worst)/K.LOAD*100)+'% del necessario. I dati mensili sono un’ipotesi per il Mediterraneo.';
+  // ormeggio
+  const wm=$('#w-m'); wm.replaceChildren(h('option',{value:-1,selected:true},'Nessuno (notte o cielo coperto)'),...MONTHS.map((m,i)=>h('option',{value:i},cap(m)+' · '+fmt(solarDay(i),1)+' kWh al giorno')));
+  function wUpd(){
+    const p=+$('#w-pin').value, c=+$('#w-cin').value/100, m=+wm.value, load=6.1+1.267*p, sol=m<0?0:solarDay(m), net=load-sol, E=K.EBAT*c;
+    $('#w-p').textContent=p; $('#w-c').textContent=fmt(c*100);
+    setOuts($('#w-outs'),[{l:'Carico abitativo',v:fmt(load,1),u:'kWh/giorno'},{l:'Produzione solare',v:fmt(sol,1),u:'kWh/giorno'},
+      net>0?{l:'Autonomia in ormeggio',v:fmt(E/net),u:'giorni',hl:true}:{l:'Autonomia in ormeggio (il tetto copre il carico)',v:'Senza limite',hl:true},
+      {l:'Dissalatore acceso',v:hmH(p*40/60),u:'al giorno'},{l:'Il serbatoio da 300 L basta per',v:fmt(300/(40*p),1),u:'giorni'}]);
+  }
+  ['#w-pin','#w-cin'].forEach(s=>$(s).addEventListener('input',wUpd)); wm.addEventListener('change',wUpd); wUpd();
+  tbl($('#t-mat2'),['Parte','Materiale','Perché'],MAT,{stack:true});
+};
+
+/* ---------- info ---------- */
+INIT.info=()=>{
+  $('#faq').replaceChildren(...FAQ.map((f,i)=>h('details',{class:'faq',open:i===0},h('summary',null,f[0]),h('div',{class:'ans'},h('p',{style:'margin:0'},f[1])))));
+  $('#status-steps').replaceChildren(...STATUS.map(s=>h('li',{class:s[3]?'done':null},h('span',{class:'lab'},s[0]),h('b',null,s[1]),h('span',null,s[2]))));
+  $('#gloss').replaceChildren(...GLOSS.map(g=>h('div',null,h('dt',null,g[0]),h('dd',null,g[1]))));
+  tbl($('#t-log'),['Revisione','Contenuto'],LOG);
+};
+
+/* ---------- app: router, tema, righello, incorporati ---------- */
+const root=document.documentElement;
+function effTheme(){ const t=root.getAttribute('data-theme'); if(t==='light'||t==='dark')return t; return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }
+function syncFrame(f){ try{ f.contentWindow&&f.contentWindow.postMessage({albatrosTheme:effTheme()},'*'); }catch(_){} }
+function syncFrames(){ $$('iframe').forEach(syncFrame); }
+try{ const saved=localStorage.getItem('al-theme'); if(saved==='light'||saved==='dark')root.setAttribute('data-theme',saved); }catch(_){}
+new MutationObserver(syncFrames).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncFrames);
+$('#theme-btn').addEventListener('click',()=>{
+  const next=effTheme()==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
+  try{ localStorage.setItem('al-theme',next); }catch(_){}
+  syncFrames();
+});
+
+/* menu */
+const topEl=$('#top'), menuBtn=$('#menu-btn');
+function menu(open){ topEl.classList.toggle('open',open); menuBtn.setAttribute('aria-expanded',String(open)); menuBtn.setAttribute('aria-label',open?'Chiudi il menu':'Apri il menu'); }
+menuBtn.addEventListener('click',()=>menu(!topEl.classList.contains('open')));
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&topEl.classList.contains('open')){ menu(false); menuBtn.focus(); } });
+
+/* righello da 19 m */
+const rulerEl=$('#ruler'), rulerLab=$('#ruler-lab');
+let rq=0;
+function ruler(){
+  rq=0; const max=document.documentElement.scrollHeight-innerHeight, p=max>0?clamp(scrollY/max,0,1):0;
+  rulerEl.style.setProperty('--p',p.toFixed(4)); rulerLab.textContent=fmt(p*K.L,1)+' / 19 m';
+}
+addEventListener('scroll',()=>{ if(!rq)rq=requestAnimationFrame(ruler); },{passive:true});
+addEventListener('resize',ruler);
+
+/* incorporati */
+function loadFrames(view){
+  $$('iframe[data-src]',view).forEach(f=>{
+    const emb=f.closest('.embed'), ph=$('.ph-load',emb); if(ph)ph.hidden=false;
+    f.onload=()=>{ if(ph)ph.hidden=true; syncFrame(f); };
+    f.src=f.dataset.src;
+  });
+}
+function unloadFrames(view){
+  $$('iframe[data-src]',view).forEach(f=>{ f.onload=null; f.src='about:blank'; });
+  MODEL_READY=false;
+}
+addEventListener('message',e=>{
+  const d=e.data; if(!d||typeof d!=='object')return;
+  if(d.albatrosReady){ MODEL_READY=true; syncFrames(); flushModel(); }
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-full]'); if(b){
+    const el=document.getElementById(b.dataset.full); if(!el)return;
+    const fail=()=>toast('Lo schermo intero non è disponibile qui.');
+    if(document.fullscreenElement===el){ document.exitFullscreen&&document.exitFullscreen(); return; }
+    const rqf=el.requestFullscreen||el.webkitRequestFullscreen; if(!rqf){ fail(); return; }
+    try{ const p=rqf.call(el); if(p&&p.catch)p.catch(fail); }catch(_){ fail(); }
+    return;
+  }
+  const a=e.target.closest('a[href^="#"]'); if(a){
+    const name=a.getAttribute('href').slice(1);
+    if(name===current){ scrollTo({top:0,behavior:RM?'auto':'smooth'}); }
+    menu(false);
+  }
+});
+
+/* router */
+let current=null;
+function show(name){
+  if(current&&current!==name){ const old=$('.view[data-view="'+current+'"]'); if(old){ old.hidden=true; unloadFrames(old); if(HIDE[current])HIDE[current](); } }
+  const v=$('.view[data-view="'+name+'"]'); if(!v)return;
+  const first=current!==name; current=name;
+  v.hidden=false; v.style.animation='none'; void v.offsetWidth; v.style.animation='';
+  $$('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===name?'page':'false'));
+  if(INIT[name]){ const f=INIT[name]; INIT[name]=null; Promise.resolve().then(f).catch(err=>console.error('INIT '+name,err)).then(()=>{ if(SHOW[name])SHOW[name](); }); }
+  else if(SHOW[name]) SHOW[name]();
+  loadFrames(v);
+  if(first){ scrollTo({top:0,behavior:'instant'}); ruler(); }
+  try{ $('#main').focus({preventScroll:true}); }catch(_){}
+}
+function route(){
+  let name=(location.hash||'#home').slice(1).toLowerCase(); if(!ROUTES.includes(name))name='home';
+  show(name);
+}
+addEventListener('hashchange',route);
+(async function boot(){
+  try{ MAN=await (await fetch('data/img_manifest.json')).json(); }catch(e){ console.warn('manifest',e); }
+  route(); ruler();
+})();
+
+</script>

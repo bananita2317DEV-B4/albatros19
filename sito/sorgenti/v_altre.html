@@ -1,0 +1,326 @@
+<section class="view" data-view="componenti" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Catalogo</p>
+      <h2 style="max-width:18ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">36 componenti, uno per uno</h2>
+      <p class="lead" style="margin-top:18px">Massa, posizione lungo la barca e specifiche di ogni parte del modello 3D. Filtra per gruppo, cerca per nome, ordina per peso.</p>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap">
+      <div class="calc" style="grid-template-columns:minmax(0,1fr);margin-bottom:clamp(24px,4vw,40px)">
+        <div>
+          <h4 style="margin-bottom:10px">Dove vanno i 12.964 kg, per gruppo</h4>
+          <div class="bar" id="group-bar" style="height:42px"></div>
+          <div class="legend" id="group-legend"></div>
+        </div>
+      </div>
+      <div class="cat">
+        <div>
+          <div class="cat-tools">
+            <label class="f"><span class="lab">Cerca</span><input type="search" id="p-q" placeholder="Per esempio: batteria, elica, canopy" autocomplete="off"></label>
+            <div class="chips" id="p-chips" role="group" aria-label="Filtra per gruppo"></div>
+            <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+              <span class="lab muted">Ordina</span>
+              <div class="seg" id="p-sort"><button type="button" aria-pressed="true" data-s="x">Posizione</button><button type="button" aria-pressed="false" data-s="m">Massa</button><button type="button" aria-pressed="false" data-s="n">Nome</button></div>
+              <span class="note" id="p-count"></span>
+            </div>
+          </div>
+          <div id="p-list"></div>
+        </div>
+        <aside class="pdetail" id="p-detail" aria-live="polite"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="prestazioni" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Prestazioni</p>
+      <h2 style="max-width:20ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Quanto va lontano, a che velocità</h2>
+      <p class="lead" style="margin-top:18px">Scegli un’andatura o muovi il cursore: potenza, sorgente, autonomia e tempi vengono dal bilancio energetico del progetto.</p>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Andature</p><h2>Quattro modi di muoversi</h2></div>
+      <div class="stage modestage" id="mode-stage">
+        <div class="sea" aria-hidden="true"></div>
+        <div class="speedo"><span id="m-km">0</span><small>km/h</small></div>
+        <div class="srcline lab" id="m-src">Pannelli solari</div>
+        <img id="m-img" src="img/mode_moor.webp" width="1300" height="661" alt="Albatros 19 all’ormeggio">
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin:16px 0">
+        <div class="seg" id="m-seg" role="group" aria-label="Andatura"></div>
+        <span class="note" id="m-note" style="max-width:62ch"></span>
+      </div>
+      <div class="outs" id="m-outs"></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Calcolatore</p><h2>Velocità, potenza e autonomia</h2>
+        <p>Muovi il cursore da 8 a 205 km/h. Il calcolo parte dai punti dichiarati nel progetto (8, 55, 80 e 205 km/h) e interpola quelli in mezzo: i valori intermedi sono stime.</p></div>
+      <div class="calc">
+        <div class="ctrls">
+          <label class="f"><span class="lab">Velocità: <b id="s-v" class="num">55</b> km/h (<span id="s-kn" class="num">30</span> nodi)</span><input type="range" id="s-in" min="8" max="205" value="55" step="1"></label>
+          <label class="chk"><input type="checkbox" id="s-res" checked> Riserva del 20%</label>
+          <p class="note" style="margin:0">Energia utilizzabile 1.256 kWh (424 di batterie, 832 di idrogeno), celle da 385 kW netti, solare escluso. Sopra 55 km/h il limite è la batteria.</p>
+        </div>
+        <div>
+          <div class="outs" id="s-outs"></div>
+          <p class="note" id="s-src" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:clamp(16px,2.4vw,28px)">
+        <div class="chart"><h4 style="margin-bottom:6px">Potenza richiesta (kW)</h4><div id="ch-power"></div></div>
+        <div class="chart"><h4 style="margin-bottom:6px">Autonomia con tutta l’energia (km)</h4><div id="ch-range"></div></div>
+      </div>
+      <p class="note prose" style="margin-top:12px">Nei quattro punti del progetto i risultati coincidono con la tabella del capitolo 7, a meno di arrotondamenti. Il calcolo non include il solare.</p>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Pianificatore</p><h2>Una traversata, rifornimenti compresi</h2>
+        <p>Scegli distanza e andatura. Il calcolo dice tempo, energia, idrogeno e quante soste servono per restare entro la riserva del 20%.</p></div>
+      <div class="calc">
+        <div class="ctrls">
+          <label class="f"><span class="lab">Distanza: <b id="t-d" class="num">300</b> km</span><input type="range" id="t-din" min="10" max="2000" value="300" step="10"></label>
+          <label class="f"><span class="lab">Andatura</span><select id="t-mode"></select></label>
+          <p class="note" style="margin:0">Una sosta corrisponde a un pieno completo di idrogeno e batterie.</p>
+        </div>
+        <div><div class="outs" id="t-outs"></div><p class="note" id="t-msg" style="margin:10px 0 0"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Per orientarsi</p><h2>Dove si colloca</h2><p>Confronto indicativo: Albatros 19 esiste solo come progetto.</p></div>
+      <div class="tbl-wrap"><table id="t-cmp"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="modello" hidden>
+  <div class="stage" style="padding-block:clamp(32px,5vw,56px) 0">
+    <div class="wrap">
+      <p class="eyebrow">Modello 3D</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Albatros 19 in scala reale</h2>
+      <p class="lead" style="margin:18px 0 28px">36 componenti selezionabili, vetro apribile, spaccato, esploso e le quattro andature. Trascina per ruotare, usa la rotella per lo zoom e tocca una parte per la scheda.</p>
+    </div>
+  </div>
+  <div class="band tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="embed" id="emb-model">
+        <iframe data-src="model.html" title="Modello 3D interattivo di Albatros 19" allow="fullscreen"></iframe>
+        <div class="ph-load">Carico il modello…</div>
+        <div class="bar2"><span>Se i comandi non rispondono, tocca prima il modello.</span><button class="btn sm ghost" type="button" data-full="emb-model">Schermo intero</button></div>
+      </div>
+      <div style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px" id="model-quick" aria-label="Scorciatoie"></div>
+      <div class="grid g3" style="margin-top:clamp(28px,4vw,48px)">
+        <div class="prose"><h3 style="margin-bottom:8px">Spaccato ed esploso</h3><p>Rendi trasparenti scafi e guscio per vedere batterie, celle, serbatoi e cavi, oppure separa i gruppi per capire come è montata la barca.</p></div>
+        <div class="prose"><h3 style="margin-bottom:8px">Plancia a 180°</h3><p>Apri il vetro, entra con la camera nel cockpit e guarda volante, manette e joystick che seguono lo stato di navigazione.</p></div>
+        <div class="prose"><h3 style="margin-bottom:8px">Quattro andature</h3><p>Dall’ormeggio ai 205 km/h: cambiano pod, albero radar, interceptor, flap e assetto dello scafo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="gioco" hidden>
+  <div class="stage" style="padding-block:clamp(32px,5vw,56px) 0">
+    <div class="wrap">
+      <p class="eyebrow">Gioco</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Traversata</h2>
+      <p class="lead" style="margin:18px 0 28px">Guida il catamarano tra sei boe. Scegli il mare, gestisci potenza ed energia e non farti rompere lo scafo dalle onde.</p>
+    </div>
+  </div>
+  <div class="band tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="embed" id="emb-game">
+        <iframe data-src="game.html" title="Gioco Traversata" allow="fullscreen; autoplay"></iframe>
+        <div class="ph-load">Carico il gioco…</div>
+        <div class="bar2"><span>Clicca nel gioco per attivare la tastiera. Il suono parte al primo comando.</span><button class="btn sm ghost" type="button" data-full="emb-game">Schermo intero</button></div>
+      </div>
+      <div class="grid g2" style="margin-top:clamp(28px,4vw,48px);align-items:start">
+        <div>
+          <h3 style="margin-bottom:14px">Comandi</h3>
+          <div class="keys">
+            <span><kbd>W</kbd> <kbd>S</kbd></span><span>più o meno potenza</span>
+            <span><kbd>A</kbd> <kbd>D</kbd></span><span>timone a sinistra e a destra</span>
+            <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>pod, crociera, sprint</span>
+            <span><kbd>Spazio</kbd></span><span>ferma i motori</span>
+            <span><kbd>C</kbd></span><span>cambia camera</span>
+            <span><kbd>M</kbd> <kbd>P</kbd></span><span>suono e pausa</span>
+          </div>
+          <p class="note" style="margin-top:14px">Su telefono compaiono i comandi a schermo. Con “Navigazione libera” non ci sono boe, danni né consumi.</p>
+        </div>
+        <div class="prose">
+          <h3 style="margin-bottom:14px">Come si perde, come si vince</h3>
+          <p><strong>Boe.</strong> Passa a meno di 70 m da ognuna delle sei, nell’ordine. Un fascio arancio indica la prossima.</p>
+          <p><strong>Scafo.</strong> Ogni colpo d’onda sopra una certa accelerazione lo danneggia, e più si va forte, più pesano i colpi: a 205 km/h anche un’onda piccola costa danni.</p>
+          <p><strong>Energia.</strong> Il consumo segue la potenza della barca meno quella del tetto solare: 55 km/h costano molto meno di 205.</p>
+          <p><strong>Risultato.</strong> Il tempo migliore resta nel tuo browser.</p>
+        </div>
+      </div>
+      <div class="sec-head" style="margin-top:clamp(40px,6vw,72px)"><p class="eyebrow">Cinque mari</p><h2>Scegli le condizioni</h2></div>
+      <div class="grid g5" id="game-seas"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="video" hidden>
+  <div class="stage" style="padding-block:clamp(32px,5vw,56px) 0">
+    <div class="wrap">
+      <p class="eyebrow">Video</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Albatros 19 in un minuto e mezzo</h2>
+      <p class="lead" style="margin:18px 0 28px">Esterno, scafi, tetto solare, cockpit, interni, sistemi e le quattro andature, con colonna sonora.</p>
+    </div>
+  </div>
+  <div class="band tight" style="padding-top:0">
+    <div class="wrap vlayout">
+      <div>
+        <div class="player"><video id="vid" controls playsinline preload="metadata" poster="img/poster.jpg"><source src="video.mp4" type="video/mp4">Il tuo browser non riproduce questo video.</video></div>
+        <p class="note" style="margin-top:12px">Durata 1:34, 1280 × 720. Scegli un capitolo per saltare al punto che ti interessa.</p>
+        <div class="grid g3" style="margin-top:clamp(20px,3vw,32px);gap:12px">
+          <a class="mcard" href="#modello"><h3 style="font-size:1.02rem">Apri il modello 3D</h3><span>Gira intorno alla barca e apri il vetro del cockpit.</span></a>
+          <a class="mcard" href="#gioco"><h3 style="font-size:1.02rem">Guidala tu</h3><span>Cinque stati di mare, dal calmo alla tempesta.</span></a>
+          <a class="mcard" href="#progetto"><h3 style="font-size:1.02rem">Leggi i numeri</h3><span>Quindici capitoli con le ipotesi dichiarate.</span></a>
+        </div>
+      </div>
+      <div class="chapters" id="chapters" role="group" aria-label="Capitoli del video"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="sostenibilita" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Sostenibilità</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Zero CO₂ in esercizio, e il resto del conto</h2>
+      <p class="lead" style="margin-top:18px">Cosa evita la barca, cosa no, e dove stanno le ipotesi. Il bilancio di ciclo di vita non è stato calcolato.</p>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Il ciclo</p><h2>Dall’energia rinnovabile all’acqua</h2>
+        <p>L’idrogeno è verde solo se nasce da elettrolisi con energia rinnovabile. Il progetto prevede solo questo, e non include produzione a bordo.</p></div>
+      <div class="diagram"><div class="scroll"><div id="h2cycle"></div></div></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Calcolatore</p><h2>Quanta CO₂ evita una traversata</h2>
+        <p>Confronto con una barca a gasolio che richieda la stessa potenza all’asse. Le ipotesi sono scritte qui sotto e si possono cambiare.</p></div>
+      <div class="calc">
+        <div class="ctrls">
+          <label class="f"><span class="lab">Distanza: <b id="c-d" class="num">180</b> km</span><input type="range" id="c-din" min="10" max="1500" value="180" step="10"></label>
+          <label class="f"><span class="lab">Andatura</span><select id="c-mode"></select></label>
+          <label class="f"><span class="lab">Rendimento del diesel: <b id="c-e" class="num">40</b>%</span><input type="range" id="c-ein" min="25" max="50" value="40" step="1"></label>
+          <p class="note" style="margin:0">Gasolio 9,95 kWh/L e 2,68 kg di CO₂ per litro bruciato. Conta solo lo scarico: non la produzione del carburante né quella della barca.</p>
+        </div>
+        <div>
+          <div class="outs" id="c-outs"></div>
+          <p class="note" id="c-msg" style="margin:10px 0 0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:clamp(24px,4vw,56px);align-items:start">
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Sole</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Quando il tetto basta a vivere</h2></div>
+          <div class="chart"><h4 style="margin-bottom:6px">kWh al giorno dal tetto solare (ipotesi, Mediterraneo)</h4><div id="ch-solar"></div>
+            <div class="legend"><span><i style="background:var(--sea)"></i>Produzione media del mese</span><span><i style="background:var(--bronze)"></i>Carico abitativo 9,9 kWh</span></div></div>
+          <p class="note" id="solar-msg" style="margin-top:10px"></p>
+        </div>
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Ormeggio</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Quanto si resta a bordo</h2></div>
+          <div class="calc" style="grid-template-columns:minmax(0,1fr)">
+            <div class="ctrls">
+              <label class="f"><span class="lab">Persone a bordo: <b id="w-p" class="num">3</b></span><input type="range" id="w-pin" min="1" max="3" value="3" step="1"></label>
+              <label class="f"><span class="lab">Carica della batteria: <b id="w-c" class="num">100</b>%</span><input type="range" id="w-cin" min="10" max="100" value="100" step="5"></label>
+              <label class="f"><span class="lab">Contributo del sole</span><select id="w-m"></select></label>
+            </div>
+            <div class="outs" id="w-outs"></div>
+          </div>
+          <p class="note" style="margin-top:10px">Carico di 9,9 kWh al giorno per 3 persone, in parte fisso (clima, frigorifero) e in parte legato alle persone: qui è scalato in modo lineare, un’approssimazione semplice. L’acqua è calcolata a 40 L a testa.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Materiali</p><h2>Cosa c’è dentro e perché</h2></div>
+      <div class="tbl-wrap"><table id="t-mat2"></table></div>
+      <div class="grid g3" style="margin-top:clamp(24px,4vw,44px)">
+        <div class="prose"><h4>Cosa è verde</h4><p style="margin-top:8px">Nessuna CO₂ in esercizio, nessun biocida nell’antivegetativa, reflui trattati, interni rinnovabili, batterie con seconda vita come accumulo fisso.</p></div>
+        <div class="prose"><h4>Cosa non lo è del tutto</h4><p style="margin-top:8px">Fibra di carbonio e batterie hanno un costo di produzione che il riciclo riduce senza azzerare. Non è stato calcolato.</p></div>
+        <div class="prose"><h4>Cosa dipende da altri</h4><p style="margin-top:8px">L’idrogeno verde: serve una rete di porti con rifornimento a 700 bar e produzione da rinnovabili.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" data-view="info" hidden>
+  <div class="stage" style="padding-block:clamp(36px,6vw,72px)">
+    <div class="wrap">
+      <p class="eyebrow">Informazioni</p>
+      <h2 style="max-width:22ch;font-size:clamp(2rem,4.8vw,3.8rem);font-stretch:118%">Domande, termini e stato del progetto</h2>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap">
+      <div class="grid g2" style="gap:clamp(28px,5vw,72px);align-items:start">
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Domande frequenti</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Le sei che fanno tutti</h2></div>
+          <div id="faq"></div>
+        </div>
+        <div>
+          <div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Come leggere il sito</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Cosa è calcolo e cosa è ipotesi</h2></div>
+          <div class="prose">
+            <p>Albatros 19 è un <strong>progetto concettuale</strong>. Il modello 3D, il gioco e il video sono realizzati sulle stesse cifre della documentazione, e queste cifre sono calcoli di progetto: potenze, pesi, autonomie, stabilità e raggi di virata.</p>
+            <p>Quando un valore viene da una fonte esterna, il capitolo la cita. Quando è un’ipotesi (per esempio il rendimento dell’elica o la densità delle batterie), c’è scritto “ipotesi”. Il costo non è stato stimato.</p>
+            <p>Nel gioco la fisica è semplificata per essere divertente: rispetta i numeri della barca, non è una simulazione di vasca.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Stato</p><h2>Dove si trova il progetto, e cosa manca</h2></div>
+      <ol class="steps" id="status-steps"></ol>
+      <p class="note prose" style="margin-top:12px">Le tappe oltre il concetto sono il piano proposto dai prossimi passi del capitolo 14: non sono lavori in corso.</p>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Glossario</p><h2>I termini, in chiaro</h2></div>
+      <dl class="gloss" id="gloss"></dl>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap grid g2" style="gap:clamp(28px,5vw,72px);align-items:start">
+      <div>
+        <div class="sec-head" style="margin-bottom:18px"><p class="eyebrow">Versioni</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Storia del progetto</h2></div>
+        <div class="tbl-wrap"><table id="t-log"></table></div>
+      </div>
+      <div class="prose">
+        <div class="sec-head" style="margin-bottom:18px"><p class="eyebrow">Crediti</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Chi ha fatto cosa</h2></div>
+        <p>Progetto, modello 3D, gioco, video e sito sono stati realizzati con Claude. Il modello è costruito con Three.js; i grafici sono disegnati a mano in SVG.</p>
+        <p>Albatros 19 non è un prodotto in vendita né un’azienda: non ci sono contatti commerciali, preventivi o moduli d’ordine.</p>
+        <p class="note">Se usi i numeri per un lavoro vero, parti dai prossimi passi del capitolo 14 e dalle fonti del capitolo 15.</p>
+      </div>
+    </div>
+  </div>
+</section>
