@@ -18,7 +18,9 @@ Progetto di una barca a zero emissioni: catamarano di 19 m con celle a combustib
 
 **Arcipelago.** Apri `giochi/arcipelago/Albatros19-Arcipelago.html` nel browser con un doppio clic. È un unico file che funziona offline e richiede WebGL.
 
-**Sito e Traversata.** Le pagine caricano il modello con `fetch`, quindi vanno servite da un piccolo server locale:
+**Sito offline.** Apri `sito/Albatros19-sito-offline.html` con un doppio clic: contiene tutto il sito in un unico file, senza server.
+
+**Sito e Traversata dalle cartelle.** Le pagine caricano il modello con `fetch`, quindi vanno servite da un piccolo server locale:
 
 ```
 cd sito

@@ -38,6 +38,7 @@ Qui sono elencate le versioni che esistono come file. Le date sono quelle di sal
 | 23 dic | `versioni/index-pubblicata-23dic-prima-fix-cupola.html`, `game-pubblicata-23dic-prima-fix-cupola.html` | Pagina e gioco prima della correzione della cupola |
 | 23 dic | `versioni/game-pubblicata-23dic-fix-cupola.html` | Gioco con la cupola corretta |
 | 24 dic | `index.html`, `game.html`, `model.html` | Versione attuale |
+| 24 dic | `Albatros19-sito-offline.html` | Tutto il sito in un unico file da 25 MB, che funziona offline con un doppio clic |
 
 Gli script in `sito/sorgenti/` (`build.py`, `mkoffline.py`) usano i percorsi della cartella di lavoro originale, quindi vanno adattati prima di rieseguirli.
 
@@ -50,4 +51,4 @@ Gli script in `sito/sorgenti/` (`build.py`, `mkoffline.py`) usano i percorsi del
 
 ## Non inclusi
 
-Screenshot di collaudo, render PNG, clip intermedie del video, la traccia audio (`music.wav`, rigenerabile con `video/sorgenti/music.py`) e le dipendenze di sviluppo. Il file unico offline del sito (25 MB) è disponibile come allegato di una Release, se è stato caricato.
+Screenshot di collaudo, render PNG, clip intermedie del video, la traccia audio (`music.wav`, rigenerabile con `video/sorgenti/music.py`) e le dipendenze di sviluppo.
