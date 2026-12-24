@@ -1,0 +1,178 @@
+<title>Albatros 19 modello 3D</title>
+<meta name="claude:search" content="Modello 3D interattivo in scala reale di Albatros 19, un catamarano a idrogeno lungo 19 metri con alloggio, cockpit a 3 posti e due scafi a gradino. Si ruota, si ingrandisce, si apre in spaccato o esploso, si apre e si chiude il vetro del cockpit, si guarda la plancia a 180° con volante, manette e joystick che seguono lo stato di navigazione e si seleziona ogni componente per vedere massa e specifiche. Visualizzatore tecnico in stile CAD, con stati di navigazione dall'ormeggio ai 205 km/h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Concept: visualizzatore da studio tecnico. Stage a sinistra con il modello, pannello strumenti a destra.
+   Palette presa dal progetto: bianco perla, grafite, bronzo. Scena e pannello seguono il tema del viewer. */
+:root{
+  --bg:#e9edef; --panel:#f6f8f9; --panel-2:#edf1f3; --line:#d2d9de; --fg:#162027; --dim:#566770;
+  --accent:#9a5a22; --accent-soft:rgba(154,90,34,.12); --on-accent:#fff;
+  --sky-top:#c8d8e2; --sky-hor:#edf2f5; --water:#2b7189; --good:#2c7a58;
+  --shadow:0 1px 2px rgba(20,32,40,.08),0 8px 24px rgba(20,32,40,.10);
+  --f-head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1418; --panel:#161d22; --panel-2:#1d262c; --line:#2b363d; --fg:#e7edf0; --dim:#95a4ad;
+  --accent:#e2a766; --accent-soft:rgba(226,167,102,.14); --on-accent:#1b130b;
+  --sky-top:#0f1a22; --sky-hor:#26353f; --water:#1c5266; --good:#5cc79b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1418; --panel:#161d22; --panel-2:#1d262c; --line:#2b363d; --fg:#e7edf0; --dim:#95a4ad;
+  --accent:#e2a766; --accent-soft:rgba(226,167,102,.14); --on-accent:#1b130b;
+  --sky-top:#0f1a22; --sky-hor:#26353f; --water:#1c5266; --good:#5cc79b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45); color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--f-body);-webkit-font-smoothing:antialiased;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);height:100%;min-height:0}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(var(--sky-top),var(--sky-hor) 62%,var(--water) 62%);touch-action:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;transform:translate(-50%,-50%);font:500 11.5px/1 var(--f-body);white-space:nowrap;padding:4px 7px;border-radius:999px;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--fg);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lab.dim{background:var(--accent);color:var(--on-accent);border-color:transparent;font-variant-numeric:tabular-nums}
+.hud-top{position:absolute;left:16px;top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none;max-width:60%}
+.hud-top h1{margin:0;font:700 22px/1.1 var(--f-head);letter-spacing:-.01em}
+.hud-top p{margin:4px 0 0;color:var(--dim);font-size:12.5px}
+.readout{position:absolute;left:16px;bottom:64px;pointer-events:none;display:flex;align-items:flex-end;gap:14px;
+  padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);box-shadow:var(--shadow)}
+.readout .v{font:700 34px/1 var(--f-head);font-variant-numeric:tabular-nums}
+.readout .v small{font:500 13px var(--f-body);color:var(--dim);margin-left:4px}
+.readout dl{margin:0;display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:12px}
+.readout dt{color:var(--dim)} .readout dd{margin:0;font-variant-numeric:tabular-nums}
+.viewbar{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;flex-wrap:wrap}
+.tip{position:absolute;pointer-events:none;padding:5px 9px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:12px;opacity:0;transition:opacity .12s;white-space:nowrap;transform:translate(12px,12px)}
+.tip.on{opacity:.94}
+.panel{min-width:0;min-height:0;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.panel h2{margin:0 0 8px;font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2)}
+.seg button{border:0;background:none;padding:9px 6px;cursor:pointer;font-weight:500;font-size:12.5px;min-width:0;font-variant-numeric:tabular-nums}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.chip{border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:500;box-shadow:var(--shadow)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tg{display:grid;gap:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.sw{position:relative;width:36px;height:20px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .15s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.sw input:checked+i{background:var(--accent)} .sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.layers label{display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;min-width:0}
+.layers input{accent-color:var(--accent);margin:0;flex:none}
+.layers span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:12px 14px}
+.card h3{margin:0;font:600 16px/1.2 var(--f-head)}
+.card .tag{display:inline-block;margin-top:5px;font-size:11px;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;font-weight:600}
+.card p{margin:8px 0 0;color:var(--dim);font-size:12.8px}
+.card dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px}
+.card dt{color:var(--dim)} .card dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.card.empty{color:var(--dim);font-size:12.8px;border-style:dashed;background:none}
+.list details{border-top:1px solid var(--line)} .list details:last-child{border-bottom:1px solid var(--line)}
+.list summary{cursor:pointer;padding:8px 2px;font-weight:600;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.list summary em{font-style:normal;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
+.list ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:2px}
+.list li button{width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.list li button:hover{background:var(--panel-2)}
+.list li button[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.list li span{color:var(--dim);font-variant-numeric:tabular-nums;flex:none}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px;margin:0}
+.facts dt{color:var(--dim)} .facts dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.note{color:var(--dim);font-size:12px;margin:8px 0 0}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--dim)}
+@media (max-width:820px){
+  body{height:auto;min-height:100%}
+  html,body{height:auto}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:68vh auto;height:auto}
+  .stage{height:68vh;min-height:360px}
+  .panel{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .readout{bottom:58px;padding:8px 10px} .readout .v{font-size:26px} .readout dl{display:none}
+  .hud-top h1{font-size:18px} .hud-top p{font-size:11.5px}
+  .chip{padding:6px 10px;flex:none}
+  .viewbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} .viewbar::-webkit-scrollbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tip,.sw i,.sw i::after{transition:none}}
+</style>
+
+<div class="app">
+  <main class="stage" id="stage" aria-label="Modello 3D di Albatros 19">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+    <div class="hud-top"><h1>Albatros 19</h1><p>Catamarano a zero emissioni · 19,0 × 4,85 × 3,7 m</p></div>
+    <div class="readout" id="readout" aria-live="polite">
+      <div class="v"><span id="r-speed">0</span><small>km/h</small></div>
+      <dl><dt>Potenza</dt><dd id="r-power">—</dd><dt>Sorgente</dt><dd id="r-src">—</dd></dl>
+    </div>
+    <div class="viewbar" id="viewbar" role="group" aria-label="Viste">
+      <button class="chip" data-view="persp" aria-pressed="true">Prospettiva</button>
+      <button class="chip" data-view="side" aria-pressed="false">Fianco</button>
+      <button class="chip" data-view="top" aria-pressed="false">Pianta</button>
+      <button class="chip" data-view="front" aria-pressed="false">Prua</button>
+      <button class="chip" data-view="rear" aria-pressed="false">Poppa</button>
+      <button class="chip" id="b-spin" aria-pressed="false">Rotazione</button>
+    </div>
+    <div class="tip" id="tip"></div>
+    <div class="nogl" id="nogl"><p>Il browser non riesce ad avviare la grafica 3D (WebGL). Prova ad aprire la pagina in un altro browser.</p></div>
+  </main>
+  <aside class="panel" aria-label="Strumenti e componenti">
+    <section>
+      <h2>Componente</h2>
+      <div class="card empty" id="card">Tocca un componente nel modello, o scegline uno dall'elenco, per vedere massa, posizione e specifiche.</div>
+    </section>
+    <section>
+      <h2>Stato di navigazione</h2>
+      <div class="seg" id="modes" role="group" aria-label="Stato di navigazione">
+        <button data-mode="moor" aria-pressed="true">Ormeggio</button>
+        <button data-mode="slow" aria-pressed="false">8 km/h</button>
+        <button data-mode="cruise" aria-pressed="false">55 km/h</button>
+        <button data-mode="sprint" aria-pressed="false">205 km/h</button>
+      </div>
+      <p class="note" id="mode-note"></p>
+    </section>
+    <section>
+      <h2>Vetro del cockpit</h2>
+      <div class="seg" id="canopy-seg" role="group" aria-label="Vetro del cockpit">
+        <button data-canopy="open" aria-pressed="true">Aperto</button>
+        <button data-canopy="closed" aria-pressed="false">Chiuso</button>
+      </div>
+      <p class="note" id="canopy-note"></p>
+    </section>
+    <section>
+      <h2>Visualizzazione</h2>
+      <div class="tg">
+        <label class="row"><span>Spaccato (scafi trasparenti)</span><span class="sw"><input type="checkbox" id="t-xray"><i></i></span></label>
+        <label class="row"><span>Misure principali</span><span class="sw"><input type="checkbox" id="t-dims"><i></i></span></label>
+        <label class="row"><span>Etichette dei sistemi</span><span class="sw"><input type="checkbox" id="t-lab"><i></i></span></label>
+        <label class="row"><span>Acqua</span><span class="sw"><input type="checkbox" id="t-water" checked><i></i></span></label>
+        <label class="row" for="r-exp"><span>Esploso</span><span id="v-exp" style="color:var(--dim);font-variant-numeric:tabular-nums">0%</span></label>
+        <input type="range" id="r-exp" min="0" max="100" value="0" aria-label="Esploso">
+      </div>
+    </section>
+    <section>
+      <h2>Livelli</h2>
+      <div class="layers" id="layers"></div>
+    </section>
+    <section class="list">
+      <h2>Componenti</h2>
+      <div id="parts"></div>
+    </section>
+    <section>
+      <h2>Dati del modello</h2>
+      <dl class="facts" id="facts"></dl>
+      <p class="note">Masse e posizioni sono quelle del progetto preliminare; le forme interne sono indicative.</p>
+    </section>
+  </aside>
+</div>

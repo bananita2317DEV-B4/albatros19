@@ -1,0 +1,10 @@
+<title>t</title><style>body{margin:0;background:#9bb}</style>
+<canvas id="c" width="600" height="360"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+const s=new THREE.Scene(); const cam=new THREE.PerspectiveCamera(50,600/360,.1,100); cam.position.set(2,1.5,3); cam.lookAt(0,0,0);
+s.add(new THREE.Mesh(new THREE.TorusKnotGeometry(.6,.2,80,12),new THREE.MeshStandardMaterial({color:0xcc4444,roughness:.4})));
+s.add(new THREE.HemisphereLight(0xffffff,0x334455,1)); const d=new THREE.DirectionalLight(0xffffff,1); d.position.set(3,4,2); s.add(d);
+r.render(s,cam); document.title='ok '+r.capabilities.isWebGL2;
+</script>

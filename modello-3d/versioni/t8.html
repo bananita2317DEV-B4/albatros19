@@ -1,0 +1,1227 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Albatros 19 modello 3D</title>
+<meta name="claude:search" content="Modello 3D interattivo in scala reale di Albatros 19, un catamarano a idrogeno lungo 19 metri con alloggio, cockpit a 3 posti e due scafi a gradino. Si ruota, si ingrandisce, si apre in spaccato o esploso e si seleziona ogni componente per vedere massa e specifiche. Visualizzatore tecnico in stile CAD, con stati di navigazione dall'ormeggio ai 205 km/h.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Concept: visualizzatore da studio tecnico. Stage a sinistra con il modello, pannello strumenti a destra.
+   Palette presa dal progetto: bianco perla, grafite, bronzo. Scena e pannello seguono il tema del viewer. */
+:root{
+  --bg:#e9edef; --panel:#f6f8f9; --panel-2:#edf1f3; --line:#d2d9de; --fg:#162027; --dim:#566770;
+  --accent:#9a5a22; --accent-soft:rgba(154,90,34,.12); --on-accent:#fff;
+  --sky-top:#c8d8e2; --sky-hor:#edf2f5; --water:#2b7189; --good:#2c7a58;
+  --shadow:0 1px 2px rgba(20,32,40,.08),0 8px 24px rgba(20,32,40,.10);
+  --f-head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1418; --panel:#161d22; --panel-2:#1d262c; --line:#2b363d; --fg:#e7edf0; --dim:#95a4ad;
+  --accent:#e2a766; --accent-soft:rgba(226,167,102,.14); --on-accent:#1b130b;
+  --sky-top:#0f1a22; --sky-hor:#26353f; --water:#1c5266; --good:#5cc79b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1418; --panel:#161d22; --panel-2:#1d262c; --line:#2b363d; --fg:#e7edf0; --dim:#95a4ad;
+  --accent:#e2a766; --accent-soft:rgba(226,167,102,.14); --on-accent:#1b130b;
+  --sky-top:#0f1a22; --sky-hor:#26353f; --water:#1c5266; --good:#5cc79b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45); color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--f-body);-webkit-font-smoothing:antialiased;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);height:100%;min-height:0}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:linear-gradient(var(--sky-top),var(--sky-hor) 62%,var(--water) 62%);touch-action:none;cursor:grab}
+.stage.drag{cursor:grabbing}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;transform:translate(-50%,-50%);font:500 11.5px/1 var(--f-body);white-space:nowrap;padding:4px 7px;border-radius:999px;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--fg);border:1px solid var(--line);box-shadow:var(--shadow)}
+.lab.dim{background:var(--accent);color:var(--on-accent);border-color:transparent;font-variant-numeric:tabular-nums}
+.hud-top{position:absolute;left:16px;top:calc(14px + env(safe-area-inset-top,0px));pointer-events:none;max-width:60%}
+.hud-top h1{margin:0;font:700 22px/1.1 var(--f-head);letter-spacing:-.01em}
+.hud-top p{margin:4px 0 0;color:var(--dim);font-size:12.5px}
+.readout{position:absolute;left:16px;bottom:64px;pointer-events:none;display:flex;align-items:flex-end;gap:14px;
+  padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);box-shadow:var(--shadow)}
+.readout .v{font:700 34px/1 var(--f-head);font-variant-numeric:tabular-nums}
+.readout .v small{font:500 13px var(--f-body);color:var(--dim);margin-left:4px}
+.readout dl{margin:0;display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:12px}
+.readout dt{color:var(--dim)} .readout dd{margin:0;font-variant-numeric:tabular-nums}
+.viewbar{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;flex-wrap:wrap}
+.tip{position:absolute;pointer-events:none;padding:5px 9px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:12px;opacity:0;transition:opacity .12s;white-space:nowrap;transform:translate(12px,12px)}
+.tip.on{opacity:.94}
+.panel{min-width:0;min-height:0;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:18px}
+.panel h2{margin:0 0 8px;font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel-2)}
+.seg button{border:0;background:none;padding:9px 6px;cursor:pointer;font-weight:500;font-size:12.5px;min-width:0;font-variant-numeric:tabular-nums}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.chip{border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:500;box-shadow:var(--shadow)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tg{display:grid;gap:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.sw{position:relative;width:36px;height:20px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--line);transition:background .15s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.sw input:checked+i{background:var(--accent)} .sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.layers label{display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;min-width:0}
+.layers input{accent-color:var(--accent);margin:0;flex:none}
+.layers span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:12px 14px}
+.card h3{margin:0;font:600 16px/1.2 var(--f-head)}
+.card .tag{display:inline-block;margin-top:5px;font-size:11px;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;font-weight:600}
+.card p{margin:8px 0 0;color:var(--dim);font-size:12.8px}
+.card dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12.5px}
+.card dt{color:var(--dim)} .card dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.card.empty{color:var(--dim);font-size:12.8px;border-style:dashed;background:none}
+.list details{border-top:1px solid var(--line)} .list details:last-child{border-bottom:1px solid var(--line)}
+.list summary{cursor:pointer;padding:8px 2px;font-weight:600;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;list-style:none}
+.list summary::-webkit-details-marker{display:none}
+.list summary em{font-style:normal;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums}
+.list ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:2px}
+.list li button{width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.list li button:hover{background:var(--panel-2)}
+.list li button[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.list li span{color:var(--dim);font-variant-numeric:tabular-nums;flex:none}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12.5px;margin:0}
+.facts dt{color:var(--dim)} .facts dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.note{color:var(--dim);font-size:12px;margin:8px 0 0}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;color:var(--dim)}
+@media (max-width:820px){
+  body{height:auto;min-height:100%}
+  html,body{height:auto}
+  .app{grid-template-columns:minmax(0,1fr);grid-template-rows:68vh auto;height:auto}
+  .stage{height:68vh;min-height:360px}
+  .panel{border-left:0;border-top:1px solid var(--line);overflow:visible}
+  .readout{bottom:58px;padding:8px 10px} .readout .v{font-size:26px} .readout dl{display:none}
+  .hud-top h1{font-size:18px} .hud-top p{font-size:11.5px}
+  .chip{padding:6px 10px;flex:none}
+  .viewbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px} .viewbar::-webkit-scrollbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tip,.sw i,.sw i::after{transition:none}}
+</style>
+
+<div class="app">
+  <main class="stage" id="stage" aria-label="Modello 3D di Albatros 19">
+    <canvas id="gl"></canvas>
+    <div id="labels"></div>
+    <div class="hud-top"><h1>Albatros 19</h1><p>Catamarano a zero emissioni · 19,0 × 4,85 × 3,7 m</p></div>
+    <div class="readout" id="readout" aria-live="polite">
+      <div class="v"><span id="r-speed">0</span><small>km/h</small></div>
+      <dl><dt>Potenza</dt><dd id="r-power">—</dd><dt>Sorgente</dt><dd id="r-src">—</dd></dl>
+    </div>
+    <div class="viewbar" id="viewbar" role="group" aria-label="Viste">
+      <button class="chip" data-view="persp" aria-pressed="true">Prospettiva</button>
+      <button class="chip" data-view="side" aria-pressed="false">Fianco</button>
+      <button class="chip" data-view="top" aria-pressed="false">Pianta</button>
+      <button class="chip" data-view="front" aria-pressed="false">Prua</button>
+      <button class="chip" data-view="rear" aria-pressed="false">Poppa</button>
+      <button class="chip" id="b-spin" aria-pressed="false">Rotazione</button>
+    </div>
+    <div class="tip" id="tip"></div>
+    <div class="nogl" id="nogl"><p>Il browser non riesce ad avviare la grafica 3D (WebGL). Prova ad aprire la pagina in un altro browser.</p></div>
+  </main>
+  <aside class="panel" aria-label="Strumenti e componenti">
+    <section>
+      <h2>Componente</h2>
+      <div class="card empty" id="card">Tocca un componente nel modello, o scegline uno dall'elenco, per vedere massa, posizione e specifiche.</div>
+    </section>
+    <section>
+      <h2>Stato di navigazione</h2>
+      <div class="seg" id="modes" role="group" aria-label="Stato di navigazione">
+        <button data-mode="moor" aria-pressed="true">Ormeggio</button>
+        <button data-mode="slow" aria-pressed="false">8 km/h</button>
+        <button data-mode="cruise" aria-pressed="false">55 km/h</button>
+        <button data-mode="sprint" aria-pressed="false">205 km/h</button>
+      </div>
+      <p class="note" id="mode-note"></p>
+    </section>
+    <section>
+      <h2>Visualizzazione</h2>
+      <div class="tg">
+        <label class="row"><span>Spaccato (scafi trasparenti)</span><span class="sw"><input type="checkbox" id="t-xray"><i></i></span></label>
+        <label class="row"><span>Misure principali</span><span class="sw"><input type="checkbox" id="t-dims"><i></i></span></label>
+        <label class="row"><span>Etichette dei sistemi</span><span class="sw"><input type="checkbox" id="t-lab"><i></i></span></label>
+        <label class="row"><span>Acqua</span><span class="sw"><input type="checkbox" id="t-water" checked><i></i></span></label>
+        <label class="row" for="r-exp"><span>Esploso</span><span id="v-exp" style="color:var(--dim);font-variant-numeric:tabular-nums">0%</span></label>
+        <input type="range" id="r-exp" min="0" max="100" value="0" aria-label="Esploso">
+      </div>
+    </section>
+    <section>
+      <h2>Livelli</h2>
+      <div class="layers" id="layers"></div>
+    </section>
+    <section class="list">
+      <h2>Componenti</h2>
+      <div id="parts"></div>
+    </section>
+    <section>
+      <h2>Dati del modello</h2>
+      <dl class="facts" id="facts"></dl>
+      <p class="note">Masse e posizioni sono quelle del progetto preliminare; le forme interne sono indicative.</p>
+    </section>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== Albatros 19 · modello 3D · nucleo =====
+   Unità: metri. X = avanti (poppa 0, prua 19), Y = su (chiglia 0), Z = dritta (+) / sinistra (-). */
+(function(){
+'use strict';
+const T=THREE, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const PI=Math.PI, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+
+/* ---------- renderer, scena, luci ---------- */
+const stage=$('#stage'), canvas=$('#gl');
+let renderer;
+try{
+  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+}catch(e){ $('#nogl').style.display='grid'; return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.outputEncoding=T.sRGBEncoding;
+renderer.toneMapping=T.ACESFilmicToneMapping; renderer.toneMappingExposure=1.0;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=T.PCFSoftShadowMap;
+const scene=new T.Scene();
+const camera=new T.PerspectiveCamera(38,1,0.2,900);
+const sunL=new T.DirectionalLight(0xfff3e0,2.1);
+sunL.position.set(-14,26,18); sunL.castShadow=true;
+sunL.shadow.mapSize.set(2048,2048);
+Object.assign(sunL.shadow.camera,{left:-16,right:16,top:12,bottom:-12,near:5,far:80});
+sunL.shadow.bias=-0.0004; sunL.shadow.normalBias=0.02;
+sunL.target.position.set(9.5,1,0);
+scene.add(sunL,sunL.target);
+const hemi=new T.HemisphereLight(0xdfeaf2,0x24424f,0.55); scene.add(hemi);
+
+/* ---------- tema: cielo, nebbia, riflessi ---------- */
+const sky=new T.Mesh(new T.SphereGeometry(500,32,16),new T.ShaderMaterial({
+  side:T.BackSide,depthWrite:false,fog:false,
+  uniforms:{top:{value:new T.Color()},hor:{value:new T.Color()}},
+  vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform vec3 top;uniform vec3 hor;varying vec3 vP;void main(){float h=clamp(vP.y*1.6,0.,1.);gl_FragColor=vec4(mix(hor,top,pow(h,.7)),1.);}'
+}));
+sky.renderOrder=-10; scene.add(sky);
+const envScene=new T.Scene();
+const envSky=sky.clone(); envSky.material=sky.material.clone(); envScene.add(envSky);
+[[0,60,0,90,30],[-60,30,40,40,20],[60,18,-50,50,20]].forEach(([x,y,z,w,h],i)=>{
+  const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:i?0xffffff:0xfff4e6,side:T.DoubleSide}));
+  p.material.color.multiplyScalar(i?1.6:2.4); p.position.set(x,y,z); p.lookAt(0,0,0); envScene.add(p);
+});
+const pmrem=new T.PMREMGenerator(renderer);
+let envRT=null;
+function cssColor(name){return new T.Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim()||'#888');}
+function applyTheme(){
+  const top=cssColor('--sky-top'), hor=cssColor('--sky-hor'), wat=cssColor('--water');
+  sky.material.uniforms.top.value.copy(top); sky.material.uniforms.hor.value.copy(hor);
+  envSky.material.uniforms.top.value.copy(top); envSky.material.uniforms.hor.value.copy(hor);
+  if(envRT) envRT.dispose();
+  envRT=pmrem.fromScene(envScene,0.02); scene.environment=envRT.texture;
+  scene.fog=new T.Fog(hor.clone(),90,420);
+  if(window.__waterMat) window.__waterMat.color.copy(wat);
+  const dark=(window.matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light')||document.documentElement.dataset.theme==='dark';
+  sunL.intensity=dark?1.5:2.1; hemi.intensity=dark?.4:.55; renderer.toneMappingExposure=dark?0.92:1.0;
+}
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- texture procedurali ---------- */
+function canvasTex(w,h,draw,repeat){
+  const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h);
+  const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.anisotropy=8;
+  if(repeat){t.wrapS=t.wrapT=T.RepeatWrapping;} return t;
+}
+const texCarbon=canvasTex(128,128,(g,w,h)=>{
+  g.fillStyle='#15181b'; g.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=16)for(let x=0;x<w;x+=16){
+    const a=((x+y)/16)%2===0; g.fillStyle=a?'#23282d':'#101316'; g.fillRect(x,y,16,16);
+    g.strokeStyle=a?'#31383e':'#1a1f23'; g.lineWidth=1.2;
+    for(let k=0;k<16;k+=4){g.beginPath(); if(a){g.moveTo(x+k,y);g.lineTo(x+k,y+16);}else{g.moveTo(x,y+k);g.lineTo(x+16,y+k);} g.stroke();}
+  }},true);
+const texSolar=canvasTex(256,256,(g,w,h)=>{
+  g.fillStyle='#0b1626'; g.fillRect(0,0,w,h);
+  const n=5, s=w/n;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const x=i*s+4,y=j*s+4; const gr=g.createLinearGradient(x,y,x+s-8,y+s-8);
+    gr.addColorStop(0,'#16315a'); gr.addColorStop(1,'#0e2244'); g.fillStyle=gr; g.fillRect(x,y,s-8,s-8);
+    g.strokeStyle='rgba(176,196,220,.55)'; g.lineWidth=1.2;
+    for(let b=1;b<4;b++){g.beginPath();g.moveTo(x+b*(s-8)/4,y);g.lineTo(x+b*(s-8)/4,y+s-8);g.stroke();}
+    g.strokeStyle='rgba(120,150,190,.25)'; g.lineWidth=.6;
+    for(let f=1;f<14;f++){g.beginPath();g.moveTo(x,y+f*(s-8)/14);g.lineTo(x+s-8,y+f*(s-8)/14);g.stroke();}
+  }},true);
+const texBatt=canvasTex(256,128,(g,w,h)=>{
+  g.fillStyle='#1d3b4a'; g.fillRect(0,0,w,h);
+  g.strokeStyle='#2d5d73'; g.lineWidth=2;
+  for(let i=1;i<8;i++){g.beginPath();g.moveTo(i*w/8,0);g.lineTo(i*w/8,h);g.stroke();}
+  for(let j=1;j<4;j++){g.beginPath();g.moveTo(0,j*h/4);g.lineTo(w,j*h/4);g.stroke();}
+  g.fillStyle='#e5b83a'; g.fillRect(6,6,38,12); g.fillStyle='#10202a'; g.font='bold 10px sans-serif'; g.fillText('HV 1500 V',9,16);
+});
+const texWood=canvasTex(128,128,(g,w,h)=>{
+  g.fillStyle='#cdb48c'; g.fillRect(0,0,w,h);
+  for(let i=0;i<w;i+=9){g.fillStyle=i%18?'rgba(150,115,70,.18)':'rgba(255,255,255,.12)'; g.fillRect(i,0,4,h);}
+  g.strokeStyle='rgba(110,80,45,.5)'; g.lineWidth=1; for(let i=0;i<w;i+=32){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();}},true);
+const texCork=canvasTex(128,128,(g,w,h)=>{
+  g.fillStyle='#b98f5e'; g.fillRect(0,0,w,h);
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(${70+Math.random()*60|0},${45+Math.random()*40|0},20,${.1+Math.random()*.25})`;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*3,1+Math.random()*3);}},true);
+
+/* ---------- materiali ---------- */
+const Mat=(c,r,m,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},o||{}));
+const MP=(c,r,m,o)=>new T.MeshPhysicalMaterial(Object.assign({color:c,roughness:r,metalness:m},o||{}));
+const M={
+  hull:MP(0xf3f1ea,.26,.04,{clearcoat:.7,clearcoatRoughness:.12,side:T.DoubleSide}),
+  deck:Mat(0x2c3136,.5,.25,{side:T.DoubleSide}),
+  carbon:Mat(0xffffff,.42,.3,{map:texCarbon,side:T.DoubleSide}), carbonS:Mat(0xffffff,.42,.3,{map:texCarbon,side:T.DoubleSide}),
+  wing:Mat(0x24292d,.45,.3,{side:T.DoubleSide}),
+  shell:MP(0xf1efe8,.3,.04,{clearcoat:.55,clearcoatRoughness:.14,side:T.DoubleSide}),
+  solar:Mat(0xffffff,.3,.55,{map:texSolar}),
+  glass:MP(0x8fc4d6,.04,.1,{transparent:true,opacity:.24,depthWrite:false,side:T.DoubleSide}),
+  winDark:MP(0x0d1a22,.08,.5,{transparent:true,opacity:.78,side:T.DoubleSide}),
+  bronze:Mat(0xb4783a,.34,.9), steel:Mat(0xc9ced2,.3,.9), alu:Mat(0x9ea6ad,.4,.8), black:Mat(0x14171a,.6,.2),
+  rubber:Mat(0x101214,.85,0), white:Mat(0xeeeeea,.5,0), linen:Mat(0xe7e1d3,.9,0),
+  cork:Mat(0xffffff,.85,0,{map:texCork}), wood:Mat(0xffffff,.6,0,{map:texWood}),
+  oak:Mat(0xd8c09a,.6,0), counter:Mat(0xd9dcdc,.35,.1), tile:Mat(0xe9efef,.3,.05),
+  copper:Mat(0xc7733a,.3,.95), orange:Mat(0xe8731c,.5,.2), blue:Mat(0x2e7fc2,.45,.2), cyan:Mat(0x4fb7c9,.4,.2),
+  yellow:Mat(0xe5b83a,.5,.1), red:Mat(0xc43b36,.5,.1), green:Mat(0x2f9a63,.5,.1),
+  batt:Mat(0xffffff,.55,.2,{map:texBatt}), tank:Mat(0x252a2e,.38,.35,{map:texCarbon}),
+  fcBody:Mat(0x3a4148,.45,.5), plate:Mat(0xb98f55,.3,.85),
+  water:MP(0x7cd1e6,.05,0,{transparent:true,opacity:.42,depthWrite:false}),
+  grey:MP(0x8d969c,.15,0,{transparent:true,opacity:.5,depthWrite:false}),
+  led:new T.MeshBasicMaterial({color:0xfff2d2}), ledR:new T.MeshBasicMaterial({color:0xff3b30}), ledG:new T.MeshBasicMaterial({color:0x30e070}),
+  hlCue:new T.MeshBasicMaterial({color:0xffffff})
+};
+const shellMats=[M.hull,M.deck,M.carbon,M.wing,M.shell,M.solar]; // diventano trasparenti nello spaccato
+const shellBase=new Map(shellMats.map(m=>[m,{t:m.transparent,o:m.opacity,dw:m.depthWrite}]));
+
+/* ---------- funzioni geometriche ---------- */
+function mesh(geo,mat,x,y,z,o){const m=new T.Mesh(geo,mat); m.position.set(x||0,y||0,z||0); m.castShadow=!(o&&o.noShadow); m.receiveShadow=true; return m;}
+function box(w,h,d,mat,x,y,z){return mesh(new T.BoxGeometry(w,h,d),mat,x,y,z);}
+function cylX(r,len,mat,x,y,z,seg){const g=new T.CylinderGeometry(r,r,len,seg||28); g.rotateZ(PI/2); return mesh(g,mat,x,y,z);}
+function cylY(r,h,mat,x,y,z,seg){return mesh(new T.CylinderGeometry(r,r,h,seg||28),mat,x,y,z);}
+function sph(r,mat,x,y,z,ws,hs){return mesh(new T.SphereGeometry(r,ws||20,hs||14),mat,x,y,z);}
+function capsuleX(r,len,mat,x,y,z){ // cilindro con calotte emisferiche (serbatoi)
+  const pts=[]; const n=10; for(let i=0;i<=n;i++){const a=i/n*PI/2; pts.push(new T.Vector2(Math.sin(a)*r,-len/2-Math.cos(a)*r+r*0));}
+  const half=[]; for(let i=0;i<=n;i++){const a=i/n*PI/2; half.push(new T.Vector2(Math.cos(a)*r,len/2+Math.sin(a)*r));}
+  const prof=[new T.Vector2(0,-len/2-r)]; for(let i=1;i<=n;i++){const a=i/n*PI/2; prof.push(new T.Vector2(Math.sin(a)*r,-len/2-Math.cos(a)*r));}
+  prof.push(new T.Vector2(r,len/2)); for(let i=1;i<=n;i++){const a=i/n*PI/2; prof.push(new T.Vector2(Math.cos(a)*r,len/2+Math.sin(a)*r));}
+  const g=new T.LatheGeometry(prof,28); g.rotateZ(-PI/2); return mesh(g,mat,x,y,z);
+}
+function rrect(w,h,r){const s=new T.Shape(),x=-w/2,y=-h/2; s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h); s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y); return s;}
+function rbox(w,h,d,r,mat,x,y,z,bev){ // scatola con spigoli arrotondati: w=x, h=y, d=z
+  const g=new T.ExtrudeGeometry(rrect(w,h,Math.min(r,w/2-1e-3,h/2-1e-3)),{depth:d,bevelEnabled:!!bev,bevelSize:bev||0,bevelThickness:bev||0,bevelSegments:2,curveSegments:6});
+  g.translate(0,0,-d/2); return mesh(g,mat,x,y,z);
+}
+function tube(pts,r,mat,seg){const c=new T.CatmullRomCurve3(pts.map(p=>V(p[0],p[1],p[2])),false,'catmullrom',0.15); return mesh(new T.TubeGeometry(c,seg||Math.max(8,pts.length*10),r,8,false),mat,0,0,0,{noShadow:true});}
+function loft(rings,closed){
+  const n=rings[0].length, m=rings.length, pos=[], idx=[];
+  for(const r of rings)for(const p of r)pos.push(p.x,p.y,p.z);
+  for(let i=0;i<m-1;i++)for(let j=0;j<n;j++){const j2=(j+1)%n; if(!closed&&j2===0)continue;
+    const a=i*n+j,b=i*n+j2,c=(i+1)*n+j,d=(i+1)*n+j2; idx.push(a,c,b,b,c,d);}
+  const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function fan(ring,center,flip){ // tappo piano
+  const pos=[center.x,center.y,center.z]; ring.forEach(p=>pos.push(p.x,p.y,p.z)); const idx=[], n=ring.length;
+  for(let i=0;i<n;i++){const a=1+i,b=1+(i+1)%n; flip?idx.push(0,b,a):idx.push(0,a,b);}
+  const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function smoothInterp(pts,x){ // interpolazione dolce su punti [x,y]
+  if(x<=pts[0][0])return pts[0][1]; for(let i=1;i<pts.length;i++){ if(x<=pts[i][0]){const t=(x-pts[i-1][0])/(pts[i][0]-pts[i-1][0]); const s=t*t*(3-2*t); return lerp(pts[i-1][1],pts[i][1],s);} } return pts[pts.length-1][1];
+}
+
+/* ---------- registro dei componenti ---------- */
+const boat=new T.Group();         // telaio della barca
+const pose=new T.Group(); pose.add(boat); scene.add(pose);
+const PARTS=[], LAYERS={};
+const LAYER_DEF=[
+  ['scafi','Scafi','#e9e6dc'],['ponte','Ponte-ala','#4a5258'],['guscio','Guscio centrale','#d9d4c6'],['solare','Tetto solare','#274b86'],
+  ['cockpit','Cockpit','#5ea6bf'],['interni','Interni','#c9a77a'],['acqua','Acqua e reflui','#4fb7c9'],['propulsione','Propulsione','#b4783a'],
+  ['pod','Pod di bassa velocità','#8d969c'],['celle','Celle a combustibile','#c7733a'],['idrogeno','Idrogeno','#2e7fc2'],['batterie','Batterie','#e5b83a'],
+  ['impianti','Cavi e tubazioni','#e8731c'],['dotazioni','Dotazioni','#2f9a63']
+];
+LAYER_DEF.forEach(l=>LAYERS[l[0]]={name:l[1],color:l[2],on:true,groups:[]});
+function part(group,meta){
+  group.userData.meta=meta; meta.group=group; meta.home=group.position.clone();
+  meta.exp=V(...(meta.exp||[0,0,0])); boat.add(group); PARTS.push(meta); LAYERS[meta.layer].groups.push(group); return meta;
+}
+function shellFlag(m){m.userData.shell=true;return m;}
+
+window.AL={T,$,$$,PI,clamp,lerp,sstep,V,renderer,scene,camera,sunL,pose,boat,PARTS,LAYERS,LAYER_DEF,M,shellMats,shellBase,
+  mesh,box,cylX,cylY,sph,capsuleX,rrect,rbox,tube,loft,fan,smoothInterp,part,shellFlag,canvasTex,applyTheme,stage,canvas,
+  tex:{carbon:texCarbon,solar:texSolar,batt:texBatt,wood:texWood,cork:texCork}};
+})();
+</script>
+<script>
+/* ===== Schede dei componenti (testi e dati dal progetto Albatros 19) ===== */
+(function(){
+const A=window.AL;
+const I={};
+const def=(id,layer,name,mass,x,desc,specs)=>{I[id]={layer,name,mass,x,desc,specs};};
+// scafi e struttura
+['s','p'].forEach(k=>def('hull_'+k,'scafi',k==='s'?'Scafo di dritta':'Scafo di sinistra',1100,8.5,
+ 'Scafo stretto a doppio gradino, in sandwich di carbonio con anima in schiuma PET riciclata. Contiene metà dei sistemi: un motore, metà delle celle, dell\'idrogeno e delle batterie.',
+ [['Lunghezza','19,0 m fuori tutto; 17,5 m al galleggiamento (progetto)'],['Larghezza','1,15 m; interasse 3,7 m'],['Gradini','a 5,3 m e 10,2 m da poppa'],['Pescaggio a riposo','0,57 m'],['Costruzione','Carbonio, resina epossidica in parte di origine biologica']]));
+def('wing','ponte','Ponte-ala',500,10.0,
+ 'Superficie portante tra i due scafi, lunga 14 m. A 205 km/h sostiene il 39% del peso. Sotto il modulo abitativo ospita cavi, serbatoi e depurazione dell\'acqua.',
+ [['Area','55 m² (progetto)'],['Coefficiente di portanza','0,45'],['Portanza a 205 km/h','49 kN, il 39% del peso'],['Posizione','tra 3 e 17 m da poppa'],['Distanza dall\'acqua a riposo','0,67 m']]);
+def('shell','guscio','Guscio centrale',800,10.5,
+ 'Carena centrale in carbonio: il modulo abitativo (4,3-9,7 m), la dorsale che scende dolcemente fino al cockpit, integrato nella stessa linea, e il muso arrotondato che poggia sul ponte-ala.',
+ [['Modulo abitativo','5,4 × 3,0 m, alto 1,95 m all\'interno'],['Altezza massima','3,7 m sul tetto del modulo (punto più alto)'],['Finestre','fascia di vetro continua sui due lati'],['Accesso','sotto i 40 km/h; in sprint il modulo è chiuso']]);
+def('solar','solare','Tetto solare',210,9.2,
+ 'Pannelli monocristallini neri integrati nella linea del tetto, dal modulo abitativo fino al cockpit. Alimentano i servizi di bordo e ricaricano la batteria.',
+ [['Area','circa 30 m² (progetto)'],['Rendimento','22%'],['Potenza di picco','6,6 kWp'],['Produzione media','19 kWh al giorno (6,7 in dicembre, 31,8 in luglio)'],['Copre i servizi di bordo','da febbraio a ottobre']]);
+// cockpit
+def('canopy','cockpit','Canopy integrato',150,15.9,'Parabrezza e tetto in vetro che proseguono la linea della carena centrale. Si apre in avanti e si sgancia con un comando di emergenza anche a barca capovolta.',
+ [['Dimensioni','3,7 m di lunghezza, fino a 2,3 m di larghezza'],['Altezza','circa 1,3 m sopra il pavimento sul posto di guida']]);
+def('seats','cockpit','Sedili e cinture',130,15.5,'Il pilota siede davanti al centro, i due passeggeri affiancati dietro. Cinture a 5 punti e sedili con corsa ammortizzata.',
+ [['Posti','3: 1 alla guida, 2 dietro'],['Corsa ammortizzata','100 mm (ipotesi)'],['Cinture','5 punti']]);
+def('dash','cockpit','Plancia e comandi',90,16.9,'Comandi elettronici (fly-by-wire): sidestick e manetta, display a proiezione sul parabrezza e due schermi. Sullo schermo compare lo stato scelto.',
+ [['Comandi','sidestick e manetta; joystick unico a bassa velocità'],['Computer di controllo','3, con voto a maggioranza'],['Radar e LiDAR','portata 800 m, circa 14 s a 205 km/h']]);
+def('cage','cockpit','Cellula di sopravvivenza',280,15.5,'Gabbia di carbonio a deformazione controllata attorno ai tre sedili, con rinforzi laterali.',
+ [['Funzione','proteggere i tre occupanti negli urti'],['Materiale','carbonio']]);
+// interni
+def('bed','interni','Letto matrimoniale',110,5.3,'Letto doppio a poppa, lato sinistro, con vani sotto il materasso.',[['Misure','1,9 × 1,5 m']]);
+def('galley','interni','Cucina',230,6.0,'Lungo la parete di dritta: lavello, piano a induzione a 2 zone, frigorifero da 90 L e dispensa.',
+ [['Piano','induzione, 2 zone (1,5 kWh al giorno)'],['Frigorifero','90 L (0,9 kWh al giorno)'],['Acqua','potabile dal serbatoio di bordo']]);
+def('bath','interni','Bagno',130,8.7,'WC, doccia con recupero dell\'acqua e lavabo, in un vano a prua lato sinistro.',[['Acque nere','serbatoio da 80 L con trattamento biologico a membrana']]);
+def('lounge','interni','Zona giorno',130,8.6,'Dinette con tavolo a prua, lato dritta. La porta verso il passaggio per il cockpit è sulla parete di prua.',[['Clima','pompa di calore reversibile (3,5 kWh al giorno)']]);
+def('water','acqua','Acqua: serbatoi e depurazione',440,7.0,
+ 'Sotto il pavimento del modulo, dentro il ponte-ala: dissalatore a osmosi inversa, carboni attivi, lampada UV, rimineralizzazione e serbatoi.',
+ [['Serbatoio potabile','300 L'],['Dissalatore','osmosi inversa, 60 L/h'],['Consumo di progetto','8 Wh/L; 120 L al giorno per 3 persone'],['Acque nere','80 L, trattamento biologico a membrana'],['Acque grigie','filtro e disinfezione UV']]);
+// propulsione
+['s','p'].forEach(k=>{const n=k==='s'?'dritta':'sinistra';
+ def('motor_'+k,'propulsione','Motore e inverter ('+n+')',257,2.3,'Motore sincrono a magneti permanenti, raffreddato a liquido, con inverter al carburo di silicio.',
+  [['Potenza','1,1 MW di picco per 20 minuti'],['Continua','0,5 MW (ipotesi)'],['Densità','6 kW/kg il motore, 15 kW/kg l\'inverter']]);
+ def('gear_'+k,'propulsione','Riduttore e asse ('+n+')',110,1.3,'Riduttore a rapporto fisso e asse di trasmissione che esce dallo specchio di poppa.',[['Rapporto','fisso']]);
+ def('prop_'+k,'propulsione','Elica di superficie ('+n+')',60,0.4,'Elica a 5 pale in bronzo al nichel-alluminio: le pale escono e rientrano in acqua, così evita i limiti di cavitazione delle eliche immerse.',
+  [['Pale','5'],['Rendimento di progetto','0,70 (la fonte indica 60-70%)'],['Diametro','circa 1,0 m']]);
+ def('ctl_'+k,'propulsione','Timone, interceptor e flap ('+n+')',90,1.0,'Timone bilanciato, interceptor a poppa e flap sul bordo di uscita del ponte-ala: tengono l\'assetto di beccheggio sotto la soglia di sicurezza.',
+  [['Interceptor','lame regolabili sul fondo di poppa'],['Flap','sul bordo di uscita del ponte-ala']]);
+ def('pod_'+k,'pod','Pod di bassa velocità ('+n+')',90,13.0,'Propulsore elettrico orientabile a 360° che esce dal fondo dello scafo. Si ritrae sopra i 20 km/h per non creare resistenza.',
+  [['Potenza','30 kW'],['Orientamento','360°'],['Uso','ormeggio e manovra, fino a 8 km/h']]);
+ def('fc_'+k,'celle','Celle a combustibile ('+n+')',400,4.0,'Moduli a membrana polimerica (PEM) alimentati a idrogeno. Danno la potenza di base e l\'unico scarico è acqua.',
+  [['Potenza per scafo','200 kW; totale 400 kW (385 netti)'],['Efficienza','50% (la fonte indica 41-53%)'],['Massa di sistema','0,5 kW/kg (ipotesi)']]);
+ def('h2_'+k,'idrogeno','Serbatoi di idrogeno ('+n+')',500,5.45,'Due serbatoi compositi di tipo IV per scafo, in vani ventilati con rilevatori di gas e valvole di sfiato a pressione.',
+  [['Idrogeno per scafo','25 kg a 700 bar; totale 50 kg = 832 kWh'],['Massa serbatoi','5% dell\'idrogeno immagazzinato (ipotesi)'],['Sfiato','tubo verso il ponte']]);
+ def('bat_'+k,'batterie','Batteria ('+n+')',1715,7.15,'Due stringhe indipendenti per scafo, con raffreddamento a liquido e monitor di isolamento.',
+  [['Energia per scafo','257 kWh nominali; totale 514 (424 utilizzabili)'],['Densità','150 Wh/kg a livello di pacco (ipotesi)'],['Scarica in sprint','circa 2,8 C']]);
+});
+def('cables','impianti','Cavi e tubazioni',300,7.0,'Cavi ad alta tensione (arancio) tra batterie, celle, inverter e il collegamento tra i due scafi dentro il ponte-ala; tubazioni dell\'idrogeno (blu) e del raffreddamento (azzurro).',
+ [['Collegamento tra gli scafi','cavo nel ponte-ala, a 3,6 m da poppa'],['Idrogeno','linee a doppia parete'],['Raffreddamento','a liquido: motori, inverter, batterie']]);
+def('mast','dotazioni','Albero radar',90,8.4,'Albero retrattile con radar, AIS, radio VHF e antenna satellitare. Esce solo ad andatura lenta.',[['Stato','si ritrae sopra i 20 km/h']]);
+def('lidar','dotazioni','Radar e LiDAR di prua',80,18.2,'Sensori a lungo raggio sul muso: a 205 km/h danno circa 14 secondi per vedere un ostacolo.',[['Portata','800 m (ipotesi)']]);
+def('lights','dotazioni','Luci di navigazione',10,10.0,'Fanale rosso a sinistra, verde a dritta e luce di testa d\'albero.',[['Colori','rosso a sinistra, verde a dritta, bianca']]);
+def('hatch','dotazioni','Boccaporti, gallocce e sfiati',120,9.0,'Boccaporti di servizio sui due scafi, prese d\'aria per le celle, gallocce di ormeggio e sfiati dell\'idrogeno.',[['Boccaporti','6 per scafo']]);
+A.INFO=I;
+A.EXTRA=[{name:'Occupanti e bagaglio',mass:520,x:13.5}];
+A.addPart=function(group,id,exp){const i=I[id]; if(!i) throw new Error('info mancante '+id);
+  return A.part(group,Object.assign({id},i,{exp:exp||[0,0,0]}));};
+})();
+</script>
+<script>
+/* ===== Scafi, ponte-ala, acqua e scia ===== */
+(function(){
+const A=window.AL, {T,V,PI,clamp,lerp,sstep,M,mesh,box,cylX,cylY,sph,rbox,tube,loft,fan,smoothInterp,addPart,boat,scene}=A;
+const HB=0.5675, XT=0.8, XB=19, ST1=5.3, ST2=10.2, HZ=1.85, WL=0.57;
+A.GEO={HB,XT,XB,ST1,ST2,HZ,WL};
+
+function hbAt(x){let h=HB; if(x<2.2)h=lerp(0.55,HB,sstep(XT,2.2,x));
+  if(x>13.8){const t=clamp((x-13.8)/(XB-13.8),0,1); h=HB*Math.pow(Math.max(0,1-Math.pow(t,2.3)),0.55);} return h;}
+function ykAt(x,side){let y=0;
+  if(x>ST1||(x===ST1&&side>0))y+=0.14; if(x>ST2||(x===ST2&&side>0))y+=0.10;
+  if(x>15.3){const t=clamp((x-15.3)/(XB-15.3),0,1); y+=0.81*Math.pow(t,2.4);} return y;}
+const ydAt=x=>smoothInterp([[XT,1.62],[4,1.57],[9,1.50],[14,1.58],[17,1.62],[XB,1.40]],x);
+const drAt=x=>(x<10?lerp(12,19,(x-XT)/(10-XT)):lerp(19,48,sstep(10,XB,x)))*PI/180;
+A.hullY={ykAt,ydAt,hbAt};
+
+function hullRing(x,side){
+  const hb=Math.max(hbAt(x),0.004), yk=ykAt(x,side), yd=Math.max(ydAt(x),yk+0.15);
+  const yc=Math.min(yk+hb*Math.tan(drAt(x)),yk+0.6*(yd-yk));
+  const H=[];
+  for(let k=0;k<=6;k++){const u=k/6; H.push([hb*u,yk+(yc-yk)*Math.pow(u,1.12)]);}
+  H.push([hb*1.012,yc+0.04]);
+  for(let v=1;v<=4;v++){const w=v/4; H.push([hb*1.012,yc+0.04+(yd-yc-0.04)*w]);}
+  for(const w of [0.75,0.5,0.25,0])H.push([hb*1.012*w,yd+0.045*(1-w*w)*Math.min(1,hb/0.3)]);
+  const ring=H.map(p=>V(x,p[1],p[0]));
+  for(let i=14;i>=1;i--)ring.push(V(x,H[i][1],-H[i][0]));
+  return ring;
+}
+const LOW=[19,20,21,22,23,24,25,26,27,28,29,0,1,2,3,4,5,6,7,8,9,10,11], DECK=[11,12,13,14,15,16,17,18,19];
+function span(a,b,n,cosine){const r=[]; for(let i=0;i<=n;i++){let t=i/n; if(cosine)t=1-Math.cos(t*PI/2); r.push(lerp(a,b,t));} return r;}
+function ringsFor(xs,sa,sb){return xs.map((x,i)=>hullRing(x,i===0?sa:(i===xs.length-1?sb:0)));}
+const segA=ringsFor(span(XT,ST1,10),0,-1), segB=ringsFor(span(ST1,ST2,10),1,-1);
+const segC=ringsFor(span(ST2,13.8,6).concat(span(13.8,XB,26,true).slice(1)),1,0);
+const sub=(rings,idx)=>rings.map(r=>idx.map(i=>r[i]));
+const wall=(x,sa,sb)=>[hullRing(x,sa),hullRing(x,sb)];
+const lowGeos=[loft(sub(segA,LOW)),loft(sub(wall(ST1,-1,1),LOW)),loft(sub(segB,LOW)),loft(sub(wall(ST2,-1,1),LOW)),loft(sub(segC,LOW))];
+const allRings=segA.concat(segB,segC);
+const deckGeo=loft(sub(allRings,DECK));
+const sternRing=hullRing(XT,0);
+const sternGeo=fan(sternRing,V(XT,(ykAt(XT,0)+ydAt(XT))/2,0));
+
+// ordinate (linee) visibili nello spaccato
+function frames(){
+  const g=new T.Group(); const mat=new T.LineBasicMaterial({color:0x6d7a82,transparent:true,opacity:.55});
+  [1.2,2.6,3.9,5.1,6.6,8.1,9.6,11.0,12.4,13.8,15.0,16.1,17.0].forEach(x=>{
+    const r=hullRing(x,x>ST1&&x<ST2?1:(x>ST2?1:0)); g.add(new T.LineLoop(new T.BufferGeometry().setFromPoints(r),mat));});
+  // correnti longitudinali
+  [[0,'keel'],[9,''],[13,''],[18,''],[24,''],[28,'']].forEach(([i])=>{
+    const pts=allRings.filter((_,k)=>k%2===0).map(r=>r[i]); g.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),mat));});
+  return g;
+}
+const framesProto=frames();
+
+function cleat(x,z,s){const g=new T.Group();
+  g.add(box(.2,.03,.07,M.bronze,0,.015,0)); [-.08,.08].forEach(dx=>g.add(cylY(.018,.07,M.bronze,dx,.06,0,10)));
+  g.add(box(.2,.025,.04,M.bronze,0,.1,0)); g.position.set(x,0,z); g.rotation.y=0; return g;}
+function hatch(x,w,d){const g=new T.Group(); g.add(rbox(w,0.035,d,0.04,M.carbon,0,0,0)); g.rotation.x=PI/2;
+  const h=new T.Group(); const p=rbox(w,d,0.035,0.05,M.carbon,0,0,0); h.add(p); const hd=box(.12,.015,.02,M.bronze,0,0,0.02); hd.rotation.x=0; h.add(hd); return h;}
+
+function buildHull(k){
+  const sgn=k==='s'?1:-1, g=new T.Group(); g.position.set(0,0,sgn*HZ); const acc=new T.Group(); acc.position.copy(g.position);
+  lowGeos.forEach(geo=>{const m=mesh(geo,M.hull); m.userData.shell=true; g.add(m);});
+  const dk=mesh(deckGeo,M.deck); dk.userData.shell=true; g.add(dk);
+  const st=mesh(sternGeo,M.hull); st.userData.shell=true; g.add(st);
+  const fr=framesProto.clone(); fr.userData.frames=true; g.add(fr);
+  // accessori di coperta (altezza di coperta ricavata dal profilo)
+  const dkY=x=>ydAt(x)+0.045;
+  const place=(o,x,z,rot)=>{o.position.set(x,dkY(x)+(o.userData.lift||0),z); if(rot)o.rotation.y=rot; g.add(o);};
+  // boccaporti di servizio
+  [[2.5,.5,.34],[3.9,1.3,.36],[5.6,.9,.4],[7.1,.55,.36],[8.9,.55,.36],[10.3,.5,.34]].forEach(([x,w,d])=>{
+    const h=new T.Group(); h.add(rbox(w,d,0.03,0.05,M.carbonS,0,0,0)); h.rotation.x=-PI/2; const hd=box(.1,.012,.02,M.bronze,0,0,0); hd.position.set(0,0,.02); h.add(hd);
+    h.position.set(x,dkY(x)+0.012,0); h.children.forEach(c=>{c.castShadow=true}); acc.add(h);});
+  // prese d'aria per le celle (griglia a lamelle)
+  const gr=new T.Group(); gr.add(box(1.2,0.02,0.36,M.black,0,0,0)); for(let i=0;i<9;i++)gr.add(box(1.1,0.03,0.018,M.alu,0,0.015,-0.15+i*0.0375));
+  gr.position.set(4.0,dkY(4.0)+0.012,0); acc.add(gr);
+  // presa d'aria del motore a poppa
+  const sc=new T.Group(); sc.add(rbox(0.55,0.2,0.34,0.07,M.fcBody,0,0.1,0)); sc.add(box(.5,.01,.3,M.black,0.04,0.12,0)); sc.position.set(1.9,dkY(1.9),0); acc.add(sc);
+  // sfiato idrogeno
+  const vt=new T.Group(); vt.add(cylY(.02,.75,M.steel,0,.375,0,10)); vt.add(cylY(.04,.03,M.bronze,0,.76,0,12)); vt.position.set(5.9,dkY(5.9),sgn*0.28); acc.add(vt);
+  // gallocce sul bordo
+  [[1.8,.6],[6.6,.6],[11.8,.58],[16.0,.5]].forEach(([x,z])=>{const c=cleat(x,0,0); c.position.set(x,dkY(x)-0.03,sgn*(hbAt(x)*0.98)*0.92); acc.add(c);});
+  // bocchettone di rifornimento idrogeno
+  { const fl=new T.Group(); fl.add(cylY(0.07,0.02,M.bronze,0,0.01,0,20), cylY(0.04,0.03,M.steel,0,0.03,0,16), cylY(0.015,0.04,M.red,0,0.06,0.0,8)); fl.position.set(6.6,dkY(6.6),sgn*0.3); acc.add(fl); }
+  // marchio sul fianco esterno
+  const dec=A.canvasTex(1024,200,(c,w,h)=>{c.clearRect(0,0,w,h); c.font='700 118px "Space Grotesk",Inter,Arial,sans-serif'; c.fillStyle='#b4783a'; c.textBaseline='middle';
+    c.textAlign='left'; const t='ALBATROS'; let x=10; for(const ch of t){c.fillText(ch,x,h/2); x+=c.measureText(ch).width+16;}
+    c.fillStyle='#2c3136'; c.fillText('19',x+12,h/2);});
+  const dm=new T.Mesh(new T.PlaneGeometry(3.6,0.7),new T.MeshBasicMaterial({map:dec,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,toneMapped:false}));
+  dm.position.set(11.6,1.05,sgn*(HB*1.016)); dm.rotation.y=sgn>0?0:PI; g.add(dm);
+  // fascia di bronzo sulla linea di galleggiamento
+  const stripe=[]; for(let x=XT+0.2;x<=17.4;x+=0.4){const r=hullRing(x,1); stripe.push(V(x,0.66,r[8].z*0.975)); }
+  const sm=tube(stripe.map(p=>[p.x,p.y,p.z]),0.012,M.bronze,60); g.add(sm);
+  return [g,acc];
+}
+const [hs,accS]=buildHull('s'), [hp,ap]=buildHull('p');
+addPart(hs,'hull_s',[0,0,1.9]); addPart(hp,'hull_p',[0,0,-1.9]);
+const hatchG=new T.Group(); hatchG.add(accS,ap); addPart(hatchG,'hatch',[0,2.6,0]);
+
+/* ---------- ponte-ala ---------- */
+(function(){
+  const W=1.95, X0=3.0, X1=18.3, Y0=1.24, TH=0.42;
+  const s=new T.Shape(), r=1.6;
+  s.moveTo(X0+r,-W); s.lineTo(X1-r,-W); s.quadraticCurveTo(X1,-W,X1,-W+r); s.lineTo(X1,W-r); s.quadraticCurveTo(X1,W,X1-r,W);
+  s.lineTo(X0+r,W); s.quadraticCurveTo(X0,W,X0,W-r); s.lineTo(X0,-W+r); s.quadraticCurveTo(X0,-W,X0+r,-W);
+  const geo=new T.ExtrudeGeometry(s,{depth:TH-0.06,bevelEnabled:true,bevelSize:0.03,bevelThickness:0.03,bevelSegments:2,curveSegments:10});
+  geo.rotateX(-PI/2); geo.translate(0,Y0+0.03,0);
+  A.tex.carbon.repeat.set(3,3);
+  const wg=new T.Group(); const wm=mesh(geo,M.carbon); wm.userData.shell=true; wg.add(wm);
+  // correnti sotto il ponte-ala
+  [-0.75,0,0.75].forEach(z=>{const st=box(13.6,0.05,0.06,M.deck,10,Y0-0.02,z); wg.add(st);});
+  // longheroni e centine interne (si vedono solo nello spaccato)
+  const ribMat=new T.LineBasicMaterial({color:0x7b8890,transparent:true,opacity:.5});
+  for(let x=3.8;x<=16.2;x+=0.8){const pts=[V(x,Y0+.04,-1.2),V(x,Y0+.04,1.2),V(x,Y0+TH-.04,1.2),V(x,Y0+TH-.04,-1.2)]; const l=new T.LineLoop(new T.BufferGeometry().setFromPoints(pts),ribMat); l.userData.frames=true; wg.add(l);}
+  addPart(wg,'wing',[0,-1.0,0]);
+  A.GEO.wing={Y0,TH,top:Y0+TH,X0,X1,W};
+})();
+
+/* ---------- acqua e scia (fuori dal gruppo "barca") ---------- */
+const waterMat=new T.MeshStandardMaterial({color:0x2b7189,roughness:.22,metalness:.0,transparent:true,opacity:.95,envMapIntensity:.3});
+window.__waterMat=waterMat;
+const NX=150,NZ=70, wGeo=new T.PlaneGeometry(90,40,NX,NZ); wGeo.rotateX(-PI/2);
+const water=new T.Mesh(wGeo,waterMat); water.position.set(9.5,WL,0); water.receiveShadow=true; scene.add(water);
+const far=new T.Mesh(new T.PlaneGeometry(1800,1800),waterMat); far.rotation.x=-PI/2; far.position.set(9.5,WL-0.03,0); scene.add(far);
+const wp=wGeo.attributes.position, base=wp.array.slice();
+let wavePh=0;
+function updateWater(dt,calm,flow){
+  wavePh+=dt; const t=wavePh, arr=wp.array;
+  for(let i=0;i<wp.count;i++){
+    const x=base[i*3], z=base[i*3+2];
+    const edge=Math.min(1,(45-Math.abs(x))/10,(20-Math.abs(z))/6);
+    const xf=x+flow;
+    const y=(Math.sin(xf*.55+z*.3+t*1.1)*.5+Math.sin(xf*.23-z*.5+t*.7)*.8+Math.sin(xf*1.4+z*1.1+t*1.9)*.18)*0.045*calm*Math.max(0,edge);
+    arr[i*3+1]=y;
+  }
+  wp.needsUpdate=true;
+}
+function foamTex(){return A.canvasTex(256,256,(c,w,h)=>{
+  c.clearRect(0,0,w,h);
+  for(let i=0;i<420;i++){const x=Math.random()*w,y=Math.random()*h,r=2+Math.random()*9; const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,'rgba(255,255,255,'+(.25+Math.random()*.5)+')'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.fillRect(x-r,y-r,r*2,r*2);}
+},true);}
+const foam=foamTex(); foam.wrapS=foam.wrapT=T.RepeatWrapping;
+const wakeMat=new T.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{map:{value:foam},opacity:{value:0},off:{value:new T.Vector2(0,0)}},
+  vertexShader:'attribute float aU;attribute float aV;varying vec2 vUv;varying float vU;varying float vV;void main(){vUv=uv;vU=aU;vV=aV;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform sampler2D map;uniform float opacity;uniform vec2 off;varying vec2 vUv;varying float vU;varying float vV;void main(){vec4 t=texture2D(map,vUv+off);float a=t.a*opacity*smoothstep(0.0,0.5,vU)*(1.0-smoothstep(0.35,1.0,abs(vV)));gl_FragColor=vec4(vec3(1.0),a);}'});
+const wakes=new T.Group(); scene.add(wakes);
+function wakeStrip(z,w0,w1,len,x0){ // striscia che si allarga dietro la poppa; x decresce verso poppa
+  const g=new T.PlaneGeometry(len,1,24,1); const p=g.attributes.position, uv=g.attributes.uv, aU=[], aV=[];
+  for(let i=0;i<p.count;i++){const u=(p.getX(i)+len/2)/len; const w=lerp(w1,w0,u); aU.push(u); aV.push(p.getY(i)*2); p.setY(i,p.getY(i)*w); uv.setXY(i,u*len*0.35,uv.getY(i)*w*0.35);}
+  g.setAttribute('aU',new T.Float32BufferAttribute(aU,1)); g.setAttribute('aV',new T.Float32BufferAttribute(aV,1));
+  g.rotateX(-PI/2); const m=new T.Mesh(g,wakeMat); m.position.set(x0-len/2,WL+0.012,z); return m;}
+wakes.add(wakeStrip(HZ,1.1,3.2,26,XT-0.1), wakeStrip(-HZ,1.1,3.2,26,XT-0.1), wakeStrip(0,2.2,4.6,18,XT-0.2));
+// schizzi lungo il fianco in planata
+wakes.add(wakeStrip(HZ+0.7,0.12,0.9,7,6.0), wakeStrip(-HZ-0.7,0.12,0.9,7,6.0), wakeStrip(HZ-0.7,0.12,0.9,7,6.0), wakeStrip(-HZ+0.7,0.12,0.9,7,6.0));
+A.world={water,far,wakes,wakeMat,foam,updateWater};
+})();
+</script>
+<script>
+/* ===== Guscio centrale, tetto solare, modulo abitativo e cockpit ===== */
+(function(){
+const A=window.AL, {T,V,PI,clamp,lerp,sstep,M,mesh,box,cylX,cylY,sph,rbox,tube,loft,fan,addPart,boat,scene}=A;
+const Y0=1.66, XA=4.3, XN=18.7, FL=1.70, sq=a=>Math.sqrt(Math.max(0,a));
+const mat=(c,r,m,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r==null?.6:r,metalness:m||0},o||{}));
+const fabric=mat(0x6e8c99,.92,0), leather=mat(0x2f2a27,.55,.05), seatAcc=mat(0xb4783a,.6,.1), pillow=mat(0xf1ede4,.95,0), blanket=mat(0x7f9aa5,.95,0);
+M.solar.side=T.DoubleSide;
+
+/* ---- profilo del guscio: un'unica linea continua dal modulo al muso ---- */
+const GX0=14.0, GX1=17.7, K0=11, NR=44; // il vetro del cockpit occupa x 14,0-17,7 sopra la linea di cintura
+function mono(pts){ const n=pts.length,d=[],m=[]; for(let i=0;i<n-1;i++)d.push((pts[i+1][1]-pts[i][1])/(pts[i+1][0]-pts[i][0]));
+  m[0]=d[0]; m[n-1]=d[n-2]; for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){ if(d[i]===0){m[i]=m[i+1]=0;continue;} const a=m[i]/d[i],b=m[i+1]/d[i],q=a*a+b*b; if(q>9){const t=3/Math.sqrt(q); m[i]=t*a*d[i]; m[i+1]=t*b*d[i];} }
+  return x=>{ if(x<=pts[0][0])return pts[0][1]; if(x>=pts[n-1][0])return pts[n-1][1]; let i=0; while(x>pts[i+1][0])i++; const h=pts[i+1][0]-pts[i][0],t=(x-pts[i][0])/h,t2=t*t,t3=t2*t;
+    return (2*t3-3*t2+1)*pts[i][1]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*pts[i+1][1]+(t3-t2)*h*m[i+1]; }; }
+const topF=mono([[9.7,3.71],[11.8,3.64],[13.6,3.46],[15.2,3.20],[16.6,2.95],[17.8,2.66],[18.7,2.40]]);
+const widF=mono([[9.7,1.5],[12.0,1.5],[14.3,1.24],[16.0,1.0],[17.3,0.82],[18.7,0.7]]);
+const capA=x=>x<4.65?sq(1-((4.65-x)/0.35)**2):1;
+const capN=x=>x>17.0?sq(1-((x-17.0)/(XN-17.0))**2):1;
+const flr=x=>x<18.0?Y0:lerp(Y0,1.8,sstep(18.0,XN,x));
+const top=x=>x<=9.7?3.71:topF(x);
+const Wx=x=>(x<=9.7?1.5:widF(x))*capA(x)*Math.pow(capN(x),0.85);
+const Hx=x=>Math.max(0,top(x)-flr(x))*capA(x)*Math.pow(capN(x),0.7);
+const px=x=>lerp(4,2.7,sstep(11,16,x));
+function surf(x,a,side){const W=Wx(x),H=Hx(x),p=px(x); return V(x,flr(x)+H*a,side*W*Math.pow(Math.max(0,1-Math.pow(a,p)),1/p));}
+function roofY(x,z){const W=Wx(x),H=Hx(x),p=px(x); const q=Math.min(0.9995,Math.abs(z)/Math.max(W,1e-3)); return flr(x)+H*Math.pow(1-Math.pow(q,p),1/p);}
+function shellRing(x){const W=Wx(x),H=Hx(x),p=px(x),e=2/p,fl=flr(x),N=NR,r=[];
+  for(let k=0;k<=N;k++){const t=k/N,ph=PI*(1-Math.cos(PI*t))/2,c=Math.cos(ph),s=Math.sin(ph);
+    r.push(V(x,fl+H*Math.pow(Math.abs(s),e),W*Math.sign(c)*Math.pow(Math.abs(c),e)));}
+  return r;}
+function stations(){const xs=[]; for(let i=0;i<=8;i++)xs.push(lerp(XA,4.9,1-Math.cos(i/8*PI/2)));
+  for(let x=5.15;x<13.95;x+=0.25)xs.push(x); xs.push(GX0);
+  for(let i=1;i<=18;i++)xs.push(lerp(GX0,GX1,i/18)); for(let i=1;i<=14;i++)xs.push(lerp(GX1,XN,Math.sin(i/14*PI/2)));
+  return xs.filter((x,i,a)=>i===0||x>a[i-1]+1e-4);}
+const XS=stations();
+function grid(xs,m,fn,uvs){const pos=[],uv=[],idx=[],n=xs.length;
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const p=fn(xs[i],j/(m-1)); pos.push(p.x,p.y,p.z); uv.push(p.x*uvs,p.z*uvs);}
+  for(let i=0;i<n-1;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+1,c=a+m,d=c+1; idx.push(a,c,b,b,c,d);}
+  const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(pos,3)); g.setAttribute('uv',new T.Float32BufferAttribute(uv,2)); g.setIndex(idx); g.computeVertexNormals(); return g;}
+function area(g){const p=g.attributes.position,ix=g.index.array; let s=0; const a=V(),b=V(),c=V();
+  for(let i=0;i<ix.length;i+=3){a.fromBufferAttribute(p,ix[i]);b.fromBufferAttribute(p,ix[i+1]);c.fromBufferAttribute(p,ix[i+2]); s+=b.clone().sub(a).cross(c.clone().sub(a)).length()/2;} return s;}
+
+/* ---- guscio ---- */
+const shellG=new T.Group();
+const RINGS=XS.map(shellRing), iA=XS.findIndex(x=>Math.abs(x-GX0)<1e-6), iB=XS.findIndex(x=>Math.abs(x-GX1)<1e-6);
+const sm=g=>{const m=mesh(g,M.shell); m.userData.shell=true; return m;}, band=(a,b)=>RINGS.slice(iA,iB+1).map(r=>r.slice(a,b+1));
+shellG.add(sm(loft(RINGS.slice(0,iA+1),true)), sm(loft(band(0,K0),false)), sm(loft(band(NR-K0,NR),false)), sm(loft(RINGS.slice(iA,iB+1).map(r=>[r[0],r[NR]]),false)), sm(loft(RINGS.slice(iB),true)));
+// calotta di poppa (primo anello è già degenere) e fascia in bronzo lungo la base
+const accent=[]; for(let x=4.9;x<=17.4;x+=0.3){accent.push([x,flr(x)+0.1,Wx(x)*1.004]);}
+[1,-1].forEach(s=>{const t=tube(accent.map(p=>[p[0],p[1],p[2]*s]),0.014,M.bronze,70); t.userData.xhide=true; shellG.add(t);});
+// finestrature continue sul modulo
+function patch(x0,x1,a0,a1,side,off,m,nx){const xs=[];for(let i=0;i<=(nx||8);i++)xs.push(lerp(x0,x1,i/(nx||8)));
+  const g=grid(xs,6,(x,t)=>{const p=surf(x,lerp(a0,a1,t),side); p.z+=side*off; return p;},1);
+  const o=mesh(g,m,0,0,0,{noShadow:true}); o.userData.xhide=true; return o;}
+[[4.98,6.5],[6.62,8.1],[8.22,9.38]].forEach(([x0,x1],i)=>[1,-1].forEach(sd=>{ if(sd===1&&i===2)return;
+  shellG.add(patch(x0,x1,0.30,0.68,sd,0.004,M.winDark,10));}));
+// portello d'accesso sul lato di dritta
+shellG.add(patch(8.34,9.44,0.04,0.84,1,0.007,M.alu,6));
+shellG.add(patch(8.56,9.22,0.36,0.72,1,0.012,M.winDark,6));
+{const h=box(0.2,0.03,0.04,M.bronze,0,0,0); const p=surf(8.52,0.30,1); h.position.set(p.x,p.y,p.z+0.03); h.userData.xhide=true; shellG.add(h);}
+// gocciolatoio nero sopra le finestre e presa d'aria di raffreddamento sul tetto
+addPart(shellG,'shell',[0,3.2,0]);
+
+/* ---- tetto solare ---- */
+const solG=new T.Group();
+const px0=4.70, px1=13.9, sx=[]; for(let x=px0;x<=px1+1e-6;x+=0.15)sx.push(x);
+const solGeo=grid(sx,17,(x,t)=>{const pw=Wx(x)-0.06; const z=lerp(-pw,pw,t); return V(x,roofY(x,z)+0.014,z);},1.0);
+const solM=mesh(solGeo,M.solar,0,0,0,{noShadow:false}); solM.userData.shell=true; solG.add(solM);
+// bordo in alluminio
+const edge=(side)=>{const pts=[]; for(let x=px0;x<=px1+1e-6;x+=0.3){const pw=Wx(x)-0.06; pts.push([x,roofY(x,side*pw)+0.016,side*pw]);} return tube(pts,0.012,M.alu,60);};
+solG.add(edge(1),edge(-1));
+A.solar={area:area(solGeo)}; A.shell={roofY,Wx,Hx,flr,top};
+addPart(solG,'solar',[0,4.6,0]);
+
+/* ---- sezione interna: ceiling e muri ---- */
+const bx=(x0,x1,y0,y1,z0,z1,m)=>box(x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+function bulkhead(x,t,zl,zr,notch,m){ // parete trasversale con sommità che segue il tetto interno
+  const sh=new T.Shape(); sh.moveTo(zl,FL);
+  if(notch){sh.lineTo(notch[0],FL);sh.lineTo(notch[0],notch[2]);sh.lineTo(notch[1],notch[2]);sh.lineTo(notch[1],FL);}
+  sh.lineTo(zr,FL);
+  const n=20; for(let i=0;i<=n;i++){const z=lerp(zr,zl,i/n); sh.lineTo(z,roofY(x,clamp(z,-1.44,1.44))-0.06);}
+  const g=new T.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false}); g.rotateY(-PI/2); g.translate(x+t/2,0,0);
+  const o=mesh(g,m,0,0,0); return o;}
+
+/* ---- zona giorno: pavimento, paratia prodiera con porta, dinette ---- */
+(function(){const g=new T.Group();
+  g.add(bx(4.68,9.55,Y0,FL,-1.42,1.42,M.wood));
+  { const xf=[]; for(let x=9.55;x<17.61;x+=0.25)xf.push(x); const woodD=M.wood.clone(); woodD.side=T.DoubleSide;
+    g.add(mesh(grid(xf,2,(x,t)=>V(x,FL,lerp(-1,1,t)*(Wx(x)-0.09)),1),woodD,0,0,0,{noShadow:true})); }
+  // passaggio verso il cockpit: panche-baule e luce a soffitto
+  [1,-1].forEach(sd=>{ const z0=sd>0?0.72:-1.2, z1=sd>0?1.2:-0.72; g.add(bx(10.1,12.5,FL,FL+0.5,z0,z1,M.oak), rbox(2.36,0.08,z1-z0-0.04,0.03,fabric,11.3,FL+0.54,(z0+z1)/2)); });
+  { const pts=[]; for(let x=9.85;x<=13.7;x+=0.25)pts.push([x,roofY(x,0)-0.08,0]); g.add(tube(pts,0.012,M.led,30)); }
+  g.add(bulkhead(9.55,0.07,-1.43,1.43,[-0.3,0.3,FL+1.9],M.linen));
+  // cornice e battente della porta
+  g.add(bx(9.52,9.64,FL,FL+1.9,0.3,0.34,M.alu),bx(9.52,9.64,FL,FL+1.9,-0.34,-0.3,M.alu),bx(9.52,9.64,FL+1.9,FL+1.94,-0.34,0.34,M.alu));
+  const leaf=new T.Group(); leaf.add(bx(0,0.04,FL,FL+1.88,0,0.6,M.white)); leaf.add(box(0.03,0.02,0.16,M.bronze,0.03,FL+0.95,0.5)); leaf.position.set(9.5,0,0.3); leaf.rotation.y=-PI*0.58; g.add(leaf);
+  // dinette a L sul lato di dritta
+  g.add(bx(8.05,9.5,FL,FL+0.42,1.0,1.42,M.oak), bx(9.05,9.5,FL,FL+0.42,0.35,1.0,M.oak));
+  [[8.05,9.5,1.0,1.42],[9.05,9.5,0.35,1.0]].forEach(([x0,x1,z0,z1])=>g.add(rbox(x1-x0-0.04,0.1,z1-z0-0.04,0.04,fabric,(x0+x1)/2,FL+0.47,(z0+z1)/2)));
+  g.add(rbox(1.38,0.4,0.1,0.04,fabric,8.78,FL+0.7,1.33), rbox(0.1,0.4,0.6,0.04,fabric,9.44,FL+0.7,0.68));
+  // tavolino con piede centrale
+  g.add(rbox(0.8,0.04,0.55,0.05,M.wood,8.56,FL+0.72,0.68), cylY(0.035,0.7,M.steel,8.56,FL+0.36,0.68,16), cylY(0.14,0.02,M.steel,8.56,FL+0.01,0.68,20));
+  // cuscini sul bordo e luci a soffitto
+  g.add(bx(5.0,9.3,3.585,3.60,-0.06,0.06,M.led), bx(5.0,9.3,3.585,3.60,0.84,0.9,M.led));
+  // termostato e presa
+  g.add(box(0.02,0.1,0.07,M.black,9.50,FL+1.3,-0.5));
+  addPart(g,'lounge',[1.4,1.7,1.0]);})();
+
+/* ---- letto e armadio ---- */
+(function(){const g=new T.Group();
+  g.add(bx(4.70,6.60,FL,FL+0.34,-1.38,0.12,M.oak));
+  for(let i=0;i<3;i++){const x=4.7+0.63*i; g.add(bx(x+0.02,x+0.61,FL+0.05,FL+0.30,0.118,0.124,M.black), box(0.14,0.014,0.014,M.bronze,x+0.315,FL+0.27,0.133));}
+  g.add(rbox(1.86,0.22,1.46,0.07,M.white,5.65,FL+0.45,-0.63));
+  g.add(rbox(1.2,0.07,1.5,0.05,blanket,5.98,FL+0.6,-0.63));
+  [-1.05,-0.2].forEach(z=>g.add(rbox(0.36,0.12,0.56,0.06,pillow,4.95,FL+0.62,z)));
+  g.add(bx(4.68,4.74,FL,FL+1.15,-1.40,0.12,M.wood));
+  [-1.05,-0.2].forEach(z=>g.add(sph(0.03,M.led,4.77,FL+0.95,z,10,8)));
+  // armadio sul lato di dritta a poppa
+  g.add(bx(4.75,5.55,FL,FL+1.55,0.75,1.38,M.oak), bx(4.75,5.55,FL+1.55,FL+1.6,0.75,1.38,M.wood));
+  g.add(bx(5.1,5.12,FL+0.05,FL+1.5,0.745,0.752,M.black), box(0.02,0.3,0.02,M.bronze,5.0,FL+0.8,0.735), box(0.02,0.3,0.02,M.bronze,5.2,FL+0.8,0.735));
+  addPart(g,'bed',[-1.0,1.7,-0.8]);})();
+
+/* ---- cucina ---- */
+(function(){const g=new T.Group();
+  g.add(bx(5.70,7.60,FL,FL+0.86,0.82,1.42,M.oak), bx(5.70,7.60,FL+0.86,FL+0.90,0.80,1.42,M.counter));
+  // frigorifero sottopiano 90 L
+  g.add(bx(5.72,6.30,FL+0.02,FL+0.84,0.80,0.83,M.steel), box(0.02,0.4,0.03,M.black,6.25,FL+0.46,0.78));
+  // lavello con rubinetto
+  g.add(bx(6.38,6.95,FL+0.895,FL+0.905,0.9,1.32,M.steel));
+  g.add(bx(6.38,6.95,FL+0.9,FL+0.905,0.9,1.32,M.black).translateY(0.001));
+  g.add(cylY(0.014,0.28,M.steel,6.66,FL+1.04,1.36,10)); const sp=box(0.014,0.014,0.17,M.steel,6.66,FL+1.18,1.28); g.add(sp);
+  // piano a induzione, due zone
+  g.add(bx(7.0,7.55,FL+0.9,FL+0.912,0.88,1.34,M.black));
+  const ringM=new T.MeshBasicMaterial({color:0xff6a3c,toneMapped:false,side:T.DoubleSide});
+  [[7.17,1.11,0.085],[7.4,1.11,0.065]].forEach(([x,z,r])=>{const rg=new T.Mesh(new T.RingGeometry(r-0.012,r,28),ringM); rg.rotation.x=-PI/2; rg.position.set(x,FL+0.9135,z); g.add(rg);});
+  // frontali dei pensili e maniglie
+  [6.32,6.97].forEach(x=>g.add(bx(x-0.004,x+0.004,FL+0.03,FL+0.84,0.80,0.83,M.black)));
+  [[6.65,0.4],[7.28,0.4]].forEach(([x,w])=>g.add(box(w,0.02,0.02,M.bronze,x,FL+0.76,0.79)));
+  // dispensa alta
+  g.add(bx(7.6,8.0,FL,FL+1.95,0.82,1.42,M.oak), bx(7.6,8.0,FL+0.88,FL+0.9,0.80,0.83,M.black), box(0.02,0.5,0.02,M.bronze,7.95,FL+1.3,0.79));
+  addPart(g,'galley',[0.2,1.7,1.4]);})();
+
+/* ---- bagno ---- */
+(function(){const g=new T.Group();
+  g.add(bx(7.2,9.55,FL,FL+0.012,-1.42,-0.35,M.tile));
+  g.add(bulkhead(7.2,0.05,-1.43,-0.35,null,M.white));
+  g.add(bx(7.2,7.3,FL,FL+1.9,-0.375,-0.325,M.white), bx(8.1,9.55,FL,FL+1.9,-0.375,-0.325,M.white), bx(7.3,8.1,FL+1.9,3.6,-0.375,-0.325,M.white));
+  const door=new T.Group(); door.add(bx(0,0.75,FL,FL+1.88,0,0.035,M.linen)); door.position.set(7.35,0,-0.35); door.rotation.y=PI*0.38; g.add(door);
+  // lavabo
+  g.add(bx(7.25,7.85,FL,FL+0.8,-1.42,-0.97,M.oak));
+  g.add(cylY(0.17,0.05,M.white,7.55,FL+0.83,-1.2,24), cylY(0.012,0.2,M.steel,7.55,FL+0.95,-1.36,8));
+  g.add(bx(7.4,7.7,FL+1.05,FL+1.75,-1.425,-1.41,M.steel));
+  // WC
+  g.add(rbox(0.5,0.36,0.34,0.12,M.white,8.15,FL+0.2,-1.08), rbox(0.2,0.34,0.4,0.05,M.white,8.37,FL+0.55,-1.2), cylY(0.17,0.03,M.white,8.15,FL+0.4,-1.08,24));
+  // doccia con vetro e soffione
+  g.add(bx(8.55,8.57,FL+0.01,FL+1.85,-1.40,-0.4,M.glass));
+  g.add(cylY(0.012,0.55,M.steel,9.4,FL+1.55,-0.9,8), cylY(0.09,0.015,M.steel,9.4,FL+1.84,-0.9,20), cylY(0.07,0.004,M.black,9.4,FL+0.016,-0.9,18));
+  addPart(g,'bath',[0.9,1.7,-1.2]);})();
+
+/* ---- depurazione e serbatoi nel ponte-ala ---- */
+(function(){const g=new T.Group(), by=1.30;
+  const tank=(x0,x1,z0,z1,h,m,lbl)=>{const t=rbox(x1-x0,h,z1-z0,0.04,m,(x0+x1)/2,by+h/2+0.02,(z0+z1)/2); g.add(t); return t;};
+  const potable=mat(0x6fb6c8,.3,.1,{transparent:true,opacity:.72}), black=mat(0x5a5f50,.5,.1,{transparent:true,opacity:.78}), grey=mat(0x9aa4a8,.4,.1,{transparent:true,opacity:.75});
+  tank(5.0,6.6,0.4,1.3,0.23,potable);      // 300 L potabile
+  tank(8.3,9.1,-1.35,-0.8,0.2,black);       // 80 L nere
+  tank(8.3,9.1,0.45,1.0,0.2,grey);          // grigie
+  // gruppo di osmosi inversa
+  g.add(bx(6.9,8.0,by,by+0.3,-0.2,0.35,M.fcBody));
+  [-0.1,0.07,0.24].forEach(z=>g.add(cylX(0.045,0.95,M.steel,7.45,by+0.38,z,18)));
+  g.add(cylY(0.09,0.2,M.copper,6.9,by+0.1,0.5,16), cylY(0.09,0.2,M.black,6.9,by+0.1,0.75,16)); // pompa ad alta pressione e filtro
+  // filtro a carboni attivi, UV, rimineralizzazione
+  [[7.1,-0.7],[7.4,-0.7]].forEach(([x,z])=>g.add(cylY(0.07,0.25,M.white,x,by+0.15,z,18)));
+  const uv=cylX(0.03,0.55,new T.MeshBasicMaterial({color:0xa98cff,toneMapped:false}),7.85,by+0.1,-0.7,12); g.add(uv); g.add(cylX(0.05,0.6,M.glass,7.85,by+0.1,-0.7,16));
+  g.add(cylY(0.07,0.25,M.cyan,7.1,by+0.15,-1.0,18));
+  // tubazioni: presa a mare (blu) dallo scafo, acqua potabile (azzurro) verso cucina e bagno
+  g.add(tube([[7.2,by+0.2,0.2],[7.2,by+0.2,1.6],[7.2,0.7,1.85]],0.018,M.blue,24));
+  g.add(tube([[6.6,by+0.12,0.85],[6.8,by+0.1,0.2],[6.9,by+0.2,0.0]],0.014,M.cyan,18));
+  g.add(tube([[7.3,by+0.35,-1.0],[7.3,by+0.35,-1.35],[7.3,1.66,-1.35]],0.014,M.cyan,18));
+  addPart(g,'water',[0,-2.3,0]);})();
+
+/* ---- cockpit: vetro che continua la linea della carena, si apre in avanti ---- */
+const CKX=15.55, CKY=1.70;
+(function(){
+  const hy=roofY(GX1,0), g=new T.Group(); g.position.set(GX1,hy,0); const inner=new T.Group(); inner.position.set(-GX1,-hy,0); g.add(inner);
+  const gl=mesh(loft(band(K0,NR-K0),false),M.glass,0,0,0,{noShadow:true}); gl.userData.glass=true; inner.add(gl);
+  const arc=i=>tube(RINGS[i].slice(K0,NR-K0+1).map(p=>[p.x,p.y,p.z]),0.017,M.carbonS,48);
+  [iA,iA+6,iA+12,iB].forEach(i=>inner.add(arc(i)));
+  const rail=(k,r,m)=>tube(RINGS.slice(iA,iB+1).map(q=>[q[k].x,q[k].y,q[k].z]),r,m,60);
+  inner.add(rail(K0,0.022,M.alu), rail(NR-K0,0.022,M.alu), rail(NR/2,0.016,M.carbonS), rail(NR/2-5,0.012,M.carbonS), rail(NR/2+5,0.012,M.carbonS));
+  [-0.4,0.4].forEach(z=>g.add(mesh(new T.CylinderGeometry(0.03,0.03,0.14,12).rotateX(PI/2),M.steel,0,-0.01,z,{noShadow:true})));
+  A.anim=A.anim||{}; A.anim.canopy=g;
+  addPart(g,'canopy',[0,3.4,0]);
+})();
+
+function seat(x,z,pilot){const g=new T.Group(), y=CKY+0.1;
+  g.add(rbox(0.5,0.11,0.46,0.05,leather,x,y+0.08,z));
+  const back=rbox(0.1,0.62,0.46,0.05,leather,x-0.24,y+0.4,z); back.rotation.z=0.36; g.add(back);
+  const hr=rbox(0.09,0.2,0.26,0.04,seatAcc,x-0.37,y+0.82,z); hr.rotation.z=0.36; g.add(hr);
+  [-0.25,0.25].forEach(s=>{const b=rbox(0.4,0.18,0.05,0.03,leather,x-0.02,y+0.22,z+s); g.add(b); const b2=rbox(0.08,0.46,0.05,0.03,leather,x-0.3,y+0.4,z+s); b2.rotation.z=0.36; g.add(b2);});
+  g.add(bx(x-0.06,x+0.06,CKY,y,z-0.05,z+0.05,M.alu));
+  // rotaie del sedile e cinture a 5 punti
+  [-0.18,0.18].forEach(s=>g.add(bx(x-0.3,x+0.3,CKY+0.01,CKY+0.04,z+s-0.015,z+s+0.015,M.alu)));
+  [-0.14,0.14].forEach(s=>{const b=box(0.02,0.62,0.05,seatAcc,x-0.17,y+0.45,z+s); b.rotation.z=0.36; g.add(b);});
+  g.add(box(0.04,0.03,0.5,seatAcc,x+0.12,y+0.17,z), box(0.06,0.05,0.06,M.bronze,x+0.14,y+0.18,z));
+  return g;}
+(function(){const g=new T.Group(); [[16.4,0,1],[14.9,0.27,0],[14.9,-0.27,0]].forEach(([x,z,p])=>g.add(seat(x,z,p)));
+  addPart(g,'seats',[0,2.4,0]);})();
+
+/* ---- plancia ---- */
+const hudC=document.createElement('canvas'); hudC.width=512; hudC.height=256; const hudT=new T.CanvasTexture(hudC); hudT.encoding=T.sRGBEncoding;
+A.hudDraw=function(speed,label,sub,pwr){const c=hudC.getContext('2d'); c.fillStyle='#071014'; c.fillRect(0,0,512,256);
+  c.fillStyle='#16313b'; c.fillRect(0,0,512,38); c.fillStyle='#8fd4e6'; c.font='600 22px "Space Grotesk",Inter,Arial,sans-serif'; c.textBaseline='middle'; c.fillText(label,16,20);
+  c.textAlign='right'; c.fillStyle='#e6b36e'; c.fillText(sub,496,20); c.textAlign='left';
+  const sp=String(Math.round(speed)); c.fillStyle='#ffffff'; c.font='700 112px "Space Grotesk",Inter,Arial,sans-serif'; c.textBaseline='alphabetic'; c.fillText(sp,20,170);
+  const sw=c.measureText(sp).width; c.fillStyle='#8fd4e6'; c.font='500 28px Inter,Arial,sans-serif'; c.fillText('km/h',20+sw+12,170);
+  c.fillStyle='#16313b'; c.fillRect(20,196,472,16); c.fillStyle='#e6b36e'; c.fillRect(20,196,472*clamp(pwr,0,1),16);
+  c.fillStyle='#8fd4e6'; c.font='500 18px Inter,Arial,sans-serif'; c.fillText('POTENZA  '+Math.round(pwr*1100*2)+' kW',20,238);
+  hudT.needsUpdate=true;};
+A.hudDraw(0,'ORMEGGIO','H₂ · batteria',0);
+(function(){const g=new T.Group();
+  // cofano basso davanti ai piedi e due montanti
+  g.add(rbox(0.38,0.34,0.9,0.07,M.fcBody,17.0,CKY+0.2,0));
+  [-0.3,0.3].forEach(z=>g.add(box(0.03,0.5,0.03,M.carbonS,16.86,CKY+0.55,z)));
+  // barra portaschermi con schermo principale (stato) e due laterali
+  const bar=rbox(0.08,0.24,0.84,0.05,M.black,16.86,CKY+0.85,0); g.add(bar);
+  const scr=new T.Mesh(new T.PlaneGeometry(0.44,0.2),new T.MeshBasicMaterial({map:hudT,toneMapped:false})); scr.position.set(16.815,CKY+0.85,0); scr.rotation.y=-PI/2; g.add(scr);
+  [-0.31,0.31].forEach(z=>{const s2=new T.Mesh(new T.PlaneGeometry(0.14,0.16),new T.MeshBasicMaterial({color:0x0f2a33,toneMapped:false})); s2.position.set(16.812,CKY+0.85,z); s2.rotation.y=-PI/2; g.add(s2);});
+  // combinatore HUD (vetro) sopra la barra
+  const hud=new T.Mesh(new T.PlaneGeometry(0.34,0.14),mat(0x88d4e6,.05,.1,{transparent:true,opacity:.35,side:T.DoubleSide,depthWrite:false})); hud.position.set(16.8,CKY+1.05,0); hud.rotation.set(0,-PI/2,0); hud.rotateX(-0.5); g.add(hud);
+  // sidestick e manetta
+  g.add(cylY(0.016,0.2,M.black,16.5,CKY+0.4,0.33,10), rbox(0.05,0.09,0.04,0.02,M.black,16.5,CKY+0.52,0.33));
+  g.add(box(0.2,0.03,0.07,M.black,16.5,CKY+0.32,-0.33), box(0.03,0.16,0.04,M.bronze,16.48,CKY+0.4,-0.33));
+  // pedaliera di emergenza
+  g.add(rbox(0.14,0.04,0.3,0.02,M.rubber,17.05,CKY+0.14,0).rotateZ(-0.5));
+  addPart(g,'dash',[1.4,3.0,0]);})();
+
+/* ---- cellula di sopravvivenza ---- */
+(function(){const g=new T.Group(), r=0.017;
+  const T3=(p)=>tube(p,r,M.carbonS,Math.max(20,p.length*14));
+  const hoop=(x,hw,h)=>T3([[x,CKY+0.05,-hw],[x,CKY+h*0.6,-hw],[x,CKY+h*0.92,-hw*0.5],[x,CKY+h,0],[x,CKY+h*0.92,hw*0.5],[x,CKY+h*0.6,hw],[x,CKY+0.05,hw]]);
+  g.add(hoop(14.28,0.56,1.05), hoop(15.5,0.62,1.2), hoop(17.0,0.4,0.6));
+  [-1,1].forEach(s=>{
+    g.add(T3([[14.28,CKY+0.3,0.56*s],[15.5,CKY+0.32,0.62*s],[16.4,CKY+0.3,0.6*s],[17.04,CKY+0.28,0.44*s]]));
+    g.add(T3([[14.28,CKY+1.05*0.6,0.56*s],[15.5,CKY+1.2*0.6,0.62*s],[17.04,CKY+0.42,0.44*s]]));
+    g.add(T3([[14.28,CKY+0.05,0.56*s],[15.5,CKY+0.62,0.62*s]]));
+    g.add(T3([[15.5,CKY+0.05,0.62*s],[16.4,CKY+0.3,0.6*s]]));
+  });
+  g.add(T3([[14.28,CKY+1.05,0],[15.5,CKY+1.2,0],[16.4,CKY+1.12,0],[17.04,CKY+0.7,0]]));
+  // piastra di rinforzo sotto i sedili
+  g.add(bx(14.1,16.9,CKY,CKY+0.03,-0.58,0.58,M.carbonS));
+  // estintore (dotazione di sicurezza) e maniglia di sgancio
+  g.add(cylX(0.045,0.28,M.red,14.5,CKY+0.1,0.5,14), box(0.12,0.03,0.05,M.yellow,15.35,CKY+0.95,0.62));
+  addPart(g,'cage',[0,2.9,0]);})();
+})();
+</script>
+<script>
+/* ===== Propulsione, energia, pod, impianti e dotazioni ===== */
+(function(){
+const A=window.AL, {T,V,PI,clamp,lerp,sstep,M,mesh,box,cylX,cylY,sph,capsuleX,rbox,tube,loft,fan,addPart,boat,scene}=A;
+const {HZ}=A.GEO, {hbAt,ydAt}=A.hullY;
+const mat=(c,r,m,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r==null?.6:r,metalness:m||0},o||{}));
+const bx=(x0,x1,y0,y1,z0,z1,m)=>box(x1-x0,y1-y0,z1-z0,m,(x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+const anim=A.anim=A.anim||{}; anim.props=[]; anim.rudders=[]; anim.interceptors=[]; anim.flaps=[]; anim.pods=[]; anim.podProps=[];
+const finned=mat(0x4a525a,.5,.6), motorBlue=mat(0x2e5f86,.4,.55), copperM=M.copper;
+
+/* ---- elica di superficie a 5 pale ---- */
+function bladeGeo(R,rh,P,chordK){const NR=9,NC=7,rings=[];
+  for(let i=0;i<=NR;i++){const t=i/NR, r=lerp(rh*0.95,R,t);
+    const c=R*chordK*(0.45+0.55*Math.sin(PI*(0.08+0.84*t)))*(1-0.3*t*t), beta=Math.atan2(P,2*PI*r), th=0.085*c*(1-0.55*t);
+    const sec=[]; for(let j=0;j<NC;j++){const s=j/(NC-1); sec.push([(s-0.5)*c,th*4*s*(1-s)]);}
+    for(let j=1;j<NC-1;j++){const s=1-j/(NC-1); sec.push([(s-0.5)*c,-th*0.3*4*s*(1-s)]);}
+    rings.push(sec.map(([u,v])=>V(-u*Math.sin(beta)+v*Math.cos(beta),r,u*Math.cos(beta)+v*Math.sin(beta))));}
+  const g=loft(rings,true); return g;}
+function makeProp(R,rh,P,n,chordK,hubLen){const g=new T.Group(), bg=bladeGeo(R,rh,P,chordK);
+  for(let k=0;k<n;k++){const b=mesh(bg,M.bronze); b.rotation.x=k*2*PI/n; g.add(b);}
+  g.add(cylX(rh,hubLen,M.bronze,0,0,0,24), sph(rh,M.bronze,-hubLen/2,0,0,18,12), cylX(rh*0.72,0.03,M.steel,hubLen/2+0.02,0,0,16));
+  return g;}
+
+function buildSide(k){
+  const sg=k==='s'?1:-1, zc=sg*HZ, Z=z=>zc+sg*z;
+  const out={};
+
+  /* motore + inverter */
+  { const g=new T.Group();
+    g.add(cylX(0.27,1.0,motorBlue,2.0,0.5,zc,32));
+    for(let i=0;i<9;i++)g.add(cylX(0.285,0.022,finned,1.6+i*0.1,0.5,zc,32));
+    g.add(cylX(0.21,0.07,M.steel,2.54,0.5,zc,24), cylX(0.19,0.06,M.steel,1.46,0.5,zc,24));
+    g.add(rbox(0.28,0.1,0.24,0.03,M.black,2.1,0.8,zc), box(0.1,0.02,0.1,M.orange,2.1,0.865,zc));
+    g.add(bx(1.7,2.3,0.16,0.2,zc-0.26,zc+0.26,M.alu)); // piastra di base
+    // inverter al carburo di silicio con alette
+    g.add(rbox(0.5,0.4,0.7,0.04,M.fcBody,2.92,0.46,zc));
+    for(let i=0;i<9;i++)g.add(bx(2.7+i*0.05,2.72+i*0.05,0.66,0.76,zc-0.32,zc+0.32,M.alu));
+    g.add(bx(2.66,2.675,0.32,0.46,zc-0.2,zc+0.2,M.orange));
+    [-0.15,0,0.15].forEach(dz=>g.add(tube([[2.66,0.5,zc+dz],[2.58,0.54,zc+dz*0.8],[2.5,0.55,zc+dz*0.5]],0.02,M.orange,10)));
+    addPart(g,'motor_'+k,[-0.4,1.6,sg*1.9]); out.motor=g; }
+
+  /* riduttore e asse */
+  { const g=new T.Group();
+    g.add(cylX(0.2,0.3,M.alu,1.3,0.43,zc,28), cylX(0.24,0.03,M.steel,1.47,0.43,zc,28), cylX(0.17,0.2,M.fcBody,1.2,0.4,zc,24));
+    g.add(bx(1.1,1.5,0.17,0.24,zc-0.3,zc+0.3,M.alu));
+    const shaft=tube([[1.12,0.4,zc],[0.82,0.3,zc],[0.5,0.19,zc]],0.045,M.steel,16); g.add(shaft);
+    g.add(cylX(0.075,0.1,M.bronze,0.82,0.3,zc,16)); // tenuta allo specchio di poppa
+    g.add(rbox(0.12,0.14,0.2,0.03,M.black,0.66,0.1,zc)); // cuscinetto reggispinta/staffa
+    addPart(g,'gear_'+k,[-0.9,1.0,sg*1.9]); }
+
+  /* elica di superficie (ruota) */
+  { const g=new T.Group(), spin=makeProp(0.5,0.095,1.1,5,0.4,0.3); spin.position.set(0.4,0.18,zc); g.add(spin);
+    anim.props.push(spin); addPart(g,'prop_'+k,[-1.6,0.5,sg*1.9]); }
+
+  /* timone, interceptor, flap */
+  { const g=new T.Group();
+    const sh=new T.Shape(); sh.absellipse(0,0,0.12,0.026,0,PI*2,false);
+    const rg=new T.ExtrudeGeometry(sh,{depth:1.0,bevelEnabled:false,curveSegments:20}); rg.rotateX(-PI/2); rg.translate(-0.08,-0.38,0);
+    const rud=new T.Group(); rud.position.set(0.2,0,zc); rud.add(mesh(rg,M.steel), cylY(0.026,0.45,M.steel,0,0.82,0,12)); g.add(rud); anim.rudders.push(rud);
+    g.add(tube([[0.2,0.95,zc],[0.5,0.96,zc],[0.83,0.95,zc]],0.03,M.alu,10));
+    // interceptor: lama che scende sotto il fondo di poppa
+    const ic=new T.Group(); ic.position.set(0.84,0.17,zc); ic.add(bx(-0.012,0.012,-0.1,0.1,-0.34,0.34,M.black)); ic.add(bx(-0.03,0.04,0.1,0.18,-0.34,0.34,M.alu)); g.add(ic); anim.interceptors.push(ic);
+    // flap sul bordo di uscita del ponte-ala
+    const fl=new T.Group(); fl.position.set(3.0,1.45,0); fl.add(box(0.5,0.04,0.72,M.carbonS,-0.25,0,sg*0.43), box(0.5,0.014,0.72,M.bronze,-0.25,-0.03,sg*0.43)); g.add(fl); anim.flaps.push(fl);
+    g.add(cylX(0.016,0.78,M.steel,3.0,1.45,sg*0.43,10));
+    addPart(g,'ctl_'+k,[-2.2,0.1,sg*1.9]); }
+
+  /* pod di bassa velocità, ritraibile e orientabile */
+  { const g=new T.Group(); g.position.set(13,0,zc);
+    const open=new T.CylinderGeometry(0.42,0.42,1.25,32,1,true); const lin=mesh(open,mat(0x20262b,.55,.4,{side:T.DoubleSide}),0,0.875,0,{noShadow:true}); g.add(lin);
+    g.add(mesh(new T.TorusGeometry(0.42,0.03,10,40).rotateX(PI/2),M.alu,0,0.255,0,{noShadow:true}), cylY(0.43,0.04,M.carbonS,0,1.52,0,32));
+    g.add(cylY(0.2,0.22,M.fcBody,0,1.34,0,28), cylY(0.11,0.12,M.steel,0,1.1,0.0,20));
+    const lift=new T.Group(); g.add(lift); const az=new T.Group(); lift.add(az);
+    // gamba profilata, corpo del motore, ugello e elica a 4 pale
+    const leg=rbox(0.32,0.95,0.1,0.05,M.alu,0,0.46,0); az.add(leg);
+    az.add(capsuleX(0.11,0.34,M.fcBody,0.02,0,0), cylX(0.205,0.24,mat(0x2b3238,.4,.7,{side:T.DoubleSide}),-0.28,0,0,28));
+    az.add(mesh(new T.TorusGeometry(0.205,0.018,8,30).rotateY(PI/2),M.alu,-0.4,0,0,{noShadow:true}));
+    const pp=makeProp(0.19,0.04,0.25,4,0.55,0.12); pp.position.set(-0.26,0,0); az.add(pp);
+    anim.pods.push({lift,az,sg}); anim.podProps.push(pp);
+    lift.userData.dep=0; addPart(g,'pod_'+k,[0.2,-1.7,sg*1.9]); }
+
+  /* celle a combustibile */
+  { const g=new T.Group();
+    g.add(rbox(1.3,0.7,0.8,0.05,M.fcBody,3.95,0.55,zc));
+    for(let i=0;i<22;i++)g.add(bx(3.35+i*0.055,3.375+i*0.055,0.22,0.88,zc-0.405,zc+0.405,M.plate));
+    g.add(rbox(0.06,0.74,0.84,0.02,M.steel,3.28,0.55,zc), rbox(0.06,0.74,0.84,0.02,M.steel,4.62,0.55,zc));
+    g.add(cylX(0.1,0.34,M.alu,3.52,0.98,zc-0.18,18), cylX(0.09,0.3,M.white,3.9,0.98,zc+0.18,18)); // umidificatore e separatore d'acqua
+    g.add(cylX(0.11,0.26,M.black,3.05,0.55,zc+0.25,24), sph(0.13,M.alu,3.15,0.55,zc+0.25,18,12)); // compressore d'aria
+    g.add(cylX(0.06,0.16,M.cyan,4.05,0.3,zc-0.46,14)); // pompa del refrigerante
+    g.add(tube([[3.28,0.4,zc],[2.3,0.34,zc-0.2],[1.4,0.3,zc-0.2],[0.88,0.28,zc-0.2]],0.03,M.cyan,22)); // scarico acqua verso poppa
+    g.add(box(0.1,0.1,0.12,M.yellow,4.3,0.98,zc+0.3), box(0.12,0.02,0.07,M.led,4.3,1.04,zc+0.3)); // sensore H2 / spia
+    g.add(rbox(0.3,0.04,0.7,0.02,M.orange,3.95,0.915,zc).rotateZ(0));
+    addPart(g,'fc_'+k,[0,2.2,sg*1.9]); }
+
+  /* serbatoi di idrogeno */
+  { const g=new T.Group();
+    [-0.27,0.27].forEach(dz=>{const z=zc+dz; g.add(capsuleX(0.25,0.9,M.tank,5.45,0.75,z));
+      [5.0,5.45,5.9].forEach(x=>g.add(cylX(0.258,0.035,M.alu,x,0.75,z,28)));
+      g.add(cylX(0.05,0.08,M.steel,4.7,0.75,z,12), cylX(0.03,0.12,M.steel,6.16,0.75,z,10), box(0.06,0.06,0.08,M.red,4.66,0.84,z));});
+    g.add(tube([[4.72,0.75,zc-0.27],[4.66,0.75,zc],[4.66,0.75,zc+0.27]],0.018,M.blue,14), tube([[4.66,0.75,zc],[4.62,0.6,zc]],0.018,M.blue,6));
+    g.add(tube([[6.16,0.75,zc+0.27*sg],[6.3,0.95,zc+0.27*sg],[6.6,1.25,zc+0.27*sg],[6.6,1.54,Z(0.3)-zc+zc]],0.016,M.blue,24)); // linea di rifornimento
+    g.add(tube([[5.9,1.0,zc+0.28*sg],[5.9,1.3,zc+0.28*sg],[5.9,1.57,zc+0.28*sg]],0.016,M.blue,12)); // sfiato verso il ponte
+    g.add(box(0.07,0.07,0.1,M.yellow,5.45,1.04,zc));
+    addPart(g,'h2_'+k,[0.5,2.8,sg*1.9]); }
+
+  /* batteria */
+  { const g=new T.Group();
+    [[6.2,7.12],[7.18,8.1]].forEach(([a,b])=>g.add(rbox(b-a,0.6,0.96,0.03,M.batt,(a+b)/2,0.66,zc)));
+    g.add(bx(7.12,7.18,0.4,0.9,zc-0.44,zc+0.44,M.cyan));
+    [6.5,6.9,7.4,7.8].forEach(x=>g.add(bx(x-0.012,x+0.012,0.34,0.97,zc-0.49,zc+0.49,M.alu)));
+    g.add(rbox(0.16,0.14,0.2,0.03,M.orange,6.5,1.0,zc+0.2)); // BMS e contattori
+    g.add(cylY(0.025,0.3,M.cyan,8.1,0.5,zc-0.3,10), cylX(0.02,0.6,M.cyan,8.06,0.34,zc,10));
+    g.add(rbox(0.18,0.05,0.18,0.02,M.led,7.65,0.975,zc-0.25));
+    addPart(g,'bat_'+k,[1.0,3.4,sg*1.9]); }
+  return out;
+}
+buildSide('s'); buildSide('p');
+
+/* ---- cavi e tubazioni ---- */
+(function(){const g=new T.Group();
+  [1,-1].forEach(sg=>{const zc=sg*HZ;
+    g.add(tube([[6.25,0.96,zc+0.2],[6.25,1.18,zc+0.2],[4.6,1.18,zc+0.2],[3.1,1.18,zc+0.2],[2.95,0.9,zc+0.2],[2.95,0.72,zc+0.2]],0.026,M.orange,40));
+    g.add(tube([[4.0,0.92,zc-0.2],[4.0,1.24,zc-0.2],[3.05,1.24,zc-0.2],[3.05,0.72,zc-0.2]],0.026,M.orange,26));
+    g.add(tube([[8.1,0.9,zc+0.1],[8.5,1.22,zc+0.1],[12.7,1.22,zc+0.1],[13,1.45,zc+0.1]],0.024,M.orange,40)); // verso il pod
+    g.add(tube([[2.2,0.3,zc+0.46],[3.2,0.28,zc+0.46],[7.0,0.28,zc+0.46],[9.4,0.24,zc+0.1]],0.017,M.cyan,40)); // raffreddamento
+    g.add(tube([[2.2,0.3,zc+0.46],[2.2,0.48,zc+0.3]],0.017,M.cyan,8), tube([[7.0,0.28,zc+0.46],[7.0,0.36,zc+0.4]],0.017,M.cyan,8));
+    g.add(bx(9.2,10.0,0.17,0.2,zc-0.14,zc+0.14,M.alu)); for(let i=0;i<8;i++)g.add(bx(9.22+i*0.1,9.235+i*0.1,0.14,0.17,zc-0.13,zc+0.13,M.alu)); // scambiatore a chiglia
+  });
+  // collegamento tra gli scafi dentro il ponte-ala, con scatola del bus DC
+  g.add(tube([[3.6,1.2,HZ+0.2],[3.6,1.45,1.5],[3.6,1.45,0.2]],0.03,M.orange,22), tube([[3.6,1.45,-0.2],[3.6,1.45,-1.5],[3.6,1.2,-HZ-0.2]],0.03,M.orange,22));
+  g.add(rbox(0.36,0.2,0.4,0.03,M.orange,3.6,1.45,0), box(0.2,0.02,0.2,M.led,3.6,1.56,0));
+  g.add(tube([[3.6,1.45,0.2],[4.2,1.45,0.5],[4.5,1.45,0.9]],0.02,M.orange,14)); g.add(rbox(0.3,0.16,0.3,0.03,M.fcBody,4.5,1.45,1.1)); // convertitore per i servizi di bordo
+  g.add(tube([[3.6,1.45,-0.2],[4.2,1.45,-0.5],[4.5,1.45,-0.9]],0.02,M.orange,14)); g.add(rbox(0.3,0.16,0.3,0.03,M.fcBody,4.5,1.45,-1.1)); // regolatore dei pannelli solari
+  g.add(tube([[4.5,1.52,1.1],[4.9,1.62,1.35],[4.9,2.4,1.44]],0.018,M.orange,14));
+  addPart(g,'cables',[0,-0.8,0]);})();
+
+/* ---- albero radar retrattile ---- */
+(function(){const A_=A.shell; const g=new T.Group(), y0=A_.roofY(8.4,0)+0.02; g.position.set(8.4,y0,0);
+  g.add(mesh(new T.CylinderGeometry(0.16,0.16,0.03,24),M.black,0,0.0,0,{noShadow:true}));
+  const up=new T.Group(); g.add(up);
+  up.add(cylY(0.04,0.8,M.alu,0,0.4,0,14), cylY(0.03,0.45,M.steel,0,1.0,0,12));
+  const rot=new T.Group(); rot.position.set(0,1.27,0); rot.add(rbox(0.7,0.06,0.09,0.02,M.white,0,0,0), cylY(0.03,0.07,M.black,0,-0.04,0,10)); up.add(rot); anim.radar=rot;
+  up.add(cylY(0.01,0.9,M.steel,0.1,1.2,0.12,6), sph(0.1,M.white,-0.1,0.88,-0.14,18,12), box(0.1,0.05,0.04,M.red,0,1.3,0.0));
+  anim.mast=up; addPart(g,'mast',[0,6,0]);})();
+
+/* ---- sensori di prua ---- */
+(function(){const S=A.shell, g=new T.Group();
+  const x=18.05, y=S.roofY(x,0);
+  g.add(cylY(0.07,0.05,M.black,x,y+0.02,0,24), cylY(0.055,0.08,mat(0x20262b,.15,.6),x,y+0.085,0,24), cylY(0.03,0.01,M.led,x,y+0.13,0,12));
+  g.add(rbox(0.04,0.1,0.34,0.02,M.black,x+0.14,y+0.01,0));
+  [-0.12,0.12].forEach(z=>g.add(sph(0.025,mat(0x0a1a28,.05,.8),x+0.18,y+0.03,z,10,8)));
+  addPart(g,'lidar',[1.4,2.2,0]);})();
+
+/* ---- luci di navigazione ---- */
+(function(){const g=new T.Group(), h=A.hullY;
+  [[1,M.ledG],[-1,M.ledR]].forEach(([sg,m])=>{const x=16.8, z=sg*(HZ+h.hbAt(x)*0.85); g.add(sph(0.055,m,x,ydAt(x)+0.07,z,12,8), cylY(0.035,0.08,M.black,x,ydAt(x)+0.02,z,10));});
+  const S=A.shell, mx=13.6; g.add(cylY(0.012,0.2,M.steel,mx,S.roofY(mx,0)+0.1,0,8), sph(0.045,M.led,mx,S.roofY(mx,0)+0.22,0,12,8));
+  [[1],[-1]].forEach(([sg])=>g.add(sph(0.04,M.led,0.83,1.28,sg*HZ,10,8)));
+  addPart(g,'lights',[0,3.0,0]);})();
+})();
+</script>
+<script>
+/* ===== Interfaccia: camera, stati, selezione, spaccato, esploso, etichette ===== */
+(function(){
+const A=window.AL; if(!A||!A.scene)return;
+const {T,$,$$,PI,clamp,lerp,V,renderer,scene,camera,pose,boat,PARTS,LAYERS,LAYER_DEF,M,shellMats,stage,canvas}=A;
+const W=A.world, anim=A.anim, INFO=A.INFO;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=(n,d)=>{ const s=Number(n).toLocaleString('it-IT',{minimumFractionDigits:d||0,maximumFractionDigits:d||0,useGrouping:false}); const [i,f]=s.split(','); return i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(f?','+f:''); };
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const S={mode:'moor',xray:false,dims:false,labels:false,water:true,exp:0,sel:null,iso:false,spin:false,view:'persp'};
+
+/* ---------- misure del modello e dati ---------- */
+const mastUp=anim.mast, canopy=anim.canopy;
+function measure(){
+  const m0=mastUp.position.y, c0=canopy.rotation.z; mastUp.position.y=-1.5; canopy.rotation.z=0;
+  anim.pods.forEach(p=>p.lift.userData.y0=p.lift.position.y); anim.pods.forEach(p=>p.lift.position.y=0.55);
+  boat.updateMatrixWorld(true);
+  const b=new T.Box3(); PARTS.forEach(p=>{ if(['mast'].includes(p.id))return; b.expandByObject(p.group); });
+  mastUp.position.y=m0; canopy.rotation.z=c0; anim.pods.forEach(p=>p.lift.position.y=p.lift.userData.y0);
+  return b;}
+// stato iniziale per la misura (a riposo, pod ritratti)
+anim.pods.forEach(p=>p.lift.position.y=0.55);
+const BB=measure();
+const mass=PARTS.reduce((s,p)=>s+p.mass,0)+A.EXTRA.reduce((s,p)=>s+p.mass,0);
+const lcg=(PARTS.reduce((s,p)=>s+p.mass*p.x,0)+A.EXTRA.reduce((s,p)=>s+p.mass*p.x,0))/mass;
+let tris=0; boat.traverse(o=>{ if(o.isMesh&&o.geometry){const g=o.geometry; tris+=(g.index?g.index.count:g.attributes.position.count)/3;} });
+A.DATA={length:BB.max.x-BB.min.x,beam:BB.max.z-BB.min.z,height:BB.max.y,mass,lcg,tris};
+
+/* ---------- camera ---------- */
+const cam={az:35*PI/180,el:20*PI/180,r:36,t:V(9.5,1.4,0)}; let tw=null;
+function place(){ const c=Math.cos(cam.el); camera.position.set(cam.t.x+cam.r*c*Math.cos(cam.az),cam.t.y+cam.r*Math.sin(cam.el),cam.t.z+cam.r*c*Math.sin(cam.az)); camera.lookAt(cam.t); }
+function size(){const w=stage.clientWidth||800,h=stage.clientHeight||500; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();}
+function fit(view){ // distanza per inquadrare la barca con il campo visivo attuale
+  const asp=camera.aspect, vt=Math.tan(camera.fov*PI/360), ht=vt*asp;
+  const need=(hw,hh,depth)=>Math.max(hw/ht,hh/vt)+depth;
+  if(view==='side') return need(10.6,3.4,3.5);
+  if(view==='top') return need(10.6,3.4,2);
+  if(view==='front'||view==='rear') return need(3.2,2.9,9.5);
+  return need(10.8,4.6,3.2)*1.02;}
+const VIEWS={persp:{az:35,el:20,t:[9.5,1.5,0]},side:{az:90,el:2,t:[9.5,1.7,0]},top:{az:90,el:89,t:[9.5,1.0,0]},front:{az:0,el:3,t:[9.5,1.9,0]},rear:{az:180,el:3,t:[9.5,1.9,0]}};
+function norm(a){while(a>PI)a-=2*PI; while(a<-PI)a+=2*PI; return a;}
+function go(to,dur){ const from={az:cam.az,el:cam.el,r:cam.r,t:cam.t.clone()}; to.az=from.az+norm(to.az-from.az);
+  if(reduce||dur===0){cam.az=to.az;cam.el=to.el;cam.r=to.r;cam.t.copy(to.t);tw=null;return;}
+  tw={t0:performance.now(),dur:dur||800,from,to};}
+function setView(v){ const d=VIEWS[v]; if(!d)return; S.view=v; $$('#viewbar [data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
+  go({az:d.az*PI/180,el:d.el*PI/180,r:fit(v),t:V(...d.t)}); }
+function userMoved(){ tw=null; if(S.view){S.view=null; $$('#viewbar [data-view]').forEach(b=>b.setAttribute('aria-pressed','false'));} }
+
+/* ---------- ingressi: trascinamento, rotella, tocco, tastiera ---------- */
+stage.tabIndex=0; stage.setAttribute('role','application');
+const ptr=new Map(); let drag=null, pinch=null;
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+stage.addEventListener('pointerdown',e=>{ if(e.target.closest('.chip,.readout'))return; stage.setPointerCapture(e.pointerId); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  drag={x:e.clientX,y:e.clientY,moved:0,pan:e.button===2||e.shiftKey,id:e.pointerId,start:{x:e.clientX,y:e.clientY}}; stage.classList.add('drag'); hideTip();
+  if(ptr.size===2){const [a,b]=[...ptr.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),mx:(a.x+b.x)/2,my:(a.y+b.y)/2};} });
+stage.addEventListener('pointermove',e=>{
+  if(ptr.has(e.pointerId))ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptr.size>=2){const [a,b]=[...ptr.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y), mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    cam.r=clamp(cam.r*pinch.d/Math.max(d,1),3,90); panBy(mx-pinch.mx,my-pinch.my); pinch={d,mx,my}; userMoved(); drag&&(drag.moved=99); return;}
+  if(drag&&e.pointerId===drag.id){ const dx=e.clientX-drag.x, dy=e.clientY-drag.y; drag.x=e.clientX; drag.y=e.clientY; drag.moved+=Math.abs(dx)+Math.abs(dy);
+    if(drag.moved>4){ userMoved(); if(drag.pan)panBy(dx,dy); else{cam.az-=dx*0.006; cam.el=clamp(cam.el+dy*0.006,-0.2,1.553);} } return; }
+  hover(e); });
+function panBy(dx,dy){ const h=stage.clientHeight||500, k=2*cam.r*Math.tan(camera.fov*PI/360)/h; const r=V(),u=V(); camera.updateMatrixWorld(); r.setFromMatrixColumn(camera.matrixWorld,0); u.setFromMatrixColumn(camera.matrixWorld,1);
+  cam.t.addScaledVector(r,-dx*k).addScaledVector(u,dy*k); cam.t.x=clamp(cam.t.x,-4,24); cam.t.y=clamp(cam.t.y,-3,8); cam.t.z=clamp(cam.t.z,-8,8); }
+const endPtr=e=>{ const was=drag&&e.pointerId===drag.id; ptr.delete(e.pointerId); if(ptr.size<2)pinch=null;
+  if(was){ const moved=drag.moved; drag=null; stage.classList.remove('drag'); if(moved<=4&&e.type==='pointerup'&&!e.target.closest('.chip,.readout')){ const r=canvas.getBoundingClientRect(); pick(e.clientX-r.left,e.clientY-r.top,true); } } };
+stage.addEventListener('pointerup',endPtr); stage.addEventListener('pointercancel',endPtr);
+stage.addEventListener('pointerleave',()=>hideTip());
+stage.addEventListener('wheel',e=>{ e.preventDefault(); userMoved(); cam.r=clamp(cam.r*Math.exp(e.deltaY*0.0012),3,90); },{passive:false});
+stage.addEventListener('dblclick',e=>{ if(e.target.closest('.chip,.readout'))return; setView('persp'); });
+stage.addEventListener('keydown',e=>{ const k=e.key; let h=true;
+  if(k==='ArrowLeft')cam.az+=0.08; else if(k==='ArrowRight')cam.az-=0.08; else if(k==='ArrowUp')cam.el=clamp(cam.el+0.06,-0.2,1.553); else if(k==='ArrowDown')cam.el=clamp(cam.el-0.06,-0.2,1.553);
+  else if(k==='+'||k==='=')cam.r=clamp(cam.r*0.9,3,90); else if(k==='-'||k==='_')cam.r=clamp(cam.r/0.9,3,90); else if(k==='Escape')select(null); else h=false;
+  if(h){e.preventDefault(); userMoved();} });
+$$('#viewbar [data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('#b-spin').addEventListener('click',e=>{ S.spin=!S.spin; e.currentTarget.setAttribute('aria-pressed',String(S.spin)); });
+
+/* ---------- selezione e indicazioni a comparsa ---------- */
+const pickables=[]; PARTS.forEach(p=>p.group.traverse(o=>{ if(o.isMesh&&!o.userData.nopick)pickables.push({o,p}); }));
+const ray=new T.Raycaster(), ndc=new T.Vector2(), tip=$('#tip');
+function vis(o){ while(o&&o!==scene){ if(!o.visible)return false; o=o.parent; } return true; }
+function pickAt(x,y){ const w=canvas.clientWidth,h=canvas.clientHeight; ndc.set(x/w*2-1,-(y/h)*2+1); ray.setFromCamera(ndc,camera);
+  const list=[]; for(const it of pickables){ const o=it.o; if(S.xray&&(o.userData.shell||o.userData.xhide))continue; if(!vis(o))continue; list.push(o); }
+  const hits=ray.intersectObjects(list,false); let glass=null;
+  for(const h of hits){ if(h.object.userData.glass){ glass=glass||h; continue; } return partOf(h.object); }
+  return glass?partOf(glass.object):null; }
+function partOf(o){ while(o){ if(o.userData&&o.userData.meta)return o.userData.meta; o=o.parent; } return null; }
+let hoverPart=null, hoverRaf=0;
+function hover(e){ if(hoverRaf)return; hoverRaf=requestAnimationFrame(()=>{ hoverRaf=0; if(drag)return; const r=canvas.getBoundingClientRect(); const x=e.clientX-r.left,y=e.clientY-r.top;
+  const p=pickAt(x,y); hoverPart=p; stage.style.cursor=p?'pointer':''; if(p){ tip.textContent=p.name+' · '+fmt(p.mass)+' kg'; tip.style.left=x+'px'; tip.style.top=y+'px'; tip.classList.add('on'); } else hideTip(); }); }
+function hideTip(){ tip.classList.remove('on'); }
+function pick(x,y,fromClick){ const p=pickAt(x,y); if(p)select(p,false); else if(fromClick)select(null); }
+
+const selBox=new T.Box3Helper(new T.Box3(),0xe2a766); selBox.material.depthTest=false; selBox.material.transparent=true; selBox.renderOrder=20; selBox.visible=false; scene.add(selBox);
+const ghostCache=new Map(), saved=new Map();
+function ghostOf(m){ let g=ghostCache.get(m); if(!g){ g=m.clone(); g.transparent=true; g.opacity=Math.min(m.opacity==null?1:m.opacity,0.09); g.depthWrite=false; if(g.map)g.map=null; g.envMapIntensity=.3; if(g.clearcoat!=null)g.clearcoat=0; ghostCache.set(m,g);} return g; }
+function applyGhost(){ PARTS.forEach(p=>p.group.traverse(o=>{ if(!o.isMesh)return;
+  if(S.iso&&S.sel&&p!==S.sel){ if(!saved.has(o)){saved.set(o,o.material); o.material=ghostOf(o.material);} } else if(saved.has(o)){ o.material=saved.get(o); saved.delete(o); } })); }
+const HIDDEN_IDS=['motor_s','motor_p','fc_s','fc_p','h2_s','h2_p','bat_s','bat_p','pod_s','pod_p','cables','water','bed','galley','bath','lounge','gear_s','gear_p'];
+
+function select(p,frame){ S.sel=p; if(!p){ S.iso=false; selBox.visible=false; } else { selBox.visible=true; if(HIDDEN_IDS.includes(p.id)&&!S.xray&&!S.iso)setXray(true,true); if(!LAYERS[p.layer].on)setLayer(p.layer,true); }
+  applyGhost(); renderCard(); markList(); if(p&&frame)frameOn(p); }
+function frameOn(p){ boat.updateMatrixWorld(true); const b=new T.Box3().setFromObject(p.group); if(b.isEmpty())return; const c=b.getCenter(V()), s=b.getSize(V()); const rad=Math.max(s.length()*0.5,0.4);
+  const r=clamp(rad/Math.tan(camera.fov*PI/360)*1.35+1.5,3.5,70); S.view=null; $$('#viewbar [data-view]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  go({az:cam.az,el:Math.max(cam.el,0.28),r,t:c}); }
+
+/* ---------- scheda del componente ---------- */
+const card=$('#card');
+function renderCard(){ const p=S.sel; card.textContent='';
+  if(!p){ card.className='card empty'; card.textContent='Tocca un componente nel modello, o scegline uno dall\'elenco, per vedere massa, posizione e specifiche.'; return; }
+  card.className='card'; const el=(t,c,x)=>{const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e;};
+  card.append(el('h3',0,p.name), el('span','tag',LAYERS[p.layer].name), el('p',0,p.desc));
+  const dl=el('dl'); const row=(k,v)=>{dl.append(el('dt',0,k),el('dd',0,v));};
+  row('Massa',fmt(p.mass)+' kg'); row('Posizione',fmt(p.x,1)+' m dalla poppa'); (p.specs||[]).forEach(([k,v])=>row(k,v)); card.append(dl);
+  const bar=el('div'); bar.style.cssText='display:flex;gap:6px;margin-top:12px;flex-wrap:wrap';
+  const b1=el('button','chip','Inquadra'); b1.onclick=()=>frameOn(p);
+  const b2=el('button','chip',S.iso?'Mostra tutto':'Isola'); b2.setAttribute('aria-pressed',String(S.iso)); b2.onclick=()=>{ S.iso=!S.iso; applyGhost(); renderCard(); };
+  const b3=el('button','chip','Deseleziona'); b3.onclick=()=>select(null); bar.append(b1,b2,b3); card.append(bar); }
+
+/* ---------- livelli ed elenco componenti ---------- */
+function setLayer(k,on){ LAYERS[k].on=on; LAYERS[k].groups.forEach(g=>g.visible=on); const i=$('#ly-'+k); if(i)i.checked=on; if(!on&&S.sel&&S.sel.layer===k)select(null); }
+(function(){ const box=$('#layers'); LAYER_DEF.forEach(([k,name,col])=>{ const l=document.createElement('label'); const i=document.createElement('input'); i.type='checkbox'; i.checked=true; i.id='ly-'+k;
+  const sw=document.createElement('i'); sw.style.cssText='width:9px;height:9px;border-radius:50%;flex:none;background:'+col+';box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)'; const sp=document.createElement('span'); sp.textContent=name;
+  i.addEventListener('change',()=>setLayer(k,i.checked)); l.append(i,sw,sp); box.append(l); });
+  const by={}; PARTS.forEach(p=>(by[p.layer]=by[p.layer]||[]).push(p)); const list=$('#parts');
+  LAYER_DEF.forEach(([k,name])=>{ const arr=by[k]; if(!arr)return; const d=document.createElement('details'); const sm=document.createElement('summary'); const n=document.createElement('span'); n.textContent=name;
+    const em=document.createElement('em'); em.textContent=fmt(arr.reduce((s,p)=>s+p.mass,0))+' kg'; sm.append(n,em); d.append(sm); const ul=document.createElement('ul');
+    arr.forEach(p=>{ const li=document.createElement('li'); const b=document.createElement('button'); b.type='button'; b.dataset.id=p.id; const t=document.createElement('b'); t.style.fontWeight='500'; t.textContent=p.name;
+      const m=document.createElement('span'); m.textContent=fmt(p.mass)+' kg'; b.append(t,m); b.addEventListener('click',()=>select(p,true)); li.append(b); ul.append(li); }); d.append(ul); list.append(d); });
+  const ex=A.EXTRA[0]; const note=document.createElement('p'); note.className='note'; note.textContent='Non rappresentati in 3D: '+ex.name.toLowerCase()+' ('+fmt(ex.mass)+' kg), compresi nei totali.'; list.append(note); })();
+function markList(){ $$('#parts button').forEach(b=>{ const on=S.sel&&b.dataset.id===S.sel.id; if(on){b.setAttribute('aria-current','true'); const d=b.closest('details'); if(d)d.open=true;} else b.removeAttribute('aria-current'); }); }
+
+/* ---------- spaccato, acqua, esploso ---------- */
+const xhide=[], frames=[]; boat.traverse(o=>{ if(o.userData.xhide)xhide.push(o); if(o.userData.frames){frames.push(o);o.visible=false;} });
+const XO=new Map([[M.hull,.16],[M.deck,.2],[M.carbon,.2],[M.wing,.2],[M.shell,.12],[M.solar,.3]]);
+function setXray(on,silent){ S.xray=on; $('#t-xray').checked=on;
+  shellMats.forEach(m=>{ const b=A.shellBase.get(m); if(on){ m.transparent=true; m.opacity=XO.get(m)||.16; m.depthWrite=false; } else { m.transparent=b.t; m.opacity=b.o; m.depthWrite=b.dw; } m.needsUpdate=true; });
+  xhide.forEach(o=>o.visible=!on); frames.forEach(o=>o.visible=on); }
+function setExplode(v){ S.exp=v; $('#v-exp').textContent=Math.round(v*100)+'%'; $('#r-exp').value=Math.round(v*100);
+  PARTS.forEach(p=>p.group.position.copy(p.home).addScaledVector(p.exp,v)); if(v>0.001&&!S.xray){} }
+function setWater(on){ S.water=on; W.water.visible=on; W.far.visible=on; W.wakes.visible=on; }
+$('#t-xray').addEventListener('change',e=>setXray(e.target.checked));
+$('#t-water').addEventListener('change',e=>setWater(e.target.checked));
+$('#r-exp').addEventListener('input',e=>setExplode(+e.target.value/100));
+
+/* ---------- misure e etichette ---------- */
+const dimG=new T.Group(); dimG.visible=false; scene.add(dimG);
+const dimMat=new T.LineBasicMaterial({color:0xe2a766,depthTest:false,transparent:true}); const dimLab=[];
+function dimLine(a,b,tick,text){ const d=b.clone().sub(a).normalize(), pts=[a,b,a.clone().addScaledVector(tick,0.5),a.clone().addScaledVector(tick,-0.5),b.clone().addScaledVector(tick,0.5),b.clone().addScaledVector(tick,-0.5)];
+  const g=new T.BufferGeometry().setFromPoints([a,b,pts[2],pts[3],pts[4],pts[5]]); g.setIndex([0,1,2,3,4,5]); const l=new T.LineSegments(g,dimMat); l.renderOrder=30; dimG.add(l);
+  const lab=document.createElement('div'); lab.className='lab dim'; lab.textContent=text; lab.hidden=true; $('#labels').append(lab); dimLab.push({lab,p:a.clone().add(b).multiplyScalar(.5)}); }
+(function(){ const D=A.DATA, wl=0.6;
+  dimLine(V(0.03,wl,3.35),V(19,wl,3.35),V(0,0,0.5),fmt(D.length,1)+' m');
+  dimLine(V(-1.3,wl,-2.425),V(-1.3,wl,2.425),V(0.5,0,0),fmt(D.beam,2)+' m');
+  dimLine(V(15.55,0,-3.2),V(15.55,D.height,-3.2),V(0,0,0.5),fmt(D.height,1)+' m');
+  const g=new T.BufferGeometry().setFromPoints([V(15.55,D.height,-3.2),V(15.55,D.height,0)]); const gl=new T.Line(g,new T.LineDashedMaterial({color:0xe2a766,dashSize:.15,gapSize:.1,depthTest:false,transparent:true,opacity:.7})); gl.computeLineDistances(); gl.renderOrder=30; dimG.add(gl); })();
+$('#t-dims').addEventListener('change',e=>{ S.dims=e.target.checked; dimG.visible=S.dims; if(!S.dims)dimLab.forEach(d=>d.lab.hidden=true); });
+const sysLab=[];
+const LABEL_IDS=['hull_s','wing','shell','solar','canopy','bed','galley','bath','lounge','water','motor_s','prop_s','ctl_s','pod_s','fc_s','h2_s','bat_s','cables','mast','lidar','dash','seats'];
+$('#t-lab').addEventListener('change',e=>{ S.labels=e.target.checked; if(S.labels&&!sysLab.length){ boat.updateMatrixWorld(true);
+  LABEL_IDS.forEach(id=>{ const p=PARTS.find(q=>q.id===id); if(!p)return; const b=new T.Box3().setFromObject(p.group); const c=boat.worldToLocal(b.getCenter(V())).sub(p.group.position.clone().sub(p.home));
+    const lab=document.createElement('div'); lab.className='lab'; lab.textContent=p.name.replace(/\s*\((dritta|sinistra)\)/,''); lab.hidden=true; $('#labels').append(lab); sysLab.push({p,lab,c0:c}); }); }
+  if(!S.labels)sysLab.forEach(s=>s.lab.hidden=true); });
+
+/* ---------- stati di navigazione ---------- */
+const MODES={
+  moor:{km:0,kw:0,src:'—',lift:0,pitch:0,pods:1,mast:1,canopy:1,ic:0,flap:0,wake:0,flow:0,prop:0,podProp:0,calm:1,
+    label:'ORMEGGIO',sub:'pannelli solari',note:'Ferma all\'ormeggio. Canopy aperto, albero radar alzato, pod abbassati per le manovre. I pannelli solari ricaricano le batterie.'},
+  slow:{km:8,kw:11,src:'Pod · batteria',lift:0,pitch:0,pods:1,mast:1,canopy:0,ic:0,flap:0,wake:.2,flow:1.2,prop:0,podProp:16,calm:1,
+    label:'BASSA VELOCITÀ',sub:'pod 30 kW',note:'8 km/h con i due pod orientabili a 360°: la barca gira su se stessa e si accosta di lato. Le eliche principali sono ferme.'},
+  cruise:{km:55,kw:382,src:'Celle a combustibile',lift:.16,pitch:1.2,pods:0,mast:0,canopy:0,ic:.3,flap:.12,wake:.55,flow:6,prop:14,podProp:0,calm:.8,
+    label:'CROCIERA VELOCE',sub:'celle H₂',note:'55 km/h solo con le celle a combustibile, senza scaricare le batterie: 181 km. Pod e albero radar sono ritratti.'},
+  sprint:{km:205,kw:1853,src:'Celle + batterie',lift:.45,pitch:2.4,pods:0,mast:0,canopy:0,ic:1,flap:.34,wake:.95,flow:12,prop:38,podProp:0,calm:.5,
+    label:'SPRINT',sub:'celle + batterie',note:'205 km/h per circa 17 minuti (59 km): il ponte-ala porta il 39% del peso, gli interceptor scendono e i flap lavorano. Eliche di superficie in presa.'}};
+const cur={lift:0,pitch:0,pods:1,mast:1,canopy:1,ic:0,flap:0,wake:0,flow:0,prop:0,podProp:0,calm:1,km:0,kw:0};
+const readS=$('#r-speed'), readP=$('#r-power'), readSrc=$('#r-src');
+function setMode(k){ if(!MODES[k])return; S.mode=k; const m=MODES[k]; $$('#modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===k)));
+  $('#mode-note').textContent=m.note; readP.textContent=m.kw?fmt(m.kw)+' kW':'—'; readSrc.textContent=m.src; A.hudDraw(m.km,m.label,m.sub,m.kw/2200); if(reduce)Object.assign(cur,m); }
+$$('#modes [data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+
+/* ---------- ciclo di animazione ---------- */
+const tmp=V(), PODD=-0.32, PODR=0.55; let last=performance.now(), tAcc=0, frame=0, flow=0;
+anim.pods.forEach(p=>p.lift.position.y=PODD);
+function approach(k,g,dt,rate){ cur[k]+=(g-cur[k])*(1-Math.exp(-dt*(rate||3))); }
+function tick(now){ requestAnimationFrame(tick); const dt=Math.min(0.05,(now-last)/1000); last=now; tAcc+=dt; frame++;
+  const m=MODES[S.mode];
+  if(tw){ const k=clamp((now-tw.t0)/tw.dur,0,1), e=ease(k); cam.az=lerp(tw.from.az,tw.to.az,e); cam.el=lerp(tw.from.el,tw.to.el,e); cam.r=lerp(tw.from.r,tw.to.r,e); cam.t.lerpVectors(tw.from.t,tw.to.t,e); if(k>=1)tw=null; }
+  if(S.spin&&!drag&&!tw)cam.az+=dt*0.22;
+  ['lift','pitch','pods','mast','canopy','ic','flap','wake','calm','km','kw'].forEach(k=>approach(k,m[k]===undefined?cur[k]:m[k],dt,k==='km'||k==='kw'?2.2:2.6));
+  cur.prop+=(m.prop-cur.prop)*(1-Math.exp(-dt*1.6)); cur.podProp+=(m.podProp-cur.podProp)*(1-Math.exp(-dt*2)); cur.flow+=(m.flow-cur.flow)*(1-Math.exp(-dt*1.2));
+  // assetto: sollevamento e beccheggio attorno al baricentro
+  pose.position.set(7.8,cur.lift+(reduce?0:Math.sin(tAcc*0.9)*0.012*(1-cur.lift*1.6)),0); boat.position.set(-7.8,0,0); pose.rotation.z=cur.pitch*PI/180+(reduce?0:Math.sin(tAcc*0.7+1)*0.002); pose.rotation.x=reduce?0:Math.sin(tAcc*0.6)*0.0035*(1-cur.lift);
+  anim.props.forEach(p=>p.rotation.x+=cur.prop*dt); anim.podProps.forEach(p=>p.rotation.x+=cur.podProp*dt);
+  anim.pods.forEach((p,i)=>{ p.lift.position.y=lerp(PODR,PODD,clamp(cur.pods,0,1)); p.az.rotation.y=S.mode==='slow'?Math.sin(tAcc*0.55+i*0.8)*0.9:p.az.rotation.y*(1-Math.min(1,dt*2.5)); });
+  anim.rudders.forEach(r=>r.rotation.y=S.mode==='slow'?Math.sin(tAcc*0.8)*0.3:r.rotation.y*(1-Math.min(1,dt*3)));
+  anim.interceptors.forEach(i=>i.position.y=lerp(0.2,0.04,clamp(cur.ic,0,1)));
+  anim.flaps.forEach(f=>f.rotation.z=cur.flap);
+  mastUp.position.y=lerp(-1.5,0,clamp(cur.mast,0,1)); mastUp.visible=cur.mast>0.02; if(anim.radar)anim.radar.rotation.y+=dt*(cur.mast>0.9?3:0);
+  canopy.rotation.z=-0.26*cur.canopy;
+  // acqua e scia
+  flow+=dt*cur.flow; W.updateWater(dt,reduce?0:cur.calm,flow); W.wakeMat.uniforms.opacity.value=cur.wake; W.wakeMat.uniforms.off.value.x+=dt*cur.flow*0.09;
+  if(S.mode!=='moor'||Math.abs(cur.km)>0.5){ readS.textContent=Math.round(cur.km); } else readS.textContent=Math.round(cur.km);
+  place();
+  if(S.sel&&selBox.visible){ boat.updateMatrixWorld(true); selBox.box.setFromObject(S.sel.group); }
+  renderer.render(scene,camera);
+  labels(); }
+
+function toScreen(v,w,h){ tmp.copy(v).project(camera); return {x:(tmp.x*.5+.5)*w,y:(-tmp.y*.5+.5)*h,z:tmp.z}; }
+function labels(){ if(!S.dims&&!S.labels)return; const w=stage.clientWidth,h=stage.clientHeight;
+  if(S.dims)dimLab.forEach(d=>{ const s=toScreen(d.p,w,h); d.lab.hidden=s.z>1; d.lab.style.left=s.x+'px'; d.lab.style.top=s.y+'px'; });
+  if(S.labels){ const placed=[]; sysLab.forEach(s=>{ const on=LAYERS[s.p.layer].on; let ok=on; let sx=0,sy=0;
+    if(ok){ const v=s.c0.clone().add(s.p.group.position).sub(s.p.home); boat.localToWorld(v); const q=toScreen(v,w,h); sx=q.x; sy=q.y; ok=q.z<1&&sx>0&&sx<w&&sy>0&&sy<h;
+      if(ok){ const r={x:sx-50,y:sy-9,w:s.lab.offsetWidth||100,h:18}; for(const o of placed){ if(r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y){ok=false;break;} } if(ok)placed.push({x:sx-(s.lab.offsetWidth||100)/2,y:sy-9,w:s.lab.offsetWidth||100,h:18}); } }
+    s.lab.hidden=!ok; if(ok){ s.lab.style.left=sx+'px'; s.lab.style.top=sy+'px'; } }); } }
+
+/* ---------- dati del modello ---------- */
+(function(){ const D=A.DATA, f=$('#facts'); const rows=[['Lunghezza',fmt(D.length,1)+' m'],['Larghezza',fmt(D.beam,2)+' m'],['Altezza massima',fmt(D.height,1)+' m'],['Pescaggio a riposo','0,57 m'],
+  ['Massa totale',fmt(D.mass)+' kg'],['Baricentro',fmt(D.lcg,1)+' m dalla poppa'],['Tetto solare',fmt(A.solar.area,1)+' m²'],['Componenti',String(PARTS.length)],['Triangoli',fmt(Math.round(D.tris/1000))+' mila']];
+  rows.forEach(([k,v])=>{ const dt=document.createElement('dt'); dt.textContent=k; const dd=document.createElement('dd'); dd.textContent=v; f.append(dt,dd); }); })();
+
+/* ---------- avvio ---------- */
+new ResizeObserver(()=>{ size(); if(S.view&&!tw){ const d=VIEWS[S.view]; cam.r=fit(S.view); } }).observe(stage);
+A.applyTheme(); size(); cam.r=fit('persp'); setMode('moor'); setExplode(0); setXray(false); renderCard();
+Object.assign(cur,MODES.moor); readS.textContent='0';
+function settle(){ Object.assign(cur,MODES[S.mode]); if(tw){ const t=tw.to; cam.az=t.az; cam.el=t.el; cam.r=t.r; cam.t.copy(t.t); tw=null; } }
+window.__albatros={settle,setView,setMode,setXray,setExplode,select:id=>select(PARTS.find(p=>p.id===id)||null,true),layer:setLayer,state:S,cam,data:A.DATA,
+  parts:PARTS.map(p=>p.id),setWater,measure:()=>A.DATA};
+requestAnimationFrame(t=>{ last=t; tick(t); });
+})();
+</script>
+</body></html>
