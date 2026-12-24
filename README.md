@@ -1,0 +1,49 @@
+# Albatros 19
+
+Progetto di una barca a zero emissioni: catamarano di 19 m con celle a combustibile a idrogeno, batterie e pannelli solari, 205 km/h in sprint, tre posti e un'unità abitativa completa. Il repository contiene il progetto, il modello 3D, il video, il sito e i due giochi, con le versioni che sono state salvate durante il lavoro (vedi `VERSIONI.md`).
+
+## Cartelle
+
+| Cartella | Contenuto |
+| --- | --- |
+| `progetto/` | Il documento di progetto, esportato in Markdown |
+| `modello-3d/` | Visualizzatore 3D finale, sorgenti e prototipi del modello |
+| `video/` | Video showcase (versione completa e versione per il web) e script di montaggio |
+| `giochi/traversata/` | "Albatros 19 Traversata": guida tra le boe in cinque condizioni di mare |
+| `giochi/arcipelago/` | "Albatros 19 · Arcipelago": missioni, meteo dinamico, officina e modalità sandbox |
+| `sito/` | Il sito completo, con sorgenti e versioni pubblicate |
+| `strumenti/` | Script usati per collaudare, fotografare e verificare il lavoro |
+
+## Come si usa
+
+**Arcipelago.** Apri `giochi/arcipelago/Albatros19-Arcipelago.html` nel browser con un doppio clic. È un unico file che funziona offline e richiede WebGL.
+
+**Sito e Traversata.** Le pagine caricano il modello con `fetch`, quindi vanno servite da un piccolo server locale:
+
+```
+cd sito
+python3 -m http.server 8000
+```
+
+Poi apri `http://localhost:8000`. Lo stesso vale per `giochi/traversata/rotta.html`, che carica anche Three.js da internet.
+
+**Ricostruire Arcipelago.** `cd giochi/arcipelago && python3 build.py` unisce `src/`, il modello (`data/albatros.json`) e Three.js r128 (`vendor/three.min.js`) nel file unico.
+
+## Comandi di Arcipelago
+
+| Tasto | Azione |
+| --- | --- |
+| `W` `S` | Manetta. `S` a manetta zero fa la retromarcia lenta |
+| `A` `D` | Timone |
+| `1` `2` `3` | Manetta su pod, crociera, sprint |
+| `V` | Apre e chiude la cupola. Sopra i 40 km/h si chiude da sola |
+| `E` | Ormeggia, sotto i 6 km/h vicino al molo |
+| `C` `M` `R` | Camera (inseguimento, alto, cockpit, libera), mappa, portata del radar |
+| `N` `P` | Suono, pausa |
+| `B` | Pannello sandbox |
+
+La modalità **Sandbox** si avvia dal menu iniziale. Permette di scegliere ora e meteo, teletrasportarsi a porti, fari e isole, e attivare energia infinita, scafo indistruttibile, barca al massimo, traffico marittimo e collisioni. Non modifica la partita salvata.
+
+## Licenze
+
+Three.js è distribuito con licenza MIT. Per il resto del progetto non è ancora stata scelta una licenza.

@@ -1,0 +1,3 @@
+(()=>{const a=window.__albatros, out=[]; const rz=()=>{const c=document.querySelector('#canopy-seg [data-canopy=open]');return [a.state.mode,a.state.canopyOpen,c.getAttribute('aria-pressed'),c.disabled,document.querySelector('#canopy-note').textContent.slice(0,40)].join('|')};
+out.push(rz()); a.setMode('slow'); out.push(rz()); a.setCanopy(true); out.push(rz()); a.setMode('cruise'); out.push(rz()); a.setCanopy(true); out.push(rz()); a.setMode('moor'); a.settle(); out.push(rz());
+a.setCanopy(false); a.settle(); a.setView('persp'); a.settle(); a.cam.az=215; a.cam.el=22; a.cam.r=9; a.cam.t.set(6.5,3.6,0); return out.join('\n')+'\n'+JSON.stringify(a.measure())})()
