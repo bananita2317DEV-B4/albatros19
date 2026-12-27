@@ -1,0 +1,20 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-24T20:55:00Z" },
+  "title": "Albatros 19 poster",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1123, "h": 1587, "title": "1 · 205 km/h" },
+    "Tavola.dc.html": { "x": 1203, "y": 0, "w": 1123, "h": 1587, "title": "2 · Tavola generale" },
+    "Energia.dc.html": { "x": 2406, "y": 0, "w": 1123, "h": 1587, "title": "3 · Energia" },
+    "Casa.dc.html": { "x": 0, "y": 1707, "w": 1123, "h": 1587, "title": "4 · Una casa a bordo" },
+    "Velocita.dc.html": { "x": 1203, "y": 1707, "w": 1123, "h": 1587, "title": "5 · Cinque velocità" },
+    "Arcipelago.dc.html": { "x": 2406, "y": 1707, "w": 1123, "h": 1587, "title": "6 · Arcipelago" }
+  },
+  "order": ["Main.dc.html", "Tavola.dc.html", "Energia.dc.html", "Casa.dc.html", "Velocita.dc.html", "Arcipelago.dc.html"],
+  "notes": {
+    "t1": { "x": 0, "y": -260, "text": "Poster di Albatros 19", "kind": "title1", "maxW": 3529 }
+  },
+  "designSystems": []
+}
