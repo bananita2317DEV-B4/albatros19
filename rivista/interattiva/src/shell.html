@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Albatros 19 rivista interattiva</title>
+<meta name="claude:search" content="Rivista digitale interattiva sul progetto Albatros 19, una barca a zero emissioni. Venti pagine A4 che si sfogliano in 3D, appoggiate su acqua animata con cielo e luce che cambiano. Si girano le pagine trascinandole o con le frecce, si gira attorno alla rivista, si legge ingrandita. Simile a un flipbook o a un magazine sfogliabile.">
+<!--__FONTS__-->
+<style>
+/* Una sola atmosfera: tavolo d'acqua, pagine scure e chiare, accenti sea e bronzo */
+:root{
+  --bg:#081a26; --ink:#e9f1f4; --mute:#a9bec8; --sea:#58cbe2; --bronze:#e5ad6c; --line:#3d6073;
+  --glass:rgba(8,26,38,.74); --glass2:rgba(8,26,38,.9); --hot:#0a1a24;
+  --f-ui:'Archivo','Helvetica Neue',Arial,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+#c.grabbing{cursor:grabbing}#c.link{cursor:pointer}#c.page{cursor:pointer}
+button{font:inherit;color:inherit}
+.bar{position:fixed;z-index:5;display:flex;gap:6px;align-items:center}
+#top{top:max(12px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));justify-content:space-between;align-items:flex-start;flex-wrap:wrap;pointer-events:none}
+#top>*{pointer-events:auto}
+#brand{display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+#brand b{font:900 28px/1 var(--f-ui);font-stretch:66%;letter-spacing:.01em}
+#brand b i{font-style:normal;color:var(--bronze)}
+#brand span{font:500 11px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--glass2);border-color:var(--sea)}
+.btn:focus-visible,#c:focus-visible,.th:focus-visible,.hs:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.btn[aria-pressed="true"]{border-color:var(--sea);color:var(--sea)}
+.btn small{font:inherit;color:var(--bronze);letter-spacing:.08em}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav{bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);gap:12px}
+#nav .arrow{width:56px;height:56px;padding:0;border-radius:50%}
+#nav .arrow svg{width:24px;height:24px}
+#nav .arrow:disabled{opacity:.35;cursor:default}
+#lab{min-width:190px;max-width:min(56vw,340px);text-align:center;padding:9px 16px;border:1px solid var(--line);background:var(--glass);border-radius:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#lab b{display:block;font:800 19px/1.1 var(--f-ui);font-stretch:80%}
+#lab span{display:block;margin-top:3px;font:400 11px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rail{bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 72px);left:50%;transform:translateX(-50%);max-width:min(94vw,1100px);padding:8px;border:1px solid var(--line);background:var(--glass);border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow-x:auto;gap:6px;scrollbar-width:thin}
+#rail[hidden]{display:none}
+.th{position:relative;flex:none;width:46px;height:65px;padding:0;border:2px solid transparent;border-radius:3px;background:#0a1a24 center/cover no-repeat;cursor:pointer;overflow:hidden}
+.th span{position:absolute;left:0;right:0;bottom:0;padding:1px 0;background:rgba(8,26,38,.82);font:500 10px/1.3 var(--f-mono);color:var(--ink)}
+.th[aria-current="true"]{border-color:var(--bronze)}
+.th:hover{border-color:var(--sea)}
+#hint{position:fixed;z-index:4;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 84px);transform:translateX(-50%);max-width:min(92vw,520px);padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:400 14px/1.45 var(--f-ui);text-align:center;transition:opacity .5s;pointer-events:none}
+#hint.off{opacity:0}
+#hint b{color:var(--bronze);font-weight:700}
+#load{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s}
+#load.off{opacity:0;pointer-events:none}
+#load b{font:900 clamp(44px,12vw,88px)/.9 var(--f-ui);font-stretch:62%}
+#load b i{font-style:normal;color:var(--bronze)}
+#load .bar2{width:min(260px,60vw);height:3px;background:var(--line);overflow:hidden;border-radius:2px}
+#load .bar2 div{height:100%;width:0;background:var(--sea);transition:width .2s}
+#load span{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#lb{position:fixed;inset:0;z-index:15;background:rgba(5,14,21,.96);display:none;flex-direction:column}
+#lb.on{display:flex}
+#lbh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));flex-wrap:wrap}
+#lbt{font:500 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#lbt b{color:var(--ink);font-weight:500}
+#lbb{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
+#lbb .pg{position:relative;flex:none;line-height:0;box-shadow:0 10px 40px rgba(0,0,0,.55)}
+#lbb img{display:block;height:min(calc(100vh - 150px),calc((100vw - 120px)/var(--n,2)*1.4142));width:auto;max-width:100%;cursor:zoom-in;background:#0a1a24}
+#lb.z #lbb{align-items:flex-start;justify-content:flex-start}
+#lb.z #lbb img{height:auto;width:794px;max-width:none;cursor:zoom-out}
+.hs{position:absolute;display:block;border:1px solid transparent;border-radius:3px;cursor:pointer;background:transparent}
+.hs:hover{background:rgba(229,173,108,.22);border-color:var(--bronze)}
+#lbn{display:flex;justify-content:center;gap:12px;padding:0 16px max(14px,env(safe-area-inset-bottom,0px))}
+#help{position:fixed;inset:0;z-index:18;background:rgba(5,14,21,.72);display:none;align-items:center;justify-content:center;padding:16px}
+#help.on{display:flex}
+#help .card{width:min(560px,100%);max-height:100%;overflow:auto;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:#0b2230}
+#help h2{margin:0 0 4px;font:900 34px/1 var(--f-ui);font-stretch:66%}
+#help p{margin:0 0 14px;color:var(--mute);font-size:15px;line-height:1.45}
+#help dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 18px;font-size:15px;line-height:1.4}
+#help dt{font:500 12px/1.9 var(--f-mono);letter-spacing:.08em;color:var(--bronze);white-space:nowrap}
+#help dd{margin:0}
+#nogl{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:6;max-width:min(92vw,520px);padding:10px 16px;border:1px solid var(--bronze);border-radius:12px;background:var(--glass2);font-size:14px;line-height:1.45;text-align:center;display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1320px){.btn small{display:none}}
+@media (max-width:640px){
+  #brand b{font-size:22px}
+  #tools{width:100%;justify-content:flex-start}
+  .btn{min-width:38px;min-height:38px;padding:0 9px;font-size:11px;letter-spacing:.08em}
+  #tools{gap:5px}
+  .btn .t{display:none}
+  .btn.keep .t{display:inline}
+  #lab{min-width:150px}
+  #nav .arrow{width:52px;height:52px}
+  .th{width:38px;height:54px}
+  #hint{font-size:12.5px;padding:7px 12px;max-width:min(88vw,340px)}
+}
+@media (max-width:380px){.btn.keep .t{display:none}}
+@media (max-width:700px) and (max-aspect-ratio:1/1){
+  #lbb{flex-direction:column;justify-content:flex-start;align-items:center;gap:12px;overflow-y:auto;overflow-x:hidden}
+  #lbb img{height:auto;width:min(100%,560px);max-width:100%}
+  #lb.z #lbb{overflow:auto;align-items:flex-start}
+  #lb.z #lbb img{width:794px;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Rivista Albatros 19 appoggiata sull'acqua. Trascina una pagina per sfogliare, usa le frecce per girare le pagine."></canvas>
+
+<div id="top" class="bar">
+  <div id="brand"><b>ALBATROS <i>19</i></b><span>Rivista digitale · Dicembre 2026</span></div>
+  <div id="tools" role="toolbar" aria-label="Strumenti">
+    <button class="btn" id="bLuce" title="Cambia luce (L)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span class="t">Luce</span><small id="vLuce"></small></button>
+    <button class="btn" id="bVista" title="Cambia vista (V)"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="t">Vista</span><small id="vVista"></small></button>
+    <button class="btn keep" id="bLeggi" title="Leggi ingrandito (Invio)"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H4zM20 5h-7a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h8z"/></svg><span class="t">Leggi</span></button>
+    <button class="btn" id="bIndice" aria-pressed="false" title="Mostra le pagine (I)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg><span class="t">Pagine</span></button>
+    <button class="btn" id="bSuono" aria-pressed="false" title="Suono (S)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7"/></svg><span class="t">Suono</span></button>
+    <button class="btn" id="bFull" title="Schermo intero (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="t">Schermo</span></button>
+    <button class="btn" id="bAiuto" title="Aiuto (?)" aria-label="Aiuto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 17h.01"/></svg></button>
+  </div>
+</div>
+
+<div id="rail" class="bar" hidden role="group" aria-label="Pagine della rivista"></div>
+<div id="hint"></div>
+
+<div id="nav" class="bar" role="group" aria-label="Sfoglia">
+  <button class="btn arrow" id="bPrev" aria-label="Pagina precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="lab" aria-live="polite"><b id="labA"></b><span id="labB"></span></div>
+  <button class="btn arrow" id="bNext" aria-label="Pagina successiva"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div id="nogl" role="status"></div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Lettura ingrandita">
+  <div id="lbh"><div id="lbt"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn" id="lbZ" aria-pressed="false">Dimensione reale</button>
+      <button class="btn" id="lbX">Chiudi</button>
+    </div>
+  </div>
+  <div id="lbb"></div>
+  <div id="lbn"><button class="btn arrow2" id="lbP" aria-label="Pagina precedente">Indietro</button><button class="btn arrow2" id="lbN" aria-label="Pagina successiva">Avanti</button></div>
+</div>
+
+<div id="help" role="dialog" aria-modal="true" aria-label="Come si usa">
+  <div class="card">
+    <h2>Come si sfoglia</h2>
+    <p>La rivista galleggia sull'acqua. Puoi girare le pagine, guardarla da ogni lato e leggerla ingrandita.</p>
+    <dl>
+      <dt>Trascina una pagina</dt><dd>Gira il foglio. Un tocco sul lato destro avanza, sul sinistro torna indietro.</dd>
+      <dt>Trascina l'acqua</dt><dd>Gira attorno alla rivista. Anche tasto destro del mouse.</dd>
+      <dt>Rotella, pizzico</dt><dd>Avvicina o allontana.</dd>
+      <dt>← →</dt><dd>Pagina precedente e successiva.</dd>
+      <dt>Home, Fine</dt><dd>Copertina e quarta di copertina.</dd>
+      <dt>Invio</dt><dd>Leggi le pagine ingrandite.</dd>
+      <dt>L, V, I</dt><dd>Luce (mattino, tramonto, notte), vista, elenco delle pagine.</dd>
+      <dt>S, F</dt><dd>Suono, schermo intero.</dd>
+    </dl>
+    <p>Nel sommario e nella copertina le righe sono cliccabili e portano alla pagina indicata.</p>
+    <button class="btn" id="hX">Chiudi</button>
+  </div>
+</div>
+
+<div id="load"><b>ALBATROS <i>19</i></b><div class="bar2"><div id="loadp"></div></div><span id="loadt">Carico le pagine</span></div>
+
+<!--__THREE__-->
+<script>window.RIV_ASSETS=/*__ASSETS__*/null;</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
