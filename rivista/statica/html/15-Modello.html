@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il modello 3D</title>
+
+<style>
+@font-face{font-family:'Archivo';src:url(../../../grafica/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif.woff2) format('woff2');font-weight:200 900;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif-italic.woff2) format('woff2');font-weight:200 900;font-style:italic}
+@font-face{font-family:'JetBrains Mono';src:url(../../../grafica/fonts/mono.woff2) format('woff2');font-weight:100 800;font-style:normal}
+</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #3d6073;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #3d6073;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#93abb7}
+.ly{display:flex;align-items:center;gap:10px;height:24px}
+.ly .n{width:158px;flex:none;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#bccdd4;white-space:nowrap}
+.ly .tr{flex:1;min-width:0}
+.ly .f{height:10px;background:#58cbe2}
+.ly .v{width:18px;flex:none;text-align:right;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:700;font-stretch:80%}
+.cell{border-top:2px solid #e5ad6c;padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.cell .l{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e5ad6c}
+.cell .t{font-size:15px;line-height:1.4;color:#d3e0e5}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background-color:#081a26;background-image:linear-gradient(rgba(120,190,215,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,215,.08) 1px,transparent 1px);background-size:56px 56px;color:#e9f1f4;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#e5ad6c">Albatros 19</div><div style="color:#93abb7">Il modello 3D</div></div>
+
+<div>
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58cbe2">Il visualizzatore</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:84px;line-height:.92;font-weight:900;font-stretch:66%;letter-spacing:-.01em">36 pezzi in 14 livelli.</div>
+<div style="margin-top:12px;font-size:18px;line-height:1.4;font-style:italic;color:#bccdd4">La barca si può girare, aprire, smontare e interrogare un pezzo alla volta.</div>
+</div>
+
+<div style="display:flex;gap:28px;align-items:center">
+<img src="../../../grafica/immagini/exploded.webp" alt="Albatros 19 in esploso: i pezzi separati lungo la barca" style="display:block;width:330px;height:auto;flex:none">
+<div style="flex:1;min-width:0">
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e5ad6c;padding-bottom:6px;border-bottom:1px solid #3d6073;margin-bottom:4px">Pezzi per livello</div>
+<div class="ly"><div class="n">Propulsione</div><div class="tr"><div class="f" style="width:100%"></div></div><div class="v">8</div></div>
+<div class="ly"><div class="n">Cockpit</div><div class="tr"><div class="f" style="width:62.5%"></div></div><div class="v">5</div></div>
+<div class="ly"><div class="n">Interni</div><div class="tr"><div class="f" style="width:50%"></div></div><div class="v">4</div></div>
+<div class="ly"><div class="n">Dotazioni</div><div class="tr"><div class="f" style="width:50%"></div></div><div class="v">4</div></div>
+<div class="ly"><div class="n">Scafi</div><div class="tr"><div class="f" style="width:25%"></div></div><div class="v">2</div></div>
+<div class="ly"><div class="n">Pod di bassa velocità</div><div class="tr"><div class="f" style="width:25%"></div></div><div class="v">2</div></div>
+<div class="ly"><div class="n">Celle a combustibile</div><div class="tr"><div class="f" style="width:25%"></div></div><div class="v">2</div></div>
+<div class="ly"><div class="n">Idrogeno</div><div class="tr"><div class="f" style="width:25%"></div></div><div class="v">2</div></div>
+<div class="ly"><div class="n">Batterie</div><div class="tr"><div class="f" style="width:25%"></div></div><div class="v">2</div></div>
+<div class="ly"><div class="n">Ponte-ala</div><div class="tr"><div class="f" style="width:12.5%"></div></div><div class="v">1</div></div>
+<div class="ly"><div class="n">Guscio centrale</div><div class="tr"><div class="f" style="width:12.5%"></div></div><div class="v">1</div></div>
+<div class="ly"><div class="n">Tetto solare</div><div class="tr"><div class="f" style="width:12.5%"></div></div><div class="v">1</div></div>
+<div class="ly"><div class="n">Acqua e reflui</div><div class="tr"><div class="f" style="width:12.5%"></div></div><div class="v">1</div></div>
+<div class="ly"><div class="n">Cavi e tubazioni</div><div class="tr"><div class="f" style="width:12.5%"></div></div><div class="v">1</div></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px">
+<div class="cell"><div class="l">Scheda del pezzo</div><div class="t">Un clic apre la scheda: massa, posizione, descrizione e dati tecnici.</div></div>
+<div class="cell"><div class="l">Spaccato</div><div class="t">Toglie il guscio e mostra celle, serbatoi, batterie e motori nei due scafi.</div></div>
+<div class="cell"><div class="l">Esploso</div><div class="t">Un cursore da 0 a 100% separa i pezzi lungo la barca.</div></div>
+<div class="cell"><div class="l">Livelli, etichette e quote</div><div class="t">I 14 livelli si accendono e si spengono uno per uno. Nomi e misure si possono mostrare sul modello.</div></div>
+<div class="cell"><div class="l">Canopy</div><div class="t">Il vetro si apre e si chiude. Sopra i 40 km/h resta bloccato, come in barca.</div></div>
+<div class="cell"><div class="l">Comandi</div><div class="t">La plancia ha i comandi disposti a 180° davanti al pilota, senza occupare la vista.</div></div>
+</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#e9f1f4;font-weight:500">15</div></div>
+
+</div>
+</x-dc>
+
+</body>
+</html>

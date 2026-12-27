@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Cockpit</title>
+
+<style>
+@font-face{font-family:'Archivo';src:url(../../../grafica/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif.woff2) format('woff2');font-weight:200 900;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif-italic.woff2) format('woff2');font-weight:200 900;font-style:italic}
+@font-face{font-family:'JetBrains Mono';src:url(../../../grafica/fonts/mono.woff2) format('woff2');font-weight:100 800;font-style:normal}
+</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #3d6073;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #3d6073;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#93abb7}
+.st{display:flex;flex-direction:column;gap:2px;border-top:2px solid #e5ad6c;padding-top:8px}
+.st .n{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:40px;line-height:1;font-weight:900;font-stretch:66%}
+.st .d{font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#93abb7;line-height:1.3}
+.cell{border-top:1px solid #3d6073;padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.cell .l{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e5ad6c}
+.cell .t{font-size:15px;line-height:1.4;color:#d3e0e5}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background-color:#081a26;background-image:linear-gradient(rgba(120,190,215,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,215,.08) 1px,transparent 1px);background-size:56px 56px;color:#e9f1f4;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#e5ad6c">Albatros 19</div><div style="color:#93abb7">Cockpit</div></div>
+
+<div>
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58cbe2">Posti di guida</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:68px;line-height:.92;font-weight:900;font-stretch:66%;letter-spacing:-.01em">Il pilota davanti, due passeggeri dietro.</div>
+</div>
+
+<img src="../../../grafica/immagini/cockpit.webp" alt="Il cockpit di Albatros 19: sedile di guida, comandi e canopy a bolla" style="display:block;width:560px;height:auto;margin:0 auto">
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="st"><div class="n">57 m/s</div><div class="d">la velocità a 205 km/h</div></div>
+<div class="st"><div class="n">14 s</div><div class="d">per vedere un ostacolo a 800 m</div></div>
+<div class="st"><div class="n">3</div><div class="d">computer a voto di maggioranza</div></div>
+<div class="st"><div class="n">5</div><div class="d">punti di ancoraggio per cintura</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px">
+<div class="cell"><div class="l">Comandi</div><div class="t">Sidestick e manetta elettronici (fly-by-wire) per timone, assetto e interceptor. A bassa velocità un joystick unico comanda avanti, indietro, laterale e rotazione.</div></div>
+<div class="cell"><div class="l">Visione</div><div class="t">Un display a proiezione sul parabrezza e due schermi. Radar e LiDAR da 800 m (ipotesi) danno circa 14 secondi per vedere un tronco o una barca.</div></div>
+<div class="cell"><div class="l">Limitatore d'inviluppo</div><div class="t">Riduce la potenza se onda, beccheggio o accelerazioni superano le soglie. Sopra i 100 km/h limita la virata a 0,3 g.</div></div>
+<div class="cell"><div class="l">Interblocchi</div><div class="t">Lo sprint parte solo con i tre occupanti allacciati e il modulo abitativo chiuso. I sedili dietro hanno un display e un pulsante di arresto di emergenza.</div></div>
+</div>
+
+<div style="font-size:15px;line-height:1.4;color:#bccdd4">Comunicazioni: AIS, radio VHF con chiamata digitale (DSC), radiofaro di emergenza (EPIRB) e collegamento satellitare.</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#e9f1f4;font-weight:500">09</div></div>
+
+</div>
+</x-dc>
+
+</body>
+</html>

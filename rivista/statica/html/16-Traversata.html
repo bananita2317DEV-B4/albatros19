@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Traversata</title>
+
+<style>
+@font-face{font-family:'Archivo';src:url(../../../grafica/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif.woff2) format('woff2');font-weight:200 900;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif-italic.woff2) format('woff2');font-weight:200 900;font-style:italic}
+@font-face{font-family:'JetBrains Mono';src:url(../../../grafica/fonts/mono.woff2) format('woff2');font-weight:100 800;font-style:normal}
+</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #3d6073;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #3d6073;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#93abb7}
+.sea{display:flex;flex-direction:column;gap:6px}
+.sea img{display:block;width:100%;height:auto}
+.sea .a{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:22px;line-height:1;font-weight:800;font-stretch:80%}
+.sea .b{font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#93abb7;line-height:1.35}
+.sea .tr{height:6px;background:#1d4357}
+.sea .f{height:6px;background:#e5ad6c}
+.kr{display:flex;align-items:center;gap:12px;height:28px;border-bottom:1px solid rgba(147,171,183,.25)}
+.kr .ks{width:112px;flex:none;display:flex;gap:4px}
+.kr .ks span{display:inline-block;min-width:24px;box-sizing:border-box;padding:2px 6px;text-align:center;border:1px solid #58cbe2;border-radius:3px;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#e9f1f4}
+.kr .t{font-size:15px;color:#d3e0e5}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background-color:#081a26;background-image:linear-gradient(rgba(120,190,215,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,215,.08) 1px,transparent 1px);background-size:56px 56px;color:#e9f1f4;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#e5ad6c">Albatros 19</div><div style="color:#93abb7">Traversata</div></div>
+
+<div>
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58cbe2">Il primo gioco</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:108px;line-height:.9;font-weight:900;font-stretch:66%;letter-spacing:-.01em">Cinque mari.</div>
+<div style="margin-top:12px;font-size:19px;line-height:1.4;font-style:italic;color:#bccdd4">Guida il catamarano a idrogeno tra le boe. Scegli il mare, poi gestisci velocità, energia e scafo fino all'ultima boa.</div>
+</div>
+
+<img src="../../../grafica/immagini/stage2_game_menu.jpg" alt="La schermata iniziale di Traversata: la scelta del mare, i tasti e la barca in acqua" style="display:block;width:682px;height:auto">
+
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+<div class="sea"><img src="../../../grafica/immagini/stage2_game_calmo.jpg" alt="Mare calmo"><div class="a">Calmo</div><div class="b">Forza 2<br>onde 0,4 m</div><div class="tr"><div class="f" style="width:6.2%"></div></div></div>
+<div class="sea"><img src="../../../grafica/immagini/stage2_game_mosso.jpg" alt="Mare mosso"><div class="a">Mosso</div><div class="b">Forza 4<br>onde 1,3 m</div><div class="tr"><div class="f" style="width:20%"></div></div></div>
+<div class="sea"><img src="../../../grafica/immagini/stage2_game_agitato.jpg" alt="Mare agitato"><div class="a">Agitato</div><div class="b">Forza 6<br>onde 3,2 m</div><div class="tr"><div class="f" style="width:49.2%"></div></div></div>
+<div class="sea"><img src="../../../grafica/immagini/stage2_game_tempesta.jpg" alt="Tempesta"><div class="a">Tempesta</div><div class="b">Forza 9<br>onde 6,5 m</div><div class="tr"><div class="f" style="width:100%"></div></div></div>
+<div class="sea"><img src="../../../grafica/immagini/stage2_game_notte.jpg" alt="Mare di notte"><div class="a">Notte</div><div class="b">Forza 3<br>onde 1,0 m</div><div class="tr"><div class="f" style="width:15.4%"></div></div></div>
+</div>
+
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div style="flex:1;min-width:0;font-size:16px;line-height:1.5;color:#d3e0e5">Le barre sotto le immagini mostrano l'altezza delle onde, in scala fino ai 6,5 m della tempesta. Chi vuole solo provare la barca può scegliere la navigazione libera, senza boe.</div>
+<div style="width:310px;flex:none">
+<div class="kr"><div class="ks"><span>W</span><span>S</span></div><div class="t">Manetta</div></div>
+<div class="kr"><div class="ks"><span>A</span><span>D</span></div><div class="t">Timone</div></div>
+<div class="kr"><div class="ks"><span>1</span><span>2</span><span>3</span></div><div class="t">Pod, crociera, sprint</div></div>
+<div class="kr"><div class="ks"><span>Spazio</span></div><div class="t">Ferma i motori</div></div>
+<div class="kr" style="border-bottom:none"><div class="ks"><span>C</span><span>M</span><span>P</span></div><div class="t">Camera, suono, pausa</div></div>
+</div>
+</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#e9f1f4;font-weight:500">16</div></div>
+
+</div>
+</x-dc>
+
+</body>
+</html>

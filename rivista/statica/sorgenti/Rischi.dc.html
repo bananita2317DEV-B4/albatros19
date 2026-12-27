@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Rischi e limiti</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #aebcc3;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #aebcc3;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#4d616c}
+.k{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0a6d84}
+.g{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:4px}
+.g .h{display:flex;align-items:flex-end;padding:0 10px 6px;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#4d616c;height:30px;box-sizing:border-box}
+.g .r{display:flex;align-items:center;padding:0 10px;height:46px;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#4d616c}
+.g .ok,.g .no{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:26px;font-weight:800;font-stretch:75%}
+.g .ok{background:#cde5ec;color:#04323f}
+.g .no{background:#ecd3b0;color:#4a2606;font-weight:500}
+.g .ok small,.g .no small{font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.cell{border-top:2px solid #93531a;padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.cell .l{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#93531a}
+.cell .t{font-size:15px;line-height:1.4;color:#1d2f39}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#f3f6f7;color:#0a1a24;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#93531a">Albatros 19</div><div style="color:#4d616c">Rischi e limiti</div></div>
+
+<div>
+<div class="k">Che cosa non è ancora provato</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:72px;line-height:.92;font-weight:900;font-stretch:66%;letter-spacing:-.01em">Dove il progetto può non reggere.</div>
+</div>
+
+<div style="font-size:17px;line-height:1.45;color:#1d2f39">Il rischio principale è la velocità. I 205 km/h reggono con un rapporto portanza/resistenza (L/D) di 6 e un rendimento dell'elica di 0,60, oppure con L/D 5,5 e rendimento 0,65. Con valori inferiori no: nel caso peggiore la velocità massima scende a 158 km/h.</div>
+
+<div>
+<div class="g">
+<div class="h"></div><div class="h">Elica 0,60</div><div class="h">Elica 0,65</div><div class="h">Elica 0,70</div>
+<div class="r">L/D 4,5</div><div class="no">158<small>km/h</small></div><div class="no">171<small>km/h</small></div><div class="no">184<small>km/h</small></div>
+<div class="r">L/D 5,0</div><div class="no">176<small>km/h</small></div><div class="no">190<small>km/h</small></div><div class="ok">205<small>km/h</small></div>
+<div class="r">L/D 5,5</div><div class="no">193<small>km/h</small></div><div class="ok">209<small>km/h</small></div><div class="ok">225<small>km/h</small></div>
+<div class="r">L/D 6,0</div><div class="ok">211<small>km/h</small></div><div class="ok">228<small>km/h</small></div><div class="ok">246<small>km/h</small></div>
+</div>
+<div style="margin-top:8px;font-size:14px;line-height:1.4;color:#4d616c">In azzurro, in grassetto: raggiunge i 205 km/h. In ocra: non li raggiunge. Velocità massima con 2,2 MW elettrici e massa di 12.964 kg. Il progetto parte da L/D 6 e rendimento 0,70; con L/D 6 e rendimento 0,60 lo sprint scende a 49 km.</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px">
+<div class="cell"><div class="l">Nessun precedente</div><div class="t">Il record elettrico che ho trovato è di 183 km/h. Una barca da 13 t con alloggio a 205 km/h non ha precedenti e il progetto non è verificato.</div></div>
+<div class="cell"><div class="l">Mare mosso</div><div class="t">Sopra 0,3 m di onda lo sprint non è consentito: i carichi d'urto crescono col quadrato della velocità.</div></div>
+<div class="cell"><div class="l">Idrogeno</div><div class="t">Il rifornimento a 700 bar richiede porti attrezzati. Il progetto non include la produzione a bordo.</div></div>
+<div class="cell"><div class="l">Assetto</div><div class="t">A 205 km/h una barca può impennarsi. Il controllo attivo va dimostrato in vasca e al simulatore.</div></div>
+<div class="cell"><div class="l">Omologazione</div><div class="t">Nessuna categoria standard, per quanto ne so, copre una barca abitabile a 200 km/h: serve un percorso dedicato.</div></div>
+<div class="cell"><div class="l">Componenti</div><div class="t">Batterie da 150 Wh/kg, celle da 0,5 kW/kg e serbatoi al 5% di massa sono ipotesi non verificate. Il costo non è stato stimato.</div></div>
+</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#0a1a24;font-weight:500">14</div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

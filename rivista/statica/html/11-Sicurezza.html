@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Sicurezza</title>
+
+<style>
+@font-face{font-family:'Archivo';src:url(../../../grafica/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif.woff2) format('woff2');font-weight:200 900;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif-italic.woff2) format('woff2');font-weight:200 900;font-style:italic}
+@font-face{font-family:'JetBrains Mono';src:url(../../../grafica/fonts/mono.woff2) format('woff2');font-weight:100 800;font-style:normal}
+</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #3d6073;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #3d6073;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#93abb7}
+.gh{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58cbe2;padding-bottom:6px;border-bottom:1px solid #3d6073}
+.it{padding:8px 0 10px;border-bottom:1px solid rgba(147,171,183,.25)}
+.it .l{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#e5ad6c}
+.it .t{margin-top:3px;font-size:15px;line-height:1.4;color:#d3e0e5}
+.st{display:flex;flex-direction:column;gap:2px;border-top:2px solid #e5ad6c;padding-top:8px}
+.st .n{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:40px;line-height:1;font-weight:900;font-stretch:66%}
+.st .d{font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;color:#93abb7;line-height:1.3}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background-color:#081a26;background-image:linear-gradient(rgba(120,190,215,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,215,.08) 1px,transparent 1px);background-size:56px 56px;color:#e9f1f4;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#e5ad6c">Albatros 19</div><div style="color:#93abb7">Sicurezza</div></div>
+
+<div style="display:flex;gap:28px;align-items:center">
+<div style="flex:1;min-width:0">
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58cbe2">Stabilità, sicurezza, struttura</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:72px;line-height:.92;font-weight:900;font-stretch:66%;letter-spacing:-.01em">Se qualcosa va storto.</div>
+<div style="margin-top:12px;font-size:17px;line-height:1.4;font-style:italic;color:#bccdd4">A riposo la barca è molto stabile. Il rischio vero è a 205 km/h, dove una barca veloce può impennarsi.</div>
+</div>
+<img src="../../../grafica/immagini/xray.webp" alt="Albatros 19 in trasparenza: scafi, serbatoi, batterie e cockpit" style="display:block;width:330px;height:auto;flex:none">
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px;align-items:start">
+
+<div>
+<div class="gh">Stabilità</div>
+<div class="it"><div class="l">A riposo</div><div class="t">Due scafi con interasse di 3,7 m danno un GM trasversale di circa 6,8 m (calcolo semplificato): la barca non sbanda.</div></div>
+<div class="it"><div class="l">In sprint</div><div class="t">Un impennaggio orizzontale con flap attivi tiene il beccheggio sotto soglia. Se la supera, la potenza cala da sola.</div></div>
+<div class="it"><div class="l">Mare</div><div class="t">Lo sprint è ammesso solo in acqua calma. Con onda crescente il limitatore abbassa la velocità.</div></div>
+<div class="gh" style="margin-top:20px">Struttura</div>
+<div class="it"><div class="l">Scafi e ponte</div><div class="t">Sandwich di carbonio e schiuma PET a celle chiuse, dimensionato per gli urti sull'acqua a 205 km/h.</div></div>
+<div class="it"><div class="l">Cellula del cockpit</div><div class="t">Gabbia di carbonio a deformazione controllata, con rinforzi laterali attorno ai tre sedili.</div></div>
+</div>
+
+<div>
+<div class="gh">Sicurezza</div>
+<div class="it"><div class="l">Idrogeno</div><div class="t">Serbatoi in vani ventilati con rilevatori di gas, linee a doppia parete, valvole di sfiato e chiusura automatica. I vani sono separati dall'alloggio.</div></div>
+<div class="it"><div class="l">Elettrica</div><div class="t">Batterie in 4 stringhe indipendenti, due per scafo, con monitor di isolamento e protezione antincendio.</div></div>
+<div class="it"><div class="l">Ridondanza</div><div class="t">Se un motore si ferma, l'altro permette di rientrare. I pod sono una terza fonte di spinta.</div></div>
+<div class="it"><div class="l">Occupanti</div><div class="t">Cinture a 5 punti, canopy sganciabile, giubbotti autogonfiabili, EPIRB, zattera, scafi con compartimenti stagni.</div></div>
+<div class="it" style="border-bottom:none"><div class="l">Capovolgimento</div><div class="t">Un catamarano capovolto resta a galla e il canopy si sgancia anche da capovolti. La riserva d'aria è da definire.</div></div>
+</div>
+
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="st"><div class="n">6,8 m</div><div class="d">GM stimato a riposo</div></div>
+<div class="st"><div class="n">2</div><div class="d">motori indipendenti</div></div>
+<div class="st"><div class="n">4</div><div class="d">stringhe di batterie</div></div>
+<div class="st"><div class="n">0,3 g</div><div class="d">limite di virata sopra i 100 km/h</div></div>
+</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#e9f1f4;font-weight:500">11</div></div>
+
+</div>
+</x-dc>
+
+</body>
+</html>

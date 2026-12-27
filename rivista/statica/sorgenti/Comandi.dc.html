@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Comandi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #aebcc3;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #aebcc3;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#4d616c}
+.gh{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0a6d84;padding-bottom:8px;border-bottom:2px solid #0a1a24}
+.kr{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #c8d3d8}
+.kr:last-child{border-bottom:none}
+.ks{width:96px;flex:none;display:flex;gap:4px;align-items:center}
+.ks span{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:28px;height:28px;padding:0 7px;border:1px solid #0a1a24;border-bottom-width:3px;background:#fff;color:#0a1a24;font:500 13px 'JetBrains Mono',ui-monospace,Menlo,monospace}
+.kt{flex:1;min-width:0;font-size:15px;line-height:1.35;color:#3a4e59}
+.kt b{font-weight:600;color:#0a1a24}
+.sg .l{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#93531a;margin-bottom:4px}
+.sg .t{font-size:15px;line-height:1.35;color:#3a4e59}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#f3f6f7;color:#0a1a24;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#93531a">Albatros 19</div><div style="color:#4d616c">Comandi e sandbox</div></div>
+
+<div>
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0a6d84">Arcipelago, tastiera</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:68px;line-height:.92;font-weight:900;font-stretch:66%;letter-spacing:-.01em">Come si guida.</div>
+<div style="margin-top:10px;font-size:18px;line-height:1.4;color:#3a4e59;font-style:italic">Dieci gruppi di tasti, nessun menu da imparare a memoria.</div>
+</div>
+
+<div style="display:flex;gap:28px;align-items:flex-start">
+<div style="flex:1;min-width:0">
+<div class="gh">Guidare</div>
+<div class="kr"><div class="ks"><span>W</span><span>S</span></div><div class="kt"><b>Manetta.</b> Più o meno potenza, fino a 205 km/h</div></div>
+<div class="kr"><div class="ks"><span>A</span><span>D</span></div><div class="kt"><b>Timone.</b> A bassa velocità i pod fanno virare sul posto</div></div>
+<div class="kr"><div class="ks"><span>1</span><span>2</span><span>3</span></div><div class="kt"><b>Preset.</b> Pod, crociera, sprint</div></div>
+<div class="kr"><div class="ks"><span>Spazio</span></div><div class="kt"><b>Manetta a zero.</b></div></div>
+<div class="kr"><div class="ks"><span>S</span></div><div class="kt"><b>Retromarcia</b> lenta, tenendo premuto a manetta zero</div></div>
+</div>
+<div style="flex:1;min-width:0">
+<div class="gh">A bordo</div>
+<div class="kr"><div class="ks"><span>V</span></div><div class="kt"><b>Cupola.</b> Sopra 40 km/h si chiude da sola</div></div>
+<div class="kr"><div class="ks"><span>E</span></div><div class="kt"><b>Ormeggio.</b> Vicino al molo, sotto 6 km/h, cupola aperta</div></div>
+<div class="kr"><div class="ks"><span>C</span></div><div class="kt"><b>Camera.</b> Inseguimento, dall'alto, cockpit, libera</div></div>
+<div class="kr"><div class="ks"><span>M</span><span>R</span></div><div class="kt"><b>Mappa</b> dell'arcipelago e portata del <b>radar</b></div></div>
+<div class="kr"><div class="ks"><span>N</span><span>P</span></div><div class="kt"><b>Suono</b> e <b>pausa</b></div></div>
+</div>
+</div>
+
+<div>
+<div class="gh" style="display:flex;justify-content:space-between"><span>Sandbox</span><span style="color:#4d616c">Pannello con il tasto B</span></div>
+<div style="position:relative;margin-top:12px;width:682px;height:124px;overflow:hidden;background:#081a26">
+<img src="/_blob/51e2fbaafa6fbae6f74ee81cce3f997d" alt="Sandbox di notte, con il pannello aperto" style="display:block;width:682px;height:124px;object-fit:cover;object-position:50% 60%">
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:12px;margin-top:12px">
+<div class="sg"><div class="l">Ora del giorno</div><div class="t">Cursore da 0 a 24 o Alba, Mezzogiorno, Tramonto, Notte. Tempo fermo, normale, veloce.</div></div>
+<div class="sg"><div class="l">Meteo</div><div class="t">Automatico, Sereno, Mosso, Agitato, Tempesta, con intensità regolabile.</div></div>
+<div class="sg"><div class="l">Teletrasporto</div><div class="t">Ai porti, ai fari, alle isole o in mare aperto, a caso.</div></div>
+<div class="sg"><div class="l">Barca e mondo</div><div class="t">Rifornisci e ripara. Interruttori: energia infinita, scafo indistruttibile, barca al massimo, traffico, collisioni.</div></div>
+</div>
+<div style="margin-top:12px;padding-top:10px;border-top:1px solid #c8d3d8;font-size:15px;line-height:1.4;color:#3a4e59">La sandbox non tocca i progressi della partita. Tutto il gioco è un solo file HTML e funziona offline.</div>
+</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#0a1a24;font-weight:500">18</div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

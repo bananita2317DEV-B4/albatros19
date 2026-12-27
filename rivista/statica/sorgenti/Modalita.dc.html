@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Cinque modalità</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #aebcc3;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #aebcc3;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#4d616c}
+.mr{display:flex;align-items:center;gap:18px;height:100px;border-bottom:1px solid #c8d3d8}
+.tile{width:190px;height:80px;flex:none;background:#081a26;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile img{display:block;width:176px;height:auto;max-height:76px;object-fit:contain}
+.tile .num{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:56px;line-height:1;font-weight:900;font-stretch:66%;color:#e9f1f4}
+.nm{flex:1;min-width:0}
+.nm .a{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:26px;line-height:1.05;font-weight:800;font-stretch:80%}
+.nm .b{margin-top:4px;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;color:#4d616c}
+.dt{width:218px;flex:none;text-align:right}
+.dt .a{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:22px;line-height:1.1;font-weight:700;font-stretch:80%;color:#93531a}
+.dt .b{margin-top:4px;font-size:15px;line-height:1.35;color:#3a4e59}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#f3f6f7;color:#0a1a24;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#93531a">Albatros 19</div><div style="color:#4d616c">Cinque modalità</div></div>
+
+<div>
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0a6d84">Navigazione</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:68px;line-height:.92;font-weight:900;font-stretch:66%;letter-spacing:-.01em">Cinque modalità, più l'ormeggio.</div>
+<div style="margin-top:10px;font-size:18px;line-height:1.4;color:#3a4e59;font-style:italic">Un sistema di gestione dell'energia sceglie la sorgente in base alla velocità richiesta e allo stato di carica.</div>
+</div>
+
+<div style="border-top:2px solid #0a1a24">
+<div class="mr"><div class="tile"><img src="/_blob/40ff5199f39e4cc481384a463c606bcc" alt="Albatros 19 in sprint"></div><div class="nm"><div class="a">Sprint</div><div class="b">Batterie + celle</div></div><div class="dt"><div class="a">205 km/h · 1.850 kW</div><div class="b">59 km in 17 min, 47 km con riserva</div></div></div>
+<div class="mr"><div class="tile"><div class="num">80</div></div><div class="nm"><div class="a">Planata veloce</div><div class="b">Batterie + celle</div></div><div class="dt"><div class="a">80 km/h · 570 kW</div><div class="b">177 km, 142 km con riserva</div></div></div>
+<div class="mr"><div class="tile"><img src="/_blob/21018875bcfa7d48e986f1f5688b6754" alt="Albatros 19 in crociera veloce"></div><div class="nm"><div class="a">Crociera veloce</div><div class="b">Solo celle a combustibile</div></div><div class="dt"><div class="a">55 km/h · 380 kW</div><div class="b">181 km, 145 km con riserva</div></div></div>
+<div class="mr"><div class="tile"><img src="/_blob/d2092f377496d5c8c46ab65574dd7066" alt="Albatros 19 a bassa velocità con i pod abbassati"></div><div class="nm"><div class="a">Bassa velocità</div><div class="b">Due pod da 30 kW, celle e batterie</div></div><div class="dt"><div class="a">8 km/h · 11 kW</div><div class="b">956 km in 5 giorni, 765 km con riserva</div></div></div>
+<div class="mr"><div class="tile"><div class="num">5</div></div><div class="nm"><div class="a">Solo solare</div><div class="b">Pannelli, 30 m²</div></div><div class="dt"><div class="a">5 km/h · 2 kW</div><div class="b">24 km al giorno di media, 58 in luglio</div></div></div>
+<div class="mr" style="border-bottom:none"><div class="tile"><img src="/_blob/dd96a4148f8c70dcd93ce1f793983117" alt="Albatros 19 all'ormeggio"></div><div class="nm"><div class="a">Ormeggio</div><div class="b">Solo batterie</div></div><div class="dt"><div class="a">43 giorni</div><div class="b">modulo abitativo, 9,9 kWh al giorno</div></div></div>
+</div>
+
+<div style="font-size:15px;line-height:1.45;color:#3a4e59">Le autonomie teoriche usano tutta l'energia a bordo, 424 kWh di batteria e 832 kWh di idrogeno; la riserva ne toglie il 20%. Lo sprint è ammesso solo in acqua calma (onda sotto 0,3 m) e con i tre occupanti allacciati: sopra i 40 km/h il modulo abitativo è chiuso e inaccessibile.</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#0a1a24;font-weight:500">08</div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

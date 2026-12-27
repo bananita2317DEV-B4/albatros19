@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Energia</title>
+
+<style>
+@font-face{font-family:'Archivo';src:url(../../../grafica/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif.woff2) format('woff2');font-weight:200 900;font-style:normal}
+@font-face{font-family:'Source Serif 4';src:url(../../../grafica/fonts/serif-italic.woff2) format('woff2');font-weight:200 900;font-style:italic}
+@font-face{font-family:'JetBrains Mono';src:url(../../../grafica/fonts/mono.woff2) format('woff2');font-weight:100 800;font-style:normal}
+</style></head>
+<body>
+<x-dc>
+<helmet>
+
+<style>
+body{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid #3d6073;font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.ft{display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #3d6073;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#93abb7}
+.col{border-top:2px solid #e5ad6c;padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.col .l{font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e5ad6c}
+.col .big{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:48px;line-height:1;font-weight:900;font-stretch:66%}
+.col .t{font-size:15px;line-height:1.4;color:#d3e0e5;padding-top:6px;border-top:1px solid rgba(147,171,183,.3)}
+.seg{display:flex;align-items:center;height:40px;padding:0 12px;box-sizing:border-box;font:500 13px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap;overflow:hidden}
+</style>
+</helmet>
+<div style="width:794px;height:1123px;box-sizing:border-box;padding:48px 56px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background-color:#081a26;background-image:linear-gradient(rgba(120,190,215,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,190,215,.08) 1px,transparent 1px);background-size:56px 56px;color:#e9f1f4;font-family:'Source Serif 4',Georgia,'Times New Roman',serif">
+
+<div class="hd"><div style="color:#e5ad6c">Albatros 19</div><div style="color:#93abb7">Energia</div></div>
+
+<div>
+<div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#58cbe2">Idrogeno, batterie e sole</div>
+<div style="margin-top:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:68px;line-height:.92;font-weight:900;font-stretch:66%;letter-spacing:-.01em">1.256 kWh a bordo. <span style="color:#58cbe2">Nessuna CO₂.</span></div>
+</div>
+
+<div>
+<div style="display:flex"><div class="seg" style="width:66.2%;background:#58cbe2;color:#06222e">Idrogeno · 832 kWh</div><div class="seg" style="width:33.8%;background:#e5ad6c;color:#2a1604">Batterie · 424 kWh</div></div>
+<div style="margin-top:6px;font:400 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#93abb7">ENERGIA UTILIZZABILE A BORDO · IL SOLE ALIMENTA I SERVIZI</div>
+</div>
+
+<img src="../../../grafica/immagini/powertrain.webp" alt="Il sistema di propulsione: celle, serbatoi, batterie, motori ed eliche nei due scafi" style="display:block;width:440px;height:auto;margin:0 auto">
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px">
+<div class="col"><div class="l">Idrogeno</div><div class="big">50 kg</div><div class="t">A 700 bar, in 1.000 kg di serbatoi (5% di massa, ipotesi).</div><div class="t">Celle PEM da 400 kW, 385 netti. Un chilo dà 16,65 kWh elettrici.</div></div>
+<div class="col"><div class="l">Batterie</div><div class="big">514 kWh</div><div class="t">424 utilizzabili. 3.430 kg a 150 Wh/kg di pacco (ipotesi).</div><div class="t">In sprint scaricano a circa 2,8 C. A fine vita hanno una seconda vita come accumulo fisso.</div></div>
+<div class="col"><div class="l">Sole</div><div class="big">6,6 kWp</div><div class="t">30 m² al 22% di rendimento, sul tetto del modulo abitativo.</div><div class="t">6,7 kWh al giorno in dicembre, 31,8 in luglio, 19 di media (ipotesi per il Mediterraneo).</div></div>
+</div>
+
+<div style="background:#0d2837;padding:14px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px"><div style="font:500 12px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e5ad6c">Il costo di uno sprint</div><div style="font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-size:30px;font-weight:800;font-stretch:75%">33 kg di idrogeno su 50</div></div>
+<div style="display:flex;height:16px"><div style="width:14%;background:#e5ad6c"></div><div style="width:52%;background:#58cbe2"></div><div style="width:34%;background:#1d4357"></div></div>
+<div style="font-size:15px;line-height:1.4;color:#d3e0e5">7 kg per lo sprint (14%), 26 per ricaricare le batterie dalle celle (52%). Dalla rete di banchina la ricarica non costa idrogeno.</div>
+</div>
+
+<div class="ft"><div>Rivista digitale · Dicembre 2026</div><div style="color:#e9f1f4;font-weight:500">07</div></div>
+
+</div>
+</x-dc>
+
+</body>
+</html>
