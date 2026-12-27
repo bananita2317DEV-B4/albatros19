@@ -49,6 +49,15 @@ Gli script in `sito/sorgenti/` (`build.py`, `mkoffline.py`) usano i percorsi del
 | 22-23 dic | `src/` | Gioco a missioni: porti, meteo, officina, rivali, regata, tempesta |
 | 24 dic | `src/`, `Albatros19-Arcipelago.html` | Vista cockpit dal sedile del pilota, modalità sandbox, pulsanti su telefono in due righe |
 
+## Arcipelago Realistico (`giochi/arcipelago-realistico/`)
+
+| Data | File | Note |
+| --- | --- | --- |
+| 27 dic | `src/g1.js`, `g2.js`, `a1.js` | Pipeline grafica: HDR, texture PBR, riflessione planare, ombre, bloom, raggi di luce, grading. Commit `8345e51` |
+| 27 dic | `src/a3.js`, `g3.js` | Mondo con istanze procedurali, porti e fari in PBR, gabbiani, luci. Commit `0274765` |
+| 27 dic | `src/a4.js`, `a5.js`, `head.html` | Pannello grafica (tasto G) e integrazione. Commit `0ee6bb3` |
+| 27 dic | `Albatros19-Arcipelago-Realistico.html`, `test/`, `README.md` | File unico offline (2,7 MB) e collaudi. Commit `4c9e1af` |
+
 ## Poster (`poster/`)
 
 | Data | File | Note |

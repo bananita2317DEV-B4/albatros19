@@ -11,6 +11,7 @@ Progetto di una barca a zero emissioni: catamarano di 19 m con celle a combustib
 | `video/` | Video showcase (versione completa e versione per il web) e script di montaggio |
 | `giochi/traversata/` | "Albatros 19 Traversata": guida tra le boe in cinque condizioni di mare |
 | `giochi/arcipelago/` | "Albatros 19 · Arcipelago": missioni, meteo dinamico, officina e modalità sandbox |
+| `giochi/arcipelago-realistico/` | "Albatros 19 · Arcipelago Realistico": lo stesso gioco con grafica rifatta (istanze procedurali, texture PBR, riflessione planare, bloom, luce volumetrica, color grading) |
 | `sito/` | Il sito completo, con sorgenti e versioni pubblicate |
 | `poster/` | Sei poster A3: sorgenti, pagine HTML e immagini PNG |
 | `rivista/statica/` | La rivista di venti pagine A4: sorgenti, pagine HTML e immagini PNG |
@@ -21,6 +22,8 @@ Progetto di una barca a zero emissioni: catamarano di 19 m con celle a combustib
 ## Come si usa
 
 **Arcipelago.** Apri `giochi/arcipelago/Albatros19-Arcipelago.html` nel browser con un doppio clic. È un unico file che funziona offline e richiede WebGL.
+
+**Arcipelago Realistico.** Apri `giochi/arcipelago-realistico/Albatros19-Arcipelago-Realistico.html` con un doppio clic: un unico file offline da 2,7 MB, richiede WebGL 2. Il tasto `G` apre le opzioni grafiche (qualità, color grading, effetti). Ha un salvataggio proprio. Dettagli in `giochi/arcipelago-realistico/README.md`.
 
 **Rivista 3D.** Apri `rivista/interattiva/Albatros19-Rivista-offline.html` con un doppio clic (serve WebGL). Si sfoglia trascinando le pagine, con le frecce della tastiera, toccando i bordi o il sommario. `L` cambia luce, `V` cambia vista, `Invio` apre la lettura ingrandita, `S` attiva il suono, `?` mostra tutti i comandi. Per ricostruirla: `cd rivista/interattiva && python3 build.py offline`.
 
@@ -37,7 +40,7 @@ python3 -m http.server 8000
 
 Poi apri `http://localhost:8000`. Lo stesso vale per `giochi/traversata/rotta.html`, che carica anche Three.js da internet.
 
-**Ricostruire Arcipelago.** `cd giochi/arcipelago && python3 build.py` unisce `src/`, il modello (`data/albatros.json`) e Three.js r128 (`vendor/three.min.js`) nel file unico.
+**Ricostruire Arcipelago.** `cd giochi/arcipelago && python3 build.py` (oppure `giochi/arcipelago-realistico`) unisce `src/`, il modello (`data/albatros.json`) e Three.js r128 (`vendor/three.min.js`) nel file unico.
 
 ## Comandi di Arcipelago
 
