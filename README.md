@@ -1,6 +1,6 @@
 # Albatros 19
 
-Progetto di una barca a zero emissioni: catamarano di 19 m con celle a combustibile a idrogeno, batterie e pannelli solari, 205 km/h in sprint, tre posti e un'unità abitativa completa. Il repository contiene il progetto, il modello 3D, il video, il sito e i due giochi, con le versioni che sono state salvate durante il lavoro (vedi `VERSIONI.md`).
+Progetto di una barca a zero emissioni: catamarano di 19 m con celle a combustibile a idrogeno, batterie e pannelli solari, 205 km/h in sprint, tre posti e un'unità abitativa completa. Il repository contiene il progetto, il modello 3D, il video, il sito, i due giochi, sei poster e la rivista (statica e interattiva in 3D), con le versioni che sono state salvate durante il lavoro (vedi `VERSIONI.md`).
 
 ## Cartelle
 
@@ -12,11 +12,19 @@ Progetto di una barca a zero emissioni: catamarano di 19 m con celle a combustib
 | `giochi/traversata/` | "Albatros 19 Traversata": guida tra le boe in cinque condizioni di mare |
 | `giochi/arcipelago/` | "Albatros 19 · Arcipelago": missioni, meteo dinamico, officina e modalità sandbox |
 | `sito/` | Il sito completo, con sorgenti e versioni pubblicate |
+| `poster/` | Sei poster A3: sorgenti, pagine HTML e immagini PNG |
+| `rivista/statica/` | La rivista di venti pagine A4: sorgenti, pagine HTML e immagini PNG |
+| `rivista/interattiva/` | La rivista da sfogliare in 3D, appoggiata sull'acqua: sorgenti, build, file offline e collaudi |
+| `grafica/` | Immagini e caratteri condivisi da poster e rivista, e lo script che genera le pagine HTML |
 | `strumenti/` | Script usati per collaudare, fotografare e verificare il lavoro |
 
 ## Come si usa
 
 **Arcipelago.** Apri `giochi/arcipelago/Albatros19-Arcipelago.html` nel browser con un doppio clic. È un unico file che funziona offline e richiede WebGL.
+
+**Rivista 3D.** Apri `rivista/interattiva/Albatros19-Rivista-offline.html` con un doppio clic (serve WebGL). Si sfoglia trascinando le pagine, con le frecce della tastiera, toccando i bordi o il sommario. `L` cambia luce, `V` cambia vista, `Invio` apre la lettura ingrandita, `S` attiva il suono, `?` mostra tutti i comandi. Per ricostruirla: `cd rivista/interattiva && python3 build.py offline`.
+
+**Poster e rivista statica.** Le pagine in `poster/html/` e `rivista/statica/html/` si aprono direttamente nel browser. Le immagini PNG sono già in `png/`. Per rigenerare tutto: `python3 grafica/strumenti/genera_html.py --png`.
 
 **Sito offline.** Apri `sito/Albatros19-sito-offline.html` con un doppio clic: contiene tutto il sito in un unico file, senza server.
 

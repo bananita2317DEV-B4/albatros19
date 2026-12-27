@@ -49,6 +49,28 @@ Gli script in `sito/sorgenti/` (`build.py`, `mkoffline.py`) usano i percorsi del
 | 22-23 dic | `src/` | Gioco a missioni: porti, meteo, officina, rivali, regata, tempesta |
 | 24 dic | `src/`, `Albatros19-Arcipelago.html` | Vista cockpit dal sedile del pilota, modalità sandbox, pulsanti su telefono in due righe |
 
+## Poster (`poster/`)
+
+| Data | File | Note |
+| --- | --- | --- |
+| 24 dic | `sorgenti/`, `html/`, `png/` | Sei poster A3 (1123 x 1587 px): 205 km/h, tavola generale, energia, casa a bordo, cinque velocità, Arcipelago. Tag `poster-v1.0` |
+
+## Rivista statica (`rivista/statica/`)
+
+| Data | File | Note |
+| --- | --- | --- |
+| 24-26 dic | `sorgenti/`, `html/`, `png/` | Venti pagine A4 (794 x 1123 px). Include le correzioni di impaginazione fatte dopo il primo controllo (numero 205 del poster, simbolo CO₂ in quarta di copertina, spaziatura di pagina 19). Tag `rivista-statica-v1.0` |
+
+## Rivista interattiva 3D (`rivista/interattiva/`)
+
+| Data | File | Note |
+| --- | --- | --- |
+| 26-27 dic | `src/`, `build.py`, `pages/`, `lo/`, `vendor/` | Versione 1.0: pagine che si piegano, tre luci, tre viste, lettura ingrandita, sommario cliccabile, suono, tocco. Tag `rivista-interattiva-v1.0` |
+| 26-27 dic | `Albatros19-Rivista-offline.html` | La stessa versione in un unico file da 4,8 MB, offline |
+| 26-27 dic | `collaudi/` | Script di collaudo (desktop, telefono, file offline) |
+
+Le tappe intermedie della rivista interattiva (prove di piega, luci, inquadratura) non sono mai state salvate come copie, quindi non esistono come versioni: il primo stato salvato è la 1.0. Gli script in `collaudi/` e `grafica/strumenti/` partono dalla radice del repository o dalla cartella di lavoro originale: controllare i percorsi prima di rieseguirli.
+
 ## Non inclusi
 
 Screenshot di collaudo, render PNG, clip intermedie del video, la traccia audio (`music.wav`, rigenerabile con `video/sorgenti/music.py`) e le dipendenze di sviluppo.
